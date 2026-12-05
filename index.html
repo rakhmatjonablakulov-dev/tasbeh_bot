@@ -74,7 +74,7 @@ body {
   gap: 5px;
   flex-wrap: wrap;
   justify-content: flex-end;
-  max-width: 260px;
+  max-width: 280px;
 }
 .action-btn {
   background: rgba(15, 40, 30, 0.88);
@@ -173,7 +173,79 @@ body {
   text-align: center;
   margin: auto 0;
   z-index: 2;
+  width: 100%;
 }
+
+/* ================= БЕГУВЧИ ВОЛНА (СУРА ЛЕНТАСИ) ================= */
+.surah-marquee-box {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 8px;
+  background: rgba(8, 34, 26, 0.86);
+  border: 1px solid rgba(241, 196, 15, 0.65);
+  border-radius: 12px;
+  padding: 6px 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+.surah-marquee-box.active {
+  display: block;
+}
+.surah-marquee-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding: 0 2px;
+}
+.surah-marquee-title {
+  font-size: 10.5px;
+  font-weight: bold;
+  color: #f1c40f;
+}
+.surah-audio-mini-btn {
+  background: rgba(241, 196, 15, 0.18);
+  border: 1px solid #f1c40f;
+  color: #ffe875;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.surah-audio-mini-btn.playing {
+  background: #e74c3c;
+  color: #ffffff;
+}
+.surah-marquee-track {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+}
+.surah-marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  font-size: 13px;
+  color: #ffffff;
+  font-weight: 500;
+  animation: surahWaveScroll 24s linear infinite;
+}
+.surah-marquee-content:hover {
+  animation-play-state: paused;
+}
+@keyframes surahWaveScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+/* =============================================================== */
+
 .badges-row {
   display: flex;
   gap: 8px;
@@ -503,6 +575,7 @@ body {
     <div class="title" id="appTitle">✨ Тасбеҳ & Зикр ✨</div>
     <div class="top-btns">
       <button class="action-btn" id="voiceBtn">🎙 Овоз</button>
+      <button class="action-btn" id="quranBtn">📖 Қуръон</button>
       <button class="action-btn" id="collectionBtn">📚 Тўплам</button>
       <button class="action-btn" id="prayerBtn">🕌 Намоз</button>
       <button class="action-btn rating-menu-btn" id="ratingBtn">🏆 Рейтинг: 0</button>
@@ -529,6 +602,17 @@ body {
 </div>
 
 <div class="counter-container">
+  <!-- Сура очилганда счётчик устидан бегувчи волна шаклида кўринувчи блок -->
+  <div class="surah-marquee-box" id="surahMarqueeBox">
+    <div class="surah-marquee-top">
+      <span class="surah-marquee-title" id="surahMarqueeTitle">📖 Сура</span>
+      <button class="surah-audio-mini-btn" id="surahMarqueeAudioBtn">🔊 Тинглаш</button>
+    </div>
+    <div class="surah-marquee-track">
+      <div class="surah-marquee-content" id="surahMarqueeContent"></div>
+    </div>
+  </div>
+
   <div><span class="milestone-toast" id="milestoneToast">✨ 33 та тўлди! ✨</span></div>
   <div class="badges-row">
     <div class="total-counter-badge" id="totalBadge">Жами зикр: 0</div>
@@ -613,6 +697,7 @@ const translations = {
     label: "🌐 UZ",
     voiceBtnOff: "🎙 Овоз (1с)",
     voiceBtnOn: "🔴 Тингланмоқда (1с)",
+    quranBtn: "📖 Қуръон",
     ratingPrefix: "🏆 Рейтинг",
     prayerText: "🕌 Намоз",
     collectionText: "📚 Тўплам",
@@ -625,6 +710,7 @@ const translations = {
     prayerModalTitle: "🕌 Намоз вақтлари ва Азон",
     statModalTitle: "🏆 Фойдаланувчилар рейтинги",
     collModalTitle: "📚 Зикр ва Саловатлар тўплами",
+    quranModalTitle: "📖 Қуръон суралари",
     close: "Ёпиш",
     confirmReset: "Ушбу зикр ҳисобини ноль ҳолатга келтиришга ишончингиз комилми?",
     selectBtn: "Танлаш 🎯",
@@ -648,6 +734,7 @@ const translations = {
     label: "🌐 RU",
     voiceBtnOff: "🎙 Овоз (1с)",
     voiceBtnOn: "🔴 Тингланмоқда (1с)",
+    quranBtn: "📖 Коран",
     ratingPrefix: "🏆 Рейтинг",
     prayerText: "🕌 Намаз",
     collectionText: "📚 Сборник",
@@ -660,6 +747,7 @@ const translations = {
     prayerModalTitle: "🕌 Время намаза и Азан",
     statModalTitle: "🏆 Рейтинг пользователей",
     collModalTitle: "📚 Сборник зикров и салаватов",
+    quranModalTitle: "📖 Суры Корана",
     close: "Закрыть",
     confirmReset: "Вы уверены, что хотите обнулить счётчик этого зикра?",
     selectBtn: "Выбрать 🎯",
@@ -686,6 +774,7 @@ let activeMode = 'main'; // 'main' | 'collection'
 let currentZikrIndex = 0;
 let currentCollectionIndex = null;
 let isAdBusy = false;
+let modalFilterType = 'all'; // 'all' | 'quran'
 
 const i18nZikrs = [
   { uz: "Субҳаналлоҳ", ru: "Субханаллах", arabic: "سُبْحَانَ ٱللَّهِ", key: "tasbih_subhanallah" },
@@ -699,6 +788,7 @@ const i18nZikrs = [
 const zikrCollectionData = [
   {
     id: "surah_kafirun",
+    isSurah: true,
     key: "col_surah_kafirun",
     uz: "Кофирун сураси (109-сура)",
     ru: "Сура «Аль-Кафирун» (109)",
@@ -708,6 +798,7 @@ const zikrCollectionData = [
   },
   {
     id: "ya_fattah",
+    isSurah: false,
     key: "col_zikr_ya_fattah",
     uz: "Йа Фаттааҳ",
     ru: "Йа Фаттах",
@@ -718,9 +809,10 @@ const zikrCollectionData = [
   },
   {
     id: "surah_ikhlas",
+    isSurah: true,
     key: "col_zikr_surah_ikhlas",
-    uz: "Ихлос сураси",
-    ru: "Сура «Аль-Ихлас»",
+    uz: "Ихлос сураси (112-сура)",
+    ru: "Сура «Аль-Ихлас» (112-сура)",
     arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
     readingCyrUz: "Қул ҳуваллоҳу аҳад. Аллоҳус сомад. Лам ялид ва лам йўлад. Ва лам якуллаҳу куфуван аҳад.",
     meaningUz: "1. Айт: «У Аллоҳ ягонадир.\n2. Аллоҳ Сомад (беҳожат, ҳеч кимга муҳтож эмас, барча Унга муҳтож)дир.\n3. У туғмаган ва туғилмагандир.\n4. Ва Унга ҳеч ким тенг бўлмагандир».",
@@ -728,6 +820,7 @@ const zikrCollectionData = [
   },
   {
     id: "subhanallahi_wa_bihamdihi",
+    isSurah: false,
     key: "col_zikr_subhanallahi_wa_bihamdihi",
     uz: "Субҳаналлоҳи ва биҳамдиҳи",
     ru: "Субханаллахи ва бихамдихи",
@@ -738,6 +831,7 @@ const zikrCollectionData = [
   },
   {
     id: "salawat_ibrahimiyya_short",
+    isSurah: false,
     key: "col_zikr_salawat_muhammad",
     uz: "Аллоҳумма солли ала Муҳаммадин ва ала али Муҳаммад",
     ru: "Аллахумма салли 'аля Мухаммадин ва 'аля али Мухаммад",
@@ -748,6 +842,7 @@ const zikrCollectionData = [
   },
   {
     id: "la_hawla",
+    isSurah: false,
     key: "col_zikr_la_hawla",
     uz: "Ла ҳавла ва ла қуввата илла биллаҳ",
     ru: "Ля хавля ва ля куввата илля биллях",
@@ -758,6 +853,7 @@ const zikrCollectionData = [
   },
   {
     id: "astagfirullah_azim",
+    isSurah: false,
     key: "col_zikr_astagfirullah_azim",
     uz: "Астағфируллоҳал азийм ва атубу илайҳ",
     ru: "Астагфируллахаль 'Азима ва атубу iляйх",
@@ -768,6 +864,7 @@ const zikrCollectionData = [
   },
   {
     id: "subhanallahil_azim_wa_bihamdihi",
+    isSurah: false,
     key: "col_zikr_subhanallahil_azim",
     uz: "Субҳаналлоҳил азийм ва биҳамдиҳи",
     ru: "Субханаллахиль 'Азими ва бихамдихи",
@@ -779,6 +876,7 @@ const zikrCollectionData = [
 ];
 
 const voiceBtn = document.getElementById('voiceBtn');
+const quranBtn = document.getElementById('quranBtn');
 const voiceStatusBar = document.getElementById('voiceStatusBar');
 const langToggleBtn = document.getElementById('langToggleBtn');
 const ratingBtn = document.getElementById('ratingBtn');
@@ -800,6 +898,10 @@ const nextPrayerName = document.getElementById('nextPrayerName');
 const nextPrayerCountdown = document.getElementById('nextPrayerCountdown');
 const azhanAudio = document.getElementById('azhanAudio');
 const citySelect = document.getElementById('citySelect');
+const surahMarqueeBox = document.getElementById('surahMarqueeBox');
+const surahMarqueeTitle = document.getElementById('surahMarqueeTitle');
+const surahMarqueeContent = document.getElementById('surahMarqueeContent');
+const surahMarqueeAudioBtn = document.getElementById('surahMarqueeAudioBtn');
 
 let prayerTimings = {
   "Tashkent": { Fajr: "05:30", Dhuhr: "12:15", Asr: "15:40", Maghrib: "17:10", Isha: "18:40" },
@@ -866,20 +968,24 @@ function updateListenButtonsUI() {
     btn.textContent = isPlaying ? t.stopListenBtn : t.listenBtn;
     btn.classList.toggle('playing', isPlaying);
   });
+
+  const isMarqueePlaying = playingColIdx !== null && playingColIdx === currentCollectionIndex;
+  surahMarqueeAudioBtn.textContent = isMarqueePlaying ? t.stopListenBtn : t.listenBtn;
+  surahMarqueeAudioBtn.classList.toggle('playing', isMarqueePlaying);
 }
 
-function speakCollectionItem(idx) {
+function speakCollectionItem(idx, silentIfUnsupported = false) {
   const t = translations[currentLangCode];
   const item = zikrCollectionData[idx];
   if (!item) return;
 
-  if (playingColIdx === idx) {
+  if (playingColIdx === idx && !silentIfUnsupported) {
     stopSpeakingZikr();
     return;
   }
 
   if (!hasSpeechSynthesis) {
-    showToast(t.ttsUnsupported);
+    if (!silentIfUnsupported) showToast(t.ttsUnsupported);
     return;
   }
 
@@ -921,10 +1027,32 @@ function speakCollectionItem(idx) {
   } catch (e) {
     playingColIdx = null;
     updateListenButtonsUI();
-    showToast(t.ttsUnsupported);
+    if (!silentIfUnsupported) showToast(t.ttsUnsupported);
   }
 }
+
+surahMarqueeAudioBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (activeMode === 'collection' && currentCollectionIndex !== null) {
+    speakCollectionItem(currentCollectionIndex, false);
+  }
+});
 /* ============================================================== */
+
+function updateSurahMarquee() {
+  const isSurahActive = activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex];
+  if (!isSurahActive) {
+    surahMarqueeBox.classList.remove('active');
+    return;
+  }
+  const item = zikrCollectionData[currentCollectionIndex];
+  const title = item[currentLangCode] || item.uz;
+  const waveText = `${item.arabic}  •  ${item.readingCyrUz || ""}`;
+  surahMarqueeTitle.textContent = `📖 ${title}`;
+  surahMarqueeContent.textContent = waveText;
+  surahMarqueeBox.classList.add('active');
+  updateListenButtonsUI();
+}
 
 function getZikrCount(key) {
   return parseInt(localStorage.getItem(key), 10) || 0;
@@ -1234,6 +1362,7 @@ function updateUI() {
   const count = getZikrCount(activeZikr.key);
 
   langToggleBtn.textContent = t.label;
+  quranBtn.textContent = t.quranBtn;
   prayerBtn.textContent = t.prayerText;
   collectionBtn.textContent = t.collectionText;
   syncBtn.textContent = t.syncText;
@@ -1242,7 +1371,8 @@ function updateUI() {
   document.getElementById('nextLabel').textContent = t.nextLabel;
   document.getElementById('prayerModalTitle').textContent = t.prayerModalTitle;
   document.getElementById('modalTitleText').textContent = t.statModalTitle;
-  document.getElementById('collectionModalTitle').textContent = t.collModalTitle;
+  document.getElementById('collectionModalTitle').textContent =
+    modalFilterType === 'quran' ? t.quranModalTitle : t.collModalTitle;
   document.getElementById('closePrayerModal').textContent = t.close;
   document.getElementById('closeModalBtn').textContent = t.close;
   document.getElementById('closeCollectionModal').textContent = t.close;
@@ -1257,6 +1387,7 @@ function updateUI() {
   updateRatingDisplays(total);
   arabicText.textContent = activeZikr.arabic;
   zikrLabel.textContent = `${activeZikr.title} ${t.suffix}`;
+  updateSurahMarquee();
   updateVoiceUI();
 }
 
@@ -1340,14 +1471,19 @@ document.getElementById('testAzhanBtn').addEventListener('click', () => {
 
 function renderCollection() {
   const t = translations[currentLangCode];
+  document.getElementById('collectionModalTitle').textContent =
+    modalFilterType === 'quran' ? t.quranModalTitle : t.collModalTitle;
+
   let html = "";
   zikrCollectionData.forEach((item, idx) => {
+    if (modalFilterType === 'quran' && !item.isSurah) return;
+
     const title = item[currentLangCode] || item.uz;
     const meaning = currentLangCode === 'ru'
       ? (item.meaningRu || item.meaningUz)
       : (item.meaningUz || item.meaningRu);
     const readingHtml = item.readingCyrUz
-      ? `<div class="translit-text">🔤 <b>Кириллча ўқилиши:</b> ${item.readingCyrUz}</div>`
+      ? `<div class="translit-text">${item.readingCyrUz}</div>`
       : "";
     const itemCount = getZikrCount(item.key);
     const isSelected = activeMode === 'collection' && currentCollectionIndex === idx;
@@ -1376,13 +1512,12 @@ function renderCollection() {
   bodyEl.querySelectorAll('.listen-zikr-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      speakCollectionItem(Number(btn.dataset.listenIdx));
+      speakCollectionItem(Number(btn.dataset.listenIdx), false);
     });
   });
 
   bodyEl.querySelectorAll('.select-zikr-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      stopSpeakingZikr();
       const idx = Number(btn.dataset.colIdx);
       const item = zikrCollectionData[idx];
       if (!item) return;
@@ -1391,15 +1526,26 @@ function renderCollection() {
       updateUI();
       document.getElementById('collectionModal').classList.remove('active');
       showToast(`📖 ${item[currentLangCode] || item.uz}`);
+      if (item.isSurah) {
+        speakCollectionItem(idx, true);
+      }
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     });
   });
 }
 
-collectionBtn.addEventListener('click', () => {
+quranBtn.addEventListener('click', () => {
+  modalFilterType = 'quran';
   renderCollection();
   document.getElementById('collectionModal').classList.add('active');
 });
+
+collectionBtn.addEventListener('click', () => {
+  modalFilterType = 'all';
+  renderCollection();
+  document.getElementById('collectionModal').classList.add('active');
+});
+
 document.getElementById('closeCollectionModal').addEventListener('click', () => {
   stopSpeakingZikr();
   document.getElementById('collectionModal').classList.remove('active');
