@@ -452,7 +452,28 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.collection-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.listen-zikr-btn {
+  background: rgba(241, 196, 15, 0.16);
+  border: 1px solid #f1c40f;
+  color: #ffe875;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.listen-zikr-btn.playing {
+  background: #e74c3c;
+  border-color: #ffe875;
+  color: #ffffff;
 }
 .collection-count {
   font-size: 11px;
@@ -608,6 +629,8 @@ const translations = {
     confirmReset: "Ушбу зикр ҳисобини ноль ҳолатга келтиришга ишончингиз комилми?",
     selectBtn: "Танлаш 🎯",
     selectedBadge: "Танланган ✓",
+    listenBtn: "🔊 Тинглаш",
+    stopListenBtn: "⏹ Тўхтатиш",
     grandTotalLabel: "Менинг жами зикрларим:",
     myBreakdownTitle: "📌 Зикрлар бўйича ҳисобим",
     leaderboardTitle: "🏆 Умумий рейтинг жадвали",
@@ -618,6 +641,7 @@ const translations = {
     voiceListening: "🎙 Зикрни айтинг (орасида 1 сек вақт сақланади)...",
     voiceStopped: "⏹ Овозли режим ўчирилди",
     voiceDenied: "⚠️ Микрофонга рухсат берилмади",
+    ttsUnsupported: "⚠️ Бу қурилмада овозли ўқиб бериш (TTS) қўллаб-қувватланмайди",
     prayers: { Fajr: "Бомдод", Dhuhr: "Пешин", Asr: "Аср", Maghrib: "Шом", Isha: "Хуфтон" }
   },
   ru: {
@@ -640,6 +664,8 @@ const translations = {
     confirmReset: "Вы уверены, что хотите обнулить счётчик этого зикра?",
     selectBtn: "Выбрать 🎯",
     selectedBadge: "Выбрано ✓",
+    listenBtn: "🔊 Слушать",
+    stopListenBtn: "⏹ Стоп",
     grandTotalLabel: "Мои всего зикров:",
     myBreakdownTitle: "📌 Статистика по зикрам",
     leaderboardTitle: "🏆 Общая таблица рейтинга",
@@ -650,6 +676,7 @@ const translations = {
     voiceListening: "🎙 Зикрни айтинг (орасида 1 сек вақт сақланади)...",
     voiceStopped: "⏹ Овозли режим ўчирилди",
     voiceDenied: "⚠️ Микрофонга рухсат берилмади",
+    ttsUnsupported: "⚠️ Бу қурилмада овозли ўқиб бериш (TTS) қўллаб-қувватланмайди",
     prayers: { Fajr: "Фаджр", Dhuhr: "Зухр", Asr: "Аср", Maghrib: "Магриб", Isha: "Иша" }
   }
 };
@@ -671,11 +698,21 @@ const i18nZikrs = [
 
 const zikrCollectionData = [
   {
+    id: "surah_kafirun",
+    key: "col_surah_kafirun",
+    uz: "Кофирун сураси (109-сура)",
+    ru: "Сура «Аль-Кафирун» (109)",
+    arabic: "قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+    readingCyrUz: "Қул йаа аййуҳал-каафируун. Лаа аъбуду маа таъбудуун. Ва лаа антум ъаабидууна маа аъбуд. Ва лаа ана ъаабидум-маа ъабадттум. Ва лаа антум ъаабидууна маа аъбуд. Лакум диинукум ва лийа диин.",
+    meaningUz: "1. Айт: «Эй кофирлар!\n2. Мен сизлар ибодат қилаётган нарсаларга ибодат қилмасман.\n3. Ва сизлар ҳам мен ибодат қилаётган Зотга ибодат қилувчи эмассизлар.\n4. Ва мен сизлар ибодат қилган нарсаларга ибодат қилувчи эмасман.\n5. Ва сизлар ҳам мен ибодат қилаётган Зотга ибодат қилувчи эмассизлар.\n6. Сизларга ўз динингиз, менга эса ўз диним»."
+  },
+  {
     id: "ya_fattah",
     key: "col_zikr_ya_fattah",
     uz: "Йа Фаттааҳ",
     ru: "Йа Фаттах",
     arabic: "يَا فَتَّاحُ",
+    readingCyrUz: "Йаа Фаттааҳ.",
     meaningUz: "Барча яхшилик, ризқ ва бахт эшикларини очувчи.",
     meaningRu: "Открывающий врата всякого блага, удела и счастья."
   },
@@ -695,6 +732,7 @@ const zikrCollectionData = [
     uz: "Субҳаналлоҳи ва биҳамдиҳи",
     ru: "Субханаллахи ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
+    readingCyrUz: "Субҳаналлоҳи ва биҳамдиҳи.",
     meaningUz: "Аллоҳга ҳамд айтиш билан Уни поклаб ёд этаман.",
     meaningRu: "Пречист Аллах и хвала Ему."
   },
@@ -704,6 +742,7 @@ const zikrCollectionData = [
     uz: "Аллоҳумма солли ала Муҳаммадин ва ала али Муҳаммад",
     ru: "Аллахумма салли 'аля Мухаммадин ва 'аля али Мухаммад",
     arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+    readingCyrUz: "Аллоҳумма солли ъалаа Муҳаммадин ва ъалаа аали Муҳаммад.",
     meaningUz: "Эй Аллоҳ! Муҳаммадга ва Муҳаммаднинг оиласига салавот юборгин.",
     meaningRu: "О Аллах, благослови Мухаммада и род Мухаммада."
   },
@@ -713,6 +752,7 @@ const zikrCollectionData = [
     uz: "Ла ҳавла ва ла қуввата илла биллаҳ",
     ru: "Ля хавля ва ля куввата илля биллях",
     arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّهِ",
+    readingCyrUz: "Лаа ҳавла ва лаа қуввата иллаа биллааҳ.",
     meaningUz: "Куч ва қувват фақат Буюк ва Олий Аллоҳдадир.",
     meaningRu: "Нет силы и могущества кроме как у Аллаха."
   },
@@ -722,6 +762,7 @@ const zikrCollectionData = [
     uz: "Астағфируллоҳал азийм ва атубу илайҳ",
     ru: "Астагфируллахаль 'Азима ва атубу iляйх",
     arabic: "أَسْتَغْفِرُ اللهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
+    readingCyrUz: "Астағфируллоҳал ъазийм ва атуубу илайҳ.",
     meaningUz: "Буюк Аллоҳдан мағфират сўрайман ва Унга тавба қиламан.",
     meaningRu: "Прошу прощения у Великого Аллаха и каюсь перед Ним."
   },
@@ -731,6 +772,7 @@ const zikrCollectionData = [
     uz: "Субҳаналлоҳил азийм ва биҳамдиҳи",
     ru: "Субханаллахиль 'Азими ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ",
+    readingCyrUz: "Субҳаналлоҳил ъазийм ва биҳамдиҳи.",
     meaningUz: "Буюк Аллоҳга ҳамд ва тасбеҳ айтаман.",
     meaningRu: "Пречист Великий Аллах и хвала Ему."
   }
@@ -801,6 +843,88 @@ document.body.addEventListener('click', () => {
     }).catch(() => {});
   }
 }, { once: true });
+
+/* ================= ОВОЗЛИ ЎҚИБ ЭШИТТИРИШ (TTS) ================= */
+let playingColIdx = null;
+const hasSpeechSynthesis = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+
+function stopSpeakingZikr() {
+  if (hasSpeechSynthesis) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+  playingColIdx = null;
+  updateListenButtonsUI();
+}
+
+function updateListenButtonsUI() {
+  const t = translations[currentLangCode];
+  document.querySelectorAll('.listen-zikr-btn').forEach(btn => {
+    const idx = Number(btn.dataset.listenIdx);
+    const isPlaying = playingColIdx === idx;
+    btn.textContent = isPlaying ? t.stopListenBtn : t.listenBtn;
+    btn.classList.toggle('playing', isPlaying);
+  });
+}
+
+function speakCollectionItem(idx) {
+  const t = translations[currentLangCode];
+  const item = zikrCollectionData[idx];
+  if (!item) return;
+
+  if (playingColIdx === idx) {
+    stopSpeakingZikr();
+    return;
+  }
+
+  if (!hasSpeechSynthesis) {
+    showToast(t.ttsUnsupported);
+    return;
+  }
+
+  // Агар микрофон (SpeechRecognition) ёқилган бўлса, овозлар тўқнашмаслиги учун тўхтатади
+  if (typeof isVoiceListening !== 'undefined' && isVoiceListening) {
+    stopVoiceMode();
+  }
+
+  stopSpeakingZikr();
+
+  const textToRead = (item.arabic || item.readingCyrUz || item[currentLangCode] || "").replace(/۝/g, " ").trim();
+  if (!textToRead) return;
+
+  try {
+    const utter = new SpeechSynthesisUtterance(textToRead);
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const arabicVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("ar"));
+    if (arabicVoice && item.arabic) {
+      utter.lang = arabicVoice.lang;
+      utter.voice = arabicVoice;
+    } else {
+      utter.lang = "ar-SA";
+    }
+    utter.rate = 0.88;
+
+    playingColIdx = idx;
+    updateListenButtonsUI();
+
+    utter.onend = () => {
+      playingColIdx = null;
+      updateListenButtonsUI();
+    };
+    utter.onerror = () => {
+      playingColIdx = null;
+      updateListenButtonsUI();
+    };
+
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    playingColIdx = null;
+    updateListenButtonsUI();
+    showToast(t.ttsUnsupported);
+  }
+}
+/* ============================================================== */
 
 function getZikrCount(key) {
   return parseInt(localStorage.getItem(key), 10) || 0;
@@ -1088,6 +1212,7 @@ voiceBtn.addEventListener('click', () => {
     return;
   }
 
+  stopSpeakingZikr();
   recognition = initUzbekSpeechRecognition();
   try {
     isVoiceListening = true;
@@ -1217,14 +1342,18 @@ function renderCollection() {
   const t = translations[currentLangCode];
   let html = "";
   zikrCollectionData.forEach((item, idx) => {
-    const title = item[currentLangCode];
-    const meaning = currentLangCode === 'ru' ? item.meaningRu : item.meaningUz;
+    const title = item[currentLangCode] || item.uz;
+    const meaning = currentLangCode === 'ru'
+      ? (item.meaningRu || item.meaningUz)
+      : (item.meaningUz || item.meaningRu);
     const readingHtml = item.readingCyrUz
-      ? `<div class="translit-text">🔤 <b>Ўқилиши:</b> ${item.readingCyrUz}</div>`
+      ? `<div class="translit-text">🔤 <b>Кириллча ўқилиши:</b> ${item.readingCyrUz}</div>`
       : "";
     const itemCount = getZikrCount(item.key);
     const isSelected = activeMode === 'collection' && currentCollectionIndex === idx;
+    const isPlaying = playingColIdx === idx;
     const btnLabel = isSelected ? t.selectedBadge : t.selectBtn;
+    const listenLabel = isPlaying ? t.stopListenBtn : t.listenBtn;
     html += `
       <div class="collection-card ${isSelected ? 'selected-col' : ''}">
         <div class="title-uz">${title}</div>
@@ -1233,15 +1362,27 @@ function renderCollection() {
         <div class="meaning">💡 ${meaning}</div>
         <div class="collection-footer">
           <span class="collection-count">${itemCount} ${t.unit}</span>
-          <button class="select-zikr-btn" data-col-idx="${idx}">${btnLabel}</button>
+          <div class="collection-actions">
+            <button class="listen-zikr-btn ${isPlaying ? 'playing' : ''}" data-listen-idx="${idx}">${listenLabel}</button>
+            <button class="select-zikr-btn" data-col-idx="${idx}">${btnLabel}</button>
+          </div>
         </div>
       </div>
     `;
   });
   const bodyEl = document.getElementById('collectionModalBody');
   bodyEl.innerHTML = html;
+
+  bodyEl.querySelectorAll('.listen-zikr-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakCollectionItem(Number(btn.dataset.listenIdx));
+    });
+  });
+
   bodyEl.querySelectorAll('.select-zikr-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      stopSpeakingZikr();
       const idx = Number(btn.dataset.colIdx);
       const item = zikrCollectionData[idx];
       if (!item) return;
@@ -1249,7 +1390,7 @@ function renderCollection() {
       currentCollectionIndex = idx;
       updateUI();
       document.getElementById('collectionModal').classList.remove('active');
-      showToast(`📖 ${item[currentLangCode]}`);
+      showToast(`📖 ${item[currentLangCode] || item.uz}`);
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     });
   });
@@ -1260,6 +1401,7 @@ collectionBtn.addEventListener('click', () => {
   document.getElementById('collectionModal').classList.add('active');
 });
 document.getElementById('closeCollectionModal').addEventListener('click', () => {
+  stopSpeakingZikr();
   document.getElementById('collectionModal').classList.remove('active');
 });
 
@@ -1308,7 +1450,7 @@ ratingBtn.addEventListener('click', async () => {
 
   zikrCollectionData.forEach(zikr => {
     const count = getZikrCount(zikr.key);
-    html += `<div class="rating-row"><span>📖 ${zikr[currentLangCode]}:</span> <b>${count} ${t.unit}</b></div>`;
+    html += `<div class="rating-row"><span>📖 ${zikr[currentLangCode] || zikr.uz}:</span> <b>${count} ${t.unit}</b></div>`;
   });
 
   html += `<div class="rating-row" style="border-top: 1px solid #f1c40f; padding-top: 6px; margin-top: 4px;">
