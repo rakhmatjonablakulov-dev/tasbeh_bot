@@ -74,7 +74,7 @@ body {
   gap: 5px;
   flex-wrap: wrap;
   justify-content: flex-end;
-  max-width: 280px;
+  max-width: 285px;
 }
 .action-btn {
   background: rgba(15, 40, 30, 0.88);
@@ -176,16 +176,16 @@ body {
   width: 100%;
 }
 
-/* ================= БЕГУВЧИ ВОЛНА (СУРА ЛЕНТАСИ) ================= */
+/* ================= БЕГУВЧИ ВОЛНА (ФАҚАТ КИРИЛЛЧА ЗИКР / СУРА ЛЕНТАСИ) ================= */
 .surah-marquee-box {
   display: none;
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   margin: 0 auto 8px;
-  background: rgba(8, 34, 26, 0.86);
-  border: 1px solid rgba(241, 196, 15, 0.65);
+  background: rgba(8, 34, 26, 0.9);
+  border: 1px solid rgba(241, 196, 15, 0.7);
   border-radius: 12px;
-  padding: 6px 8px;
+  padding: 8px 10px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(6px);
 }
@@ -197,11 +197,11 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   padding: 0 2px;
 }
 .surah-marquee-title {
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: bold;
   color: #f1c40f;
 }
@@ -209,9 +209,9 @@ body {
   background: rgba(241, 196, 15, 0.18);
   border: 1px solid #f1c40f;
   color: #ffe875;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -224,14 +224,17 @@ body {
   white-space: nowrap;
   position: relative;
   width: 100%;
+  padding: 2px 0;
 }
 .surah-marquee-content {
   display: inline-block;
   padding-left: 100%;
-  font-size: 13px;
-  color: #ffffff;
-  font-weight: 500;
-  animation: surahWaveScroll 24s linear infinite;
+  font-size: 17.5px;
+  color: #ffe875;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  will-change: transform;
+  animation: surahWaveScroll 36s linear infinite;
 }
 .surah-marquee-content:hover {
   animation-play-state: paused;
@@ -244,7 +247,7 @@ body {
     transform: translate3d(-100%, 0, 0);
   }
 }
-/* =============================================================== */
+/* ================================================================================= */
 
 .badges-row {
   display: flex;
@@ -294,10 +297,10 @@ body {
   direction: rtl;
 }
 .counter-label {
-  font-size: 12px;
+  font-size: 13px;
   color: #a3e4d7;
   margin-top: 4px;
-  font-weight: 500;
+  font-weight: 600;
   text-shadow: 0 1px 3px rgba(0,0,0,0.9);
 }
 .voice-status-bar {
@@ -398,9 +401,9 @@ body {
 .modal-content {
   background: linear-gradient(135deg, #0b3c2e, #062e21);
   border: 2px solid #f1c40f;
-  width: 92%;
-  max-width: 380px;
-  max-height: 85vh;
+  width: 94%;
+  max-width: 410px;
+  max-height: 86vh;
   overflow-y: auto;
   padding: 16px;
   border-radius: 18px;
@@ -408,23 +411,23 @@ body {
   box-shadow: 0 10px 30px rgba(0,0,0,0.85);
 }
 .modal-title {
-  font-size: 16px;
+  font-size: 17px;
   color: #f1c40f;
   margin-bottom: 10px;
   font-weight: bold;
 }
 .modal-body {
-  font-size: 12px;
+  font-size: 13px;
   color: #e2e8f0;
   margin-bottom: 14px;
-  line-height: 1.4;
+  line-height: 1.5;
   text-align: left;
   background: rgba(0,0,0,0.28);
   padding: 10px;
   border-radius: 10px;
 }
 .section-subtitle {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
   color: #f1c40f;
   margin: 10px 0 6px;
@@ -450,11 +453,11 @@ body {
   background: linear-gradient(135deg, #f1c40f, #d4ac0d);
   border: none;
   color: #062e21;
-  padding: 7px 18px;
+  padding: 8px 20px;
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 13px;
 }
 .audio-test-btn {
   background: rgba(241, 196, 15, 0.15);
@@ -480,21 +483,21 @@ body {
   background: rgba(15, 45, 35, 0.85);
   border: 1px solid rgba(241, 196, 15, 0.4);
   border-radius: 10px;
-  padding: 10px;
-  margin-bottom: 10px;
+  padding: 11px;
+  margin-bottom: 11px;
 }
 .collection-card.selected-col {
   border-color: #f1c40f;
   box-shadow: 0 0 10px rgba(241, 196, 15, 0.25);
 }
 .collection-card .title-uz {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: bold;
   color: #f1c40f;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 .collection-card .ar-text {
-  font-size: 16px;
+  font-size: 17px;
   color: #ffffff;
   text-align: right;
   margin: 4px 0;
@@ -502,22 +505,23 @@ body {
   line-height: 1.55;
 }
 .collection-card .translit-text {
-  font-size: 11.5px;
+  font-size: 15px;
+  font-weight: 600;
   color: #ffe875;
-  margin: 6px 0;
-  padding: 6px 8px;
-  background: rgba(0, 0, 0, 0.25);
-  border-left: 2px solid #f1c40f;
+  margin: 7px 0;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.28);
+  border-left: 3px solid #f1c40f;
   border-radius: 6px;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 .collection-card .meaning {
-  font-size: 11px;
+  font-size: 12.5px;
   color: #a3e4d7;
   font-style: italic;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
   white-space: pre-line;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 .collection-footer {
   display: flex;
@@ -536,9 +540,9 @@ body {
   background: rgba(241, 196, 15, 0.16);
   border: 1px solid #f1c40f;
   color: #ffe875;
-  padding: 4px 9px;
+  padding: 5px 10px;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -548,7 +552,7 @@ body {
   color: #ffffff;
 }
 .collection-count {
-  font-size: 11px;
+  font-size: 12px;
   color: #ffe875;
   font-weight: bold;
 }
@@ -556,11 +560,45 @@ body {
   background: #f1c40f;
   color: #0b3c2e;
   border: none;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: bold;
   cursor: pointer;
+}
+.quran-search-input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(241, 196, 15, 0.6);
+  background: #072e20;
+  color: #ffffff;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+}
+.quran-surah-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.quran-surah-item:last-child {
+  border-bottom: none;
+}
+.quran-surah-info {
+  text-align: left;
+}
+.quran-surah-name {
+  font-size: 14.5px;
+  font-weight: bold;
+  color: #ffe875;
+}
+.quran-surah-meta {
+  font-size: 12px;
+  color: #a3e4d7;
 }
 </style>
 </head>
@@ -576,7 +614,7 @@ body {
     <div class="top-btns">
       <button class="action-btn" id="voiceBtn">🎙 Овоз</button>
       <button class="action-btn" id="quranBtn">📖 Қуръон</button>
-      <button class="action-btn" id="collectionBtn">📚 Тўплам</button>
+      <button class="action-btn" id="collectionBtn">📚 ЗИКРЛАР</button>
       <button class="action-btn" id="prayerBtn">🕌 Намоз</button>
       <button class="action-btn rating-menu-btn" id="ratingBtn">🏆 Рейтинг: 0</button>
       <button class="action-btn" id="langToggleBtn">🌐 UZ</button>
@@ -602,10 +640,10 @@ body {
 </div>
 
 <div class="counter-container">
-  <!-- Сура очилганда счётчик устидан бегувчи волна шаклида кўринувчи блок -->
+  <!-- Зикр ёки сура очилганда счётчик устидан бегувчи волна шаклида кўринувчи блок (фақат кириллча) -->
   <div class="surah-marquee-box" id="surahMarqueeBox">
     <div class="surah-marquee-top">
-      <span class="surah-marquee-title" id="surahMarqueeTitle">📖 Сура</span>
+      <span class="surah-marquee-title" id="surahMarqueeTitle">📖 Зикр</span>
       <button class="surah-audio-mini-btn" id="surahMarqueeAudioBtn">🔊 Тинглаш</button>
     </div>
     <div class="surah-marquee-track">
@@ -669,13 +707,23 @@ body {
 
 <div class="modal-overlay" id="collectionModal">
   <div class="modal-content">
-    <div class="modal-title" id="collectionModalTitle">📚 Зикр ва Саловатлар тўплами</div>
+    <div class="modal-title" id="collectionModalTitle">📚 ЗИКРЛАР тўплами</div>
     <div class="modal-body" id="collectionModalBody"></div>
     <button class="modal-close-btn" id="closeCollectionModal">Ёпиш</button>
   </div>
 </div>
 
+<div class="modal-overlay" id="quranModal">
+  <div class="modal-content">
+    <div class="modal-title" id="quranModalTitle">📖 Қуръон суралари (114 та)</div>
+    <input type="text" class="quran-search-input" id="quranSearchInput" placeholder="Сура номи ёки рақамини ёзинг...">
+    <div class="modal-body" id="quranModalBody"></div>
+    <button class="modal-close-btn" id="closeQuranModal">Ёпиш</button>
+  </div>
+</div>
+
 <audio id="azhanAudio" src="https://islamic-audio.com/Azan/makkah.mp3" preload="auto"></audio>
+<audio id="ttsFallbackAudio" preload="none"></audio>
 
 <script>
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -700,7 +748,7 @@ const translations = {
     quranBtn: "📖 Қуръон",
     ratingPrefix: "🏆 Рейтинг",
     prayerText: "🕌 Намоз",
-    collectionText: "📚 Тўплам",
+    collectionText: "📚 ЗИКРЛАР",
     totalText: "Жами зикр",
     syncText: "📤 Рейтингга юбориш",
     tap: "Зикр",
@@ -709,8 +757,8 @@ const translations = {
     nextLabel: "Кейинги:",
     prayerModalTitle: "🕌 Намоз вақтлари ва Азон",
     statModalTitle: "🏆 Фойдаланувчилар рейтинги",
-    collModalTitle: "📚 Зикр ва Саловатлар тўплами",
-    quranModalTitle: "📖 Қуръон суралари",
+    collModalTitle: "📚 ЗИКРЛАР тўплами",
+    quranModalTitle: "📖 Қуръон суралари (114 та)",
     close: "Ёпиш",
     confirmReset: "Ушбу зикр ҳисобини ноль ҳолатга келтиришга ишончингиз комилми?",
     selectBtn: "Танлаш 🎯",
@@ -727,7 +775,7 @@ const translations = {
     voiceListening: "🎙 Зикрни айтинг (орасида 1 сек вақт сақланади)...",
     voiceStopped: "⏹ Овозли режим ўчирилди",
     voiceDenied: "⚠️ Микрофонга рухсат берилмади",
-    ttsUnsupported: "⚠️ Бу қурилмада овозли ўқиб бериш (TTS) қўллаб-қувватланмайди",
+    ttsUnsupported: "⚠️ Овозли эшитиш ушбу қурилмада мавжуд эмас",
     prayers: { Fajr: "Бомдод", Dhuhr: "Пешин", Asr: "Аср", Maghrib: "Шом", Isha: "Хуфтон" }
   },
   ru: {
@@ -737,7 +785,7 @@ const translations = {
     quranBtn: "📖 Коран",
     ratingPrefix: "🏆 Рейтинг",
     prayerText: "🕌 Намаз",
-    collectionText: "📚 Сборник",
+    collectionText: "📚 ЗИКРЛАР",
     totalText: "Всего зикров",
     syncText: "📤 В рейтинг",
     tap: "Зикр",
@@ -746,8 +794,8 @@ const translations = {
     nextLabel: "Следующий:",
     prayerModalTitle: "🕌 Время намаза и Азан",
     statModalTitle: "🏆 Рейтинг пользователей",
-    collModalTitle: "📚 Сборник зикров и салаватов",
-    quranModalTitle: "📖 Суры Корана",
+    collModalTitle: "📚 ЗИКРЛАР сборник",
+    quranModalTitle: "📖 Суры Корана (114)",
     close: "Закрыть",
     confirmReset: "Вы уверены, что хотите обнулить счётчик этого зикра?",
     selectBtn: "Выбрать 🎯",
@@ -764,17 +812,17 @@ const translations = {
     voiceListening: "🎙 Зикрни айтинг (орасида 1 сек вақт сақланади)...",
     voiceStopped: "⏹ Овозли режим ўчирилди",
     voiceDenied: "⚠️ Микрофонга рухсат берилмади",
-    ttsUnsupported: "⚠️ Бу қурилмада овозли ўқиб бериш (TTS) қўллаб-қувватланмайди",
+    ttsUnsupported: "⚠️ Овозли эшитиш ушбу қурилмада мавжуд эмас",
     prayers: { Fajr: "Фаджр", Dhuhr: "Зухр", Asr: "Аср", Maghrib: "Магриб", Isha: "Иша" }
   }
 };
 
 let currentLangCode = 'uz';
-let activeMode = 'main'; // 'main' | 'collection'
+let activeMode = 'main'; // 'main' | 'collection' | 'quran'
 let currentZikrIndex = 0;
 let currentCollectionIndex = null;
+let currentQuranSurahIndex = null;
 let isAdBusy = false;
-let modalFilterType = 'all'; // 'all' | 'quran'
 
 const i18nZikrs = [
   { uz: "Субҳаналлоҳ", ru: "Субханаллах", arabic: "سُبْحَانَ ٱللَّهِ", key: "tasbih_subhanallah" },
@@ -788,91 +836,209 @@ const i18nZikrs = [
 const zikrCollectionData = [
   {
     id: "surah_kafirun",
-    isSurah: true,
     key: "col_surah_kafirun",
     uz: "Кофирун сураси (109-сура)",
     ru: "Сура «Аль-Кафирун» (109)",
     arabic: "قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
     readingCyrUz: "Қул йаа аййуҳал-каафируун. Лаа аъбуду маа таъбудуун. Ва лаа антум ъаабидууна маа аъбуд. Ва лаа ана ъаабидум-маа ъабадттум. Ва лаа антум ъаабидууна маа аъбуд. Лакум диинукум ва лийа диин.",
+    waveSpeedSec: 52,
     meaningUz: "1. Айт: «Эй кофирлар!\n2. Мен сизлар ибодат қилаётган нарсаларга ибодат қилмасман.\n3. Ва сизлар ҳам мен ибодат қилаётган Зотга ибодат қилувчи эмассизлар.\n4. Ва мен сизлар ибодат қилган нарсаларга ибодат қилувчи эмасман.\n5. Ва сизлар ҳам мен ибодат қилаётган Зотга ибодат қилувчи эмассизлар.\n6. Сизларга ўз динингиз, менга эса ўз диним»."
   },
   {
     id: "ya_fattah",
-    isSurah: false,
     key: "col_zikr_ya_fattah",
     uz: "Йа Фаттааҳ",
     ru: "Йа Фаттах",
     arabic: "يَا فَتَّاحُ",
     readingCyrUz: "Йаа Фаттааҳ.",
+    waveSpeedSec: 28,
     meaningUz: "Барча яхшилик, ризқ ва бахт эшикларини очувчи.",
     meaningRu: "Открывающий врата всякого блага, удела и счастья."
   },
   {
     id: "surah_ikhlas",
-    isSurah: true,
     key: "col_zikr_surah_ikhlas",
     uz: "Ихлос сураси (112-сура)",
     ru: "Сура «Аль-Ихлас» (112-сура)",
     arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
     readingCyrUz: "Қул ҳуваллоҳу аҳад. Аллоҳус сомад. Лам ялид ва лам йўлад. Ва лам якуллаҳу куфуван аҳад.",
+    waveSpeedSec: 36,
     meaningUz: "1. Айт: «У Аллоҳ ягонадир.\n2. Аллоҳ Сомад (беҳожат, ҳеч кимга муҳтож эмас, барча Унга муҳтож)дир.\n3. У туғмаган ва туғилмагандир.\n4. Ва Унга ҳеч ким тенг бўлмагандир».",
     meaningRu: "1. Скажи: «Он — Аллах Единый,\n2. Аллах Вечный (Самодостаточный, в котором все нуждаются).\n3. Он не родил и не был рожден,\n4. и нет никого, равного Ему»."
   },
   {
     id: "subhanallahi_wa_bihamdihi",
-    isSurah: false,
     key: "col_zikr_subhanallahi_wa_bihamdihi",
     uz: "Субҳаналлоҳи ва биҳамдиҳи",
     ru: "Субханаллахи ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳи ва биҳамдиҳи.",
+    waveSpeedSec: 30,
     meaningUz: "Аллоҳга ҳамд айтиш билан Уни поклаб ёд этаман.",
     meaningRu: "Пречист Аллах и хвала Ему."
   },
   {
     id: "salawat_ibrahimiyya_short",
-    isSurah: false,
     key: "col_zikr_salawat_muhammad",
     uz: "Аллоҳумма солли ала Муҳаммадин ва ала али Муҳаммад",
     ru: "Аллахумма салли 'аля Мухаммадин ва 'аля али Мухаммад",
     arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
     readingCyrUz: "Аллоҳумма солли ъалаа Муҳаммадин ва ъалаа аали Муҳаммад.",
+    waveSpeedSec: 34,
     meaningUz: "Эй Аллоҳ! Муҳаммадга ва Муҳаммаднинг оиласига салавот юборгин.",
     meaningRu: "О Аллах, благослови Мухаммада и род Мухаммада."
   },
   {
     id: "la_hawla",
-    isSurah: false,
     key: "col_zikr_la_hawla",
     uz: "Ла ҳавла ва ла қуввата илла биллаҳ",
     ru: "Ля хавля ва ля куввата илля биллях",
     arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّهِ",
     readingCyrUz: "Лаа ҳавла ва лаа қуввата иллаа биллааҳ.",
+    waveSpeedSec: 32,
     meaningUz: "Куч ва қувват фақат Буюк ва Олий Аллоҳдадир.",
     meaningRu: "Нет силы и могущества кроме как у Аллаха."
   },
   {
     id: "astagfirullah_azim",
-    isSurah: false,
     key: "col_zikr_astagfirullah_azim",
     uz: "Астағфируллоҳал азийм ва атубу илайҳ",
     ru: "Астагфируллахаль 'Азима ва атубу iляйх",
     arabic: "أَسْتَغْفِرُ اللهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
     readingCyrUz: "Астағфируллоҳал ъазийм ва атуубу илайҳ.",
+    waveSpeedSec: 32,
     meaningUz: "Буюк Аллоҳдан мағфират сўрайман ва Унга тавба қиламан.",
     meaningRu: "Прошу прощения у Великого Аллаха и каюсь перед Ним."
   },
   {
     id: "subhanallahil_azim_wa_bihamdihi",
-    isSurah: false,
     key: "col_zikr_subhanallahil_azim",
     uz: "Субҳаналлоҳил азийм ва биҳамдиҳи",
     ru: "Субханаллахиль 'Азими ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳил ъазийм ва биҳамдиҳи.",
+    waveSpeedSec: 32,
     meaningUz: "Буюк Аллоҳга ҳамд ва тасбеҳ айтаман.",
     meaningRu: "Пречист Великий Аллах и хвала Ему."
   }
+];
+
+// Қуръони Каримдаги барча 114 та сура (кириллча)
+const quranSurahs114 = [
+  [1, "Фотиҳа", 7, "Бисмиллааҳир-роҳмаанир-роҳиим. Алҳамду лиллааҳи роббил-ъааламиин. Ар-роҳмаанир-роҳиим. Маалики йавмид-диин. Иййаака наъбуду ва иййаака настаъиин. Иҳдинас-сироотол-мустақиим. Сироотол-лазиина анъамта ъалайҳим ғойрил-мағдууби ъалайҳим ва лад-дооллиин."],
+  [2, "Бақара", 286, "Алиф лаам миим. Зааликал-китаабу лаа ройба фииҳи ҳудал-лил-муттақиин."],
+  [3, "Оли Имрон", 200, "Алиф лаам миим. Аллооҳу лаа илааҳа иллаа ҳувал-ҳаййул-қоййуум."],
+  [4, "Нисо", 176, "Йаа аййуҳан-наасуттақуу роббакумул-лазии холақокум мин нафсим-вааҳидаҳ."],
+  [5, "Моида", 120, "Йаа аййуҳал-лазиина аамануу авфуу бил-ъуқууд."],
+  [6, "Анъом", 165, "Алҳамду лиллааҳил-лазии холақос-самааваати вал-арз."],
+  [7, "Аъроф", 206, "Алиф лаам миим соод. Китаабун унзила илайка фалаа йакун фии содрика ҳораж."],
+  [8, "Анфол", 75, "Йас-алуунка ъанил-анфаал, қулил-анфаалу лиллааҳи вар-росуул."],
+  [9, "Тавба", 129, "Барооатум-миналлооҳи ва росуулиҳи илал-лазиина ъааҳадттум минал-мушрикиин."],
+  [10, "Юнус", 109, "Алиф лаа роо. Тилкя ааяатул-китаабил-ҳакиим."],
+  [11, "Ҳуд", 123, "Алиф лаа роо. Китаабун уҳкимат ааяаатуҳу сумма фуссилат мин ладун ҳакимин хобиир."],
+  [12, "Юсуф", 111, "Алиф лаа роо. Тилкя ааяатул-китаабил-мубиин."],
+  [13, "Раъд", 43, "Алиф лаам миим роо. Тилкя ааяаатул-китааб."],
+  [14, "Иброҳим", 52, "Алиф лаа роо. Китаабун анзалнааҳу илайка литухрижан-нааса миназ-зулумаати илан-нуур."],
+  [15, "Ҳижр", 99, "Алиф лаа роо. Тилкя ааяаатул-китааби ва қур-ааним-мубиин."],
+  [16, "Наҳл", 128, "Атаа амруллооҳи фалаа тастаъжилууҳу, субҳаанаҳу ва таъаалаа ъаммаа йушрикуун."],
+  [17, "Исро", 111, "Субҳаанал-лазии асроо биъабдиҳи лайлам-минал-масжидил-ҳарооми илал-масжидил-ақсоо."],
+  [18, "Каҳф", 110, "Алҳамду лиллааҳил-лазии анзала ъалаа ъабдиҳил-китааба ва лам йаж-ъал лаҳу ъиваж."],
+  [19, "Марям", 98, "Кааф ҳаа йаа ъайн соод. Зикру роҳмати роббика ъабдаҳу закариййаа."],
+  [20, "Тоҳо", 135, "Тоо ҳаа. Маа анзалнаа ъалайкал-қур-аана литашқо."],
+  [21, "Анбиё", 112, "Иқтароба лин-нааси ҳисаабуҳум ва ҳум фии ғофлатим-муъридуун."],
+  [22, "Ҳаж", 78, "Йаа аййуҳан-наасуттақуу роббакум, инна залзалаатас-сааъати шай-ун ъазиим."],
+  [23, "Муъминун", 118, "Қод афлаҳал-муъминуун, аллазиина ҳум фии солаатиҳим хоошиъуун."],
+  [24, "Нур", 64, "Сууратун анзалнааҳаа ва фароднааҳаа ва анзалнаа фииҳаа ааяаатим-баййинаат."],
+  [25, "Фурқон", 77, "Табаарокал-лазии наззалал-фурқоона ъалаа ъабдиҳи лийакууна лил-ъааламиина назииро."],
+  [26, "Шуаро", 227, "Тоо сиин миим. Тилкя ааяаатул-китаабил-мубиин."],
+  [27, "Намл", 93, "Тоо сиин. Тилкя ааяаатул-қур-аани ва китаабим-мубиин."],
+  [28, "Қасас", 88, "Тоо сиин миим. Тилкя ааяаатул-китаабил-мубиин."],
+  [29, "Анкабут", 69, "Алиф лаам миим. Аҳасибан-наасу ай йутрокуу ай йақуулуу ааманнаа ва ҳум лаа йуфтануун."],
+  [30, "Рум", 60, "Алиф лаам миим. Ғулибатир-руум, фии аднал-арди ва ҳум мим баъди ғолабиҳим сайағлибуун."],
+  [31, "Луқмон", 34, "Алиф лаам миим. Тилкя ааяаатул-китаабил-ҳакиим."],
+  [32, "Сажда", 30, "Алиф лаам миим. Танзиилул-китааби лаа ройба фииҳи мир-роббил-ъааламиин."],
+  [33, "Аҳзоб", 73, "Йаа аййуҳан-набиййуттақиллааҳа ва лаа тутиъил-каафириина вал-мунаафиқиин."],
+  [34, "Сабаъ", 54, "Алҳамду лиллааҳил-лазии лаҳу маа фис-самааваати ва маа фил-ард."],
+  [35, "Фотир", 45, "Алҳамду лиллааҳи фаатирис-самааваати вал-ард, жааъилил-малаа-икати русулан улии ажниҳатин маснаа ва сулааса ва рубааъ."],
+  [36, "Ёсин", 83, "Йаа сиин. Вал-қур-аанил-ҳакиим, иннака ламинал-мурсалиин, ъалаа сироотим-мустақиим."],
+  [37, "Соффат", 182, "Вас-сооффаати соффаа, фаз-заажирооти зажроа, фат-таалийаати зикро."],
+  [38, "Сод", 88, "Соод. Вал-қур-аани зиз-зикр."],
+  [39, "Зумар", 75, "Танзиилул-китааби миналлооҳил-ъазиизил-ҳакиим."],
+  [40, "Ғофир", 85, "Ҳаа миим. Танзиилул-китааби миналлооҳил-ъазиизил-ъалиим."],
+  [41, "Фуссилат", 54, "Ҳаа миим. Танзиилум-минар-роҳмаанир-роҳиим."],
+  [42, "Шўро", 53, "Ҳаа миим ъайн сиин қооф."],
+  [43, "Зухруф", 89, "Ҳаа миим. Вал-китаабил-мубиин."],
+  [44, "Духон", 59, "Ҳаа миим. Вал-китаабил-мубиин."],
+  [45, "Жосия", 37, "Ҳаа миим. Танзиилул-китааби миналлооҳил-ҳакиим."],
+  [46, "Аҳқоф", 35, "Ҳаа миим. Танзиилул-китааби миналлооҳил-ъазиизил-ҳакиим."],
+  [47, "Муҳаммад", 38, "Аллазиина кафаруу ва соддуу ъан сабиилиллааҳи адоолла аъмаалаҳум."],
+  [48, "Фатҳ", 29, "Иннаа фатаҳнаа лака фатҳам-мубиинаа."],
+  [49, "Ҳужурот", 18, "Йаа аййуҳал-лазиина аамануу лаа туқоддимуу байнайадайиллааҳи ва росуулиҳи."],
+  [50, "Қоф", 45, "Қооф. Вал-қур-аанил-мажиид."],
+  [51, "Зориёт", 60, "Ваз-заарийаати зарваа, фаз-заажирооти зажроа."],
+  [52, "Тур", 49, "Ват-туур, ва китаабим-мастуур."],
+  [53, "Нажм", 62, "Ван-нажми изаа ҳаваа, маа долла соҳибукум ва маа ғоваа."],
+  [54, "Қамар", 55, "Иқтаробатис-сааъату ваншаққол-қомар."],
+  [55, "Ар-Роҳман", 78, "Ар-роҳмаан, ъалламал-қур-аан, холақол-инсаан, ъалламал-байаан."],
+  [56, "Воқеа", 96, "Изаа вақоъатил-ваақиъаҳ, лайса ливақъатиҳаа каазибаҳ."],
+  [57, "Ҳадид", 29, "Саббаҳа лиллааҳи маа фис-самааваати вал-ард, ва ҳувал-ъазиизул-ҳакиим."],
+  [58, "Мужодала", 22, "Қод самиъаллооҳу қовлал-латии тужаадилука фии завжиҳаа ва таштакии илаллооҳ."],
+  [59, "Ҳашр", 24, "Саббаҳа лиллааҳи маа фис-самааваати ва маа фил-ард, ва ҳувал-ъазиизул-ҳакиим."],
+  [60, "Мумтаҳана", 13, "Йаа аййуҳал-лазиина аамануу лаа таттахизуу ъадуввии ва ъадуввакум авлийаа."],
+  [61, "Соф", 14, "Саббаҳа лиллааҳи маа фис-самааваати ва маа фил-ард, ва ҳувал-ъазиизул-ҳакиим."],
+  [62, "Жума", 11, "Йусаббиҳу лиллааҳи маа фис-самааваати ва маа фил-ардил-маликил-қуддуусил-ъазиизил-ҳакиим."],
+  [63, "Мунофиқун", 11, "Изаа жаа-акал-мунаафиқууна қоолуу нашҳаду иннака ларосуулуллооҳ."],
+  [64, "Тағобун", 18, "Йусаббиҳу лиллааҳи маа фис-самааваати ва маа фил-ард, лаҳул-мулку ва лаҳул-ҳамд."],
+  [65, "Талоқ", 12, "Йаа аййуҳан-набиййу изаа толлақтумун-нисаа-а фатоллиқууҳунна лиъиддатиҳинна."],
+  [66, "Таҳрим", 12, "Йаа аййуҳан-набиййу лима туҳарриму маа аҳаллаллооҳу лак."],
+  [67, "Мулк", 30, "Табаарокал-лазии бийадиҳил-мулку ва ҳува ъалаа кулли шай-ин қодиир."],
+  [68, "Қалам", 52, "Нуун. Вал-қолами ва маа йастуруун."],
+  [69, "Ҳааққо", 52, "Ал-ҳааққоҳ, мал-ҳааққоҳ."],
+  [70, "Маориж", 44, "Са-ала саа-илум-биъазаабим-ваақиъ."],
+  [71, "Нуҳ", 28, "Иннаа арсалнаа нууҳан илаа қовмиҳии ан анзир қовмака мин қобли ай йаътийаҳум ъазаабун алиим."],
+  [72, "Жин", 28, "Қул ууҳийа илаййа аннаҳустамаъа нафарум-минал-жинни фақоолуу иннаа самиънаа қур-аанан ъажабаа."],
+  [73, "Муззаммил", 20, "Йаа аййуҳал-муззаммил, қумил-лайла иллаа қолиилаа."],
+  [74, "Муддассир", 56, "Йаа аййуҳал-муддассир, қум фа-анзир, ва роббака факаббир."],
+  [75, "Қиёмат", 40, "Лаа уқсиму бийавмил-қийаамаҳ, ва лаа уқсиму бин-нафсил-лавваамаҳ."],
+  [76, "Инсон", 31, "Ҳал атаа ъалал-инсаани ҳиинум-минад-даҳри лам йакун шай-ам-мазкууро."],
+  [77, "Мурсалот", 50, "Вал-мурсалаати ъурфаа, фал-ъаасифаати ъасфаа."],
+  [78, "Набаъ", 40, "Ъамма йатасаа-алуун, ъанин-наба-ил-ъазиим."],
+  [79, "Нозиот", 46, "Ван-наазиъаати ғорқоа, ван-наашитооти наштоа."],
+  [80, "Абаса", 42, "Ъабаса ва таваллаа, ан жаа-аҳул-аъмаа."],
+  [81, "Таквир", 29, "Изаш-шамсу куввирот, ва изан-нужуумункадарот."],
+  [82, "Инфитор", 19, "Изас-самаа-унфаторот, ва изал-каваакибунтасарот."],
+  [83, "Мутоффифин", 36, "Вайлул-лил-мутоффифиин, аллазиина изаактаалуу ъалан-нааси йаставфуун."],
+  [84, "Иншиқоқ", 25, "Изас-самаа-уншаққот, ва азинат лироббиҳаа ва ҳуққот."],
+  [85, "Буруж", 22, "Вас-самаа-и заатил-бурууж, вал-йавмил-мавъууд."],
+  [86, "Ториқ", 17, "Вас-самаа-и ват-тоориқ, ва маа адроока мат-тоориқ, ан-нажмус-саақиб."],
+  [87, "Аъло", 19, "Саббиҳисма роббикал-аълаа, аллазии холақо фасавваа."],
+  [88, "Ғошия", 26, "Ҳал атаака ҳодиисул-ғоошийаҳ."],
+  [89, "Фажр", 30, "Вал-фажр, ва лайаалин ъашр."],
+  [90, "Балад", 20, "Лаа уқсиму биҳаазал-балад, ва анта ҳиллум-биҳаазал-балад."],
+  [91, "Шамс", 15, "Ваш-шамси ва дуҳааҳаа, вал-қомари изаа талааҳаа."],
+  [92, "Лайл", 21, "Вал-лайли изаа йағшаа, ван-наҳаари изаа тажаллаа."],
+  [93, "Зуҳо", 11, "Вад-дуҳаа, вал-лайли изаа сажаа, маа ваддаъака роббука ва маа қолаа."],
+  [94, "Шарҳ", 8, "Алам нашроҳ лака содрок, ва вадоънаа ъанка визрок."],
+  [95, "Тийн", 8, "Ват-тиини ваз-зайтуун, ва туури сииниин, ва ҳаазал-баладил-амиин."],
+  [96, "Алақ", 19, "Иқроъ бисми роббикал-лазии холақ, холақол-инсаана мин ъалақ."],
+  [97, "Қадр", 5, "Иннаа анзалнааҳу фии лайлатил-қодр, ва маа адроока маа лайлатул-қодр."],
+  [98, "Баййина", 8, "Лам йакунил-лазиина кафаруу мин аҳлил-китааби вал-мушрикиина мунфаккиина ҳаттаа таътийаҳумул-баййинаҳ."],
+  [99, "Залзала", 8, "Изаа зулзилатил-арду зилзаалаҳаа, ва ахрожатил-арду асқоалаҳаа."],
+  [100, "Одиёт", 11, "Вал-ъаадийаати добҳаа, фал-муурийаати қодҳаа."],
+  [101, "Қориъа", 11, "Ал-қоориъаҳ, мал-қоориъаҳ, ва маа адроока мал-қоориъаҳ."],
+  [102, "Такасур", 8, "Алҳаакумут-такаасур, ҳаттаа зуртумул-мақообир."],
+  [103, "Аср", 3, "Вал-ъаср, иннал-инсаана лафии хуср, иллал-лазиина аамануу ва ъамилус-соолиҳаати ва таваасов бил-ҳаққи ва таваасов бис-собр."],
+  [104, "Ҳумаза", 9, "Вайлул-ликулли ҳумазатил-лумазаҳ."],
+  [105, "Фил", 5, "Алам таро кайфа фаъала роббука би-асҳаабил-фиил."],
+  [106, "Қурайш", 4, "Ли-иилаафи қуройш, иилаафиҳим риҳлааташ-шитаа-и вас-сойф."],
+  [107, "Моун", 7, "Аро-айтал-лазии йуказзибу бид-диин."],
+  [108, "Кавсар", 3, "Иннаа аътойнаакал-кавсар, фасолли лироббика ванҳар, инна шаани-ака ҳувал-абтар."],
+  [109, "Кофирун", 6, "Қул йаа аййуҳал-каафируун. Лаа аъбуду маа таъбудуун. Ва лаа антум ъаабидууна маа аъбуд. Ва лаа ана ъаабидум-маа ъабадттум. Ва лаа антум ъаабидууна маа аъбуд. Лакум диинукум ва лийа диин."],
+  [110, "Наср", 3, "Изаа жаа-а насруллооҳи вал-фатҳ, ва ро-айтан-нааса йадхулууна фии дииниллааҳи афваажаа."],
+  [111, "Масад", 5, "Таббат йадаа абии лаҳабив-ва табб, маа ағнаа ъанҳу маалуҳу ва маа касаб."],
+  [112, "Ихлос", 4, "Қул ҳуваллооҳу аҳад. Аллооҳус сомад. Лам ялид ва лам йўлад. Ва лам якуллаҳу куфуван аҳад."],
+  [113, "Фалақ", 5, "Қул аъуузу бироббил-фалақ, мин шарри маа холақ, ва мин шарри ғоосиқин изаа вақоб."],
+  [114, "Нос", 6, "Қул аъуузу бироббин-наас, маликин-наас, илааҳин-наас, мин шаррил-васваасил-хоннаас."]
 ];
 
 const voiceBtn = document.getElementById('voiceBtn');
@@ -897,11 +1063,15 @@ const liveClock = document.getElementById('liveClock');
 const nextPrayerName = document.getElementById('nextPrayerName');
 const nextPrayerCountdown = document.getElementById('nextPrayerCountdown');
 const azhanAudio = document.getElementById('azhanAudio');
+const ttsFallbackAudio = document.getElementById('ttsFallbackAudio');
 const citySelect = document.getElementById('citySelect');
 const surahMarqueeBox = document.getElementById('surahMarqueeBox');
 const surahMarqueeTitle = document.getElementById('surahMarqueeTitle');
 const surahMarqueeContent = document.getElementById('surahMarqueeContent');
 const surahMarqueeAudioBtn = document.getElementById('surahMarqueeAudioBtn');
+const quranModal = document.getElementById('quranModal');
+const quranSearchInput = document.getElementById('quranSearchInput');
+const quranModalBody = document.getElementById('quranModalBody');
 
 let prayerTimings = {
   "Tashkent": { Fajr: "05:30", Dhuhr: "12:15", Asr: "15:40", Maghrib: "17:10", Isha: "18:40" },
@@ -946,17 +1116,27 @@ document.body.addEventListener('click', () => {
   }
 }, { once: true });
 
-/* ================= ОВОЗЛИ ЎҚИБ ЭШИТТИРИШ (TTS) ================= */
-let playingColIdx = null;
+/* ================= БАРЧА ҚУРИЛМАЛАРДА ИШЛОВЧИ ОВОЗЛИ ЭШИТИШ ================= */
+let playingActiveAudio = false;
+let ttsWatchdogTimer = null;
 const hasSpeechSynthesis = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
 
 function stopSpeakingZikr() {
+  clearTimeout(ttsWatchdogTimer);
+  ttsWatchdogTimer = null;
+
   if (hasSpeechSynthesis) {
     try {
       window.speechSynthesis.cancel();
     } catch (e) {}
   }
-  playingColIdx = null;
+
+  try {
+    ttsFallbackAudio.pause();
+    ttsFallbackAudio.currentTime = 0;
+  } catch (e) {}
+
+  playingActiveAudio = false;
   updateListenButtonsUI();
 }
 
@@ -964,95 +1144,171 @@ function updateListenButtonsUI() {
   const t = translations[currentLangCode];
   document.querySelectorAll('.listen-zikr-btn').forEach(btn => {
     const idx = Number(btn.dataset.listenIdx);
-    const isPlaying = playingColIdx === idx;
+    const isPlaying = playingActiveAudio && activeMode === 'collection' && currentCollectionIndex === idx;
     btn.textContent = isPlaying ? t.stopListenBtn : t.listenBtn;
     btn.classList.toggle('playing', isPlaying);
   });
 
-  const isMarqueePlaying = playingColIdx !== null && playingColIdx === currentCollectionIndex;
-  surahMarqueeAudioBtn.textContent = isMarqueePlaying ? t.stopListenBtn : t.listenBtn;
-  surahMarqueeAudioBtn.classList.toggle('playing', isMarqueePlaying);
+  document.querySelectorAll('.quran-listen-btn').forEach(btn => {
+    const idx = Number(btn.dataset.quranListenIdx);
+    const isPlaying = playingActiveAudio && activeMode === 'quran' && currentQuranSurahIndex === idx;
+    btn.textContent = isPlaying ? t.stopListenBtn : t.listenBtn;
+    btn.classList.toggle('playing', isPlaying);
+  });
+
+  surahMarqueeAudioBtn.textContent = playingActiveAudio ? t.stopListenBtn : t.listenBtn;
+  surahMarqueeAudioBtn.classList.toggle('playing', playingActiveAudio);
 }
 
-function speakCollectionItem(idx, silentIfUnsupported = false) {
+function playFallbackAudioTts(textToRead, silentIfUnsupported = false) {
   const t = translations[currentLangCode];
-  const item = zikrCollectionData[idx];
-  if (!item) return;
-
-  if (playingColIdx === idx && !silentIfUnsupported) {
-    stopSpeakingZikr();
+  const shortChunk = (textToRead || "").slice(0, 190).trim();
+  if (!shortChunk) {
+    playingActiveAudio = false;
+    updateListenButtonsUI();
     return;
   }
 
-  if (!hasSpeechSynthesis) {
-    if (!silentIfUnsupported) showToast(t.ttsUnsupported);
-    return;
-  }
+  const sources = [
+    `https://translate.google.com/translate_tts?ie=UTF-8&tl=uz&client=tw-ob&q=${encodeURIComponent(shortChunk)}`,
+    `https://translate.google.com/translate_tts?ie=UTF-8&tl=ru&client=tw-ob&q=${encodeURIComponent(shortChunk)}`
+  ];
 
-  // Агар микрофон (SpeechRecognition) ёқилган бўлса, овозлар тўқнашмаслиги учун тўхтатади
+  let srcIndex = 0;
+
+  ttsFallbackAudio.onended = () => {
+    playingActiveAudio = false;
+    updateListenButtonsUI();
+  };
+
+  const tryNextSource = () => {
+    if (srcIndex >= sources.length) {
+      playingActiveAudio = false;
+      updateListenButtonsUI();
+      if (!silentIfUnsupported) showToast(t.ttsUnsupported);
+      return;
+    }
+    const url = sources[srcIndex++];
+    ttsFallbackAudio.src = url;
+    ttsFallbackAudio.play().then(() => {
+      playingActiveAudio = true;
+      updateListenButtonsUI();
+    }).catch(() => {
+      tryNextSource();
+    });
+  };
+
+  ttsFallbackAudio.onerror = () => {
+    tryNextSource();
+  };
+
+  tryNextSource();
+}
+
+function speakText(textToRead, silentIfUnsupported = false) {
+  const cleanText = (textToRead || "").trim();
+  if (!cleanText) return;
+
   if (typeof isVoiceListening !== 'undefined' && isVoiceListening) {
     stopVoiceMode();
   }
 
   stopSpeakingZikr();
+  playingActiveAudio = true;
+  updateListenButtonsUI();
 
-  const textToRead = (item.arabic || item.readingCyrUz || item[currentLangCode] || "").replace(/۝/g, " ").trim();
-  if (!textToRead) return;
+  let nativeSpeechStarted = false;
 
-  try {
-    const utter = new SpeechSynthesisUtterance(textToRead);
-    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const arabicVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("ar"));
-    if (arabicVoice && item.arabic) {
-      utter.lang = arabicVoice.lang;
-      utter.voice = arabicVoice;
-    } else {
-      utter.lang = "ar-SA";
-    }
-    utter.rate = 0.88;
+  if (hasSpeechSynthesis) {
+    try {
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const uzVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("uz"));
+      const ruVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("ru"));
 
-    playingColIdx = idx;
-    updateListenButtonsUI();
+      if (uzVoice) {
+        utter.lang = uzVoice.lang;
+        utter.voice = uzVoice;
+      } else if (ruVoice) {
+        utter.lang = ruVoice.lang;
+        utter.voice = ruVoice;
+      } else {
+        utter.lang = "uz-UZ";
+      }
 
-    utter.onend = () => {
-      playingColIdx = null;
-      updateListenButtonsUI();
-    };
-    utter.onerror = () => {
-      playingColIdx = null;
-      updateListenButtonsUI();
-    };
+      utter.rate = 0.85;
 
-    window.speechSynthesis.speak(utter);
-  } catch (e) {
-    playingColIdx = null;
-    updateListenButtonsUI();
-    if (!silentIfUnsupported) showToast(t.ttsUnsupported);
+      utter.onstart = () => {
+        nativeSpeechStarted = true;
+        clearTimeout(ttsWatchdogTimer);
+      };
+
+      utter.onend = () => {
+        clearTimeout(ttsWatchdogTimer);
+        playingActiveAudio = false;
+        updateListenButtonsUI();
+      };
+
+      utter.onerror = () => {
+        clearTimeout(ttsWatchdogTimer);
+        if (!nativeSpeechStarted) {
+          playFallbackAudioTts(cleanText, silentIfUnsupported);
+        } else {
+          playingActiveAudio = false;
+          updateListenButtonsUI();
+        }
+      };
+
+      window.speechSynthesis.speak(utter);
+
+      // Агар қурилмада локал овоз синтези овоз чиқармаса, 1.2 секдан кейин онлайн аудиога ўтади
+      ttsWatchdogTimer = setTimeout(() => {
+        if (!nativeSpeechStarted && playingActiveAudio) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          playFallbackAudioTts(cleanText, silentIfUnsupported);
+        }
+      }, 1200);
+      return;
+    } catch (e) {}
   }
+
+  playFallbackAudioTts(cleanText, silentIfUnsupported);
+}
+
+function speakCollectionItem(idx, silentIfUnsupported = false) {
+  const item = zikrCollectionData[idx];
+  if (!item) return;
+  if (playingActiveAudio && activeMode === 'collection' && currentCollectionIndex === idx && !silentIfUnsupported) {
+    stopSpeakingZikr();
+    return;
+  }
+  const textToRead = (item.readingCyrUz || item.uz || "").trim();
+  speakText(textToRead, silentIfUnsupported);
+}
+
+function speakQuranItem(idx, silentIfUnsupported = false) {
+  const surah = quranSurahs114[idx];
+  if (!surah) return;
+  if (playingActiveAudio && activeMode === 'quran' && currentQuranSurahIndex === idx && !silentIfUnsupported) {
+    stopSpeakingZikr();
+    return;
+  }
+  speakText(surah[3], silentIfUnsupported);
 }
 
 surahMarqueeAudioBtn.addEventListener('click', (e) => {
   e.stopPropagation();
-  if (activeMode === 'collection' && currentCollectionIndex !== null) {
-    speakCollectionItem(currentCollectionIndex, false);
-  }
-});
-/* ============================================================== */
-
-function updateSurahMarquee() {
-  const isSurahActive = activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex];
-  if (!isSurahActive) {
-    surahMarqueeBox.classList.remove('active');
+  if (playingActiveAudio) {
+    stopSpeakingZikr();
     return;
   }
-  const item = zikrCollectionData[currentCollectionIndex];
-  const title = item[currentLangCode] || item.uz;
-  const waveText = `${item.arabic}  •  ${item.readingCyrUz || ""}`;
-  surahMarqueeTitle.textContent = `📖 ${title}`;
-  surahMarqueeContent.textContent = waveText;
-  surahMarqueeBox.classList.add('active');
-  updateListenButtonsUI();
-}
+  if (activeMode === 'collection' && currentCollectionIndex !== null) {
+    speakCollectionItem(currentCollectionIndex, false);
+  } else if (activeMode === 'quran' && currentQuranSurahIndex !== null) {
+    speakQuranItem(currentQuranSurahIndex, false);
+  }
+});
+/* ============================================================================ */
 
 function getZikrCount(key) {
   return parseInt(localStorage.getItem(key), 10) || 0;
@@ -1062,17 +1318,60 @@ function setZikrCount(key, value) {
   localStorage.setItem(key, Math.max(0, parseInt(value, 10) || 0));
 }
 
-function getActiveZikrItem() {
+function updateSurahMarquee() {
   if (activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex]) {
-    return zikrCollectionData[currentCollectionIndex];
+    const item = zikrCollectionData[currentCollectionIndex];
+    const cyrText = (item.readingCyrUz || item.uz || "").trim();
+    const speedSec = item.waveSpeedSec || 36;
+    surahMarqueeTitle.textContent = item.uz;
+    surahMarqueeContent.textContent = cyrText;
+    surahMarqueeContent.style.animation = 'none';
+    void surahMarqueeContent.offsetWidth;
+    surahMarqueeContent.style.animation = `surahWaveScroll ${speedSec}s linear infinite`;
+    surahMarqueeBox.classList.add('active');
+    updateListenButtonsUI();
+    return;
   }
-  return i18nZikrs[currentZikrIndex];
+
+  if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
+    const surah = quranSurahs114[currentQuranSurahIndex];
+    const cyrText = surah[3];
+    const speedSec = Math.max(34, Math.min(60, Math.round(cyrText.length * 0.22)));
+    surahMarqueeTitle.textContent = `${surah[0]}-сура: ${surah[1]}`;
+    surahMarqueeContent.textContent = cyrText;
+    surahMarqueeContent.style.animation = 'none';
+    void surahMarqueeContent.offsetWidth;
+    surahMarqueeContent.style.animation = `surahWaveScroll ${speedSec}s linear infinite`;
+    surahMarqueeBox.classList.add('active');
+    updateListenButtonsUI();
+    return;
+  }
+
+  surahMarqueeBox.classList.remove('active');
 }
 
 function getActiveZikr() {
-  const item = getActiveZikrItem();
+  if (activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex]) {
+    const item = zikrCollectionData[currentCollectionIndex];
+    return {
+      mode: 'collection',
+      key: item.key,
+      title: item[currentLangCode] || item.uz,
+      arabic: item.arabic
+    };
+  }
+  if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
+    const surah = quranSurahs114[currentQuranSurahIndex];
+    return {
+      mode: 'quran',
+      key: `quran_surah_${surah[0]}`,
+      title: `${surah[0]}-сура: ${surah[1]}`,
+      arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+    };
+  }
+  const item = i18nZikrs[currentZikrIndex];
   return {
-    mode: activeMode === 'collection' && currentCollectionIndex !== null ? 'collection' : 'main',
+    mode: 'main',
     key: item.key,
     title: item[currentLangCode],
     arabic: item.arabic
@@ -1082,7 +1381,8 @@ function getActiveZikr() {
 function calculateTotalZikr() {
   const mainSum = i18nZikrs.reduce((sum, zikr) => sum + getZikrCount(zikr.key), 0);
   const colSum = zikrCollectionData.reduce((sum, zikr) => sum + getZikrCount(zikr.key), 0);
-  return mainSum + colSum;
+  const quranSum = quranSurahs114.reduce((sum, surah) => sum + getZikrCount(`quran_surah_${surah[0]}`), 0);
+  return mainSum + colSum + quranSum;
 }
 
 function updateRatingDisplays(total) {
@@ -1371,11 +1671,12 @@ function updateUI() {
   document.getElementById('nextLabel').textContent = t.nextLabel;
   document.getElementById('prayerModalTitle').textContent = t.prayerModalTitle;
   document.getElementById('modalTitleText').textContent = t.statModalTitle;
-  document.getElementById('collectionModalTitle').textContent =
-    modalFilterType === 'quran' ? t.quranModalTitle : t.collModalTitle;
+  document.getElementById('collectionModalTitle').textContent = t.collModalTitle;
+  document.getElementById('quranModalTitle').textContent = t.quranModalTitle;
   document.getElementById('closePrayerModal').textContent = t.close;
   document.getElementById('closeModalBtn').textContent = t.close;
   document.getElementById('closeCollectionModal').textContent = t.close;
+  document.getElementById('closeQuranModal').textContent = t.close;
 
   tabs.forEach((tab, idx) => {
     tab.textContent = i18nZikrs[idx][currentLangCode];
@@ -1471,13 +1772,8 @@ document.getElementById('testAzhanBtn').addEventListener('click', () => {
 
 function renderCollection() {
   const t = translations[currentLangCode];
-  document.getElementById('collectionModalTitle').textContent =
-    modalFilterType === 'quran' ? t.quranModalTitle : t.collModalTitle;
-
   let html = "";
   zikrCollectionData.forEach((item, idx) => {
-    if (modalFilterType === 'quran' && !item.isSurah) return;
-
     const title = item[currentLangCode] || item.uz;
     const meaning = currentLangCode === 'ru'
       ? (item.meaningRu || item.meaningUz)
@@ -1487,7 +1783,7 @@ function renderCollection() {
       : "";
     const itemCount = getZikrCount(item.key);
     const isSelected = activeMode === 'collection' && currentCollectionIndex === idx;
-    const isPlaying = playingColIdx === idx;
+    const isPlaying = playingActiveAudio && isSelected;
     const btnLabel = isSelected ? t.selectedBadge : t.selectBtn;
     const listenLabel = isPlaying ? t.stopListenBtn : t.listenBtn;
     html += `
@@ -1523,25 +1819,86 @@ function renderCollection() {
       if (!item) return;
       activeMode = 'collection';
       currentCollectionIndex = idx;
+      currentQuranSurahIndex = null;
       updateUI();
       document.getElementById('collectionModal').classList.remove('active');
       showToast(`📖 ${item[currentLangCode] || item.uz}`);
-      if (item.isSurah) {
-        speakCollectionItem(idx, true);
-      }
+      speakCollectionItem(idx, true);
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    });
+  });
+}
+
+function renderQuranSurahs(filterText = "") {
+  const t = translations[currentLangCode];
+  const q = (filterText || "").toLowerCase().trim();
+  let html = "";
+
+  quranSurahs114.forEach((surah, idx) => {
+    const [num, nameCyr, ayahsCount] = surah;
+    const matchStr = `${num} ${nameCyr.toLowerCase()}`;
+    if (q && !matchStr.includes(q)) return;
+
+    const isSelected = activeMode === 'quran' && currentQuranSurahIndex === idx;
+    const isPlaying = playingActiveAudio && isSelected;
+    const cnt = getZikrCount(`quran_surah_${num}`);
+
+    html += `
+      <div class="quran-surah-item">
+        <div class="quran-surah-info">
+          <div class="quran-surah-name">${num}. ${nameCyr}</div>
+          <div class="quran-surah-meta">${ayahsCount} оят • ${cnt} ${t.unit}</div>
+        </div>
+        <div class="collection-actions">
+          <button class="listen-zikr-btn quran-listen-btn ${isPlaying ? 'playing' : ''}" data-quran-listen-idx="${idx}">${isPlaying ? t.stopListenBtn : t.listenBtn}</button>
+          <button class="select-zikr-btn quran-select-btn" data-quran-idx="${idx}">${isSelected ? t.selectedBadge : t.selectBtn}</button>
+        </div>
+      </div>
+    `;
+  });
+
+  quranModalBody.innerHTML = html || `<div style="text-align:center; padding:12px;">Сура топилмади</div>`;
+
+  quranModalBody.querySelectorAll('.quran-listen-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakQuranItem(Number(btn.dataset.quranListenIdx), false);
+    });
+  });
+
+  quranModalBody.querySelectorAll('.quran-select-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.quranIdx);
+      const surah = quranSurahs114[idx];
+      if (!surah) return;
+      activeMode = 'quran';
+      currentQuranSurahIndex = idx;
+      currentCollectionIndex = null;
+      updateUI();
+      quranModal.classList.remove('active');
+      showToast(`📖 ${surah[0]}-сура: ${surah[1]}`);
+      speakQuranItem(idx, true);
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     });
   });
 }
 
 quranBtn.addEventListener('click', () => {
-  modalFilterType = 'quran';
-  renderCollection();
-  document.getElementById('collectionModal').classList.add('active');
+  quranSearchInput.value = "";
+  renderQuranSurahs("");
+  quranModal.classList.add('active');
+});
+
+quranSearchInput.addEventListener('input', (e) => {
+  renderQuranSurahs(e.target.value);
+});
+
+document.getElementById('closeQuranModal').addEventListener('click', () => {
+  stopSpeakingZikr();
+  quranModal.classList.remove('active');
 });
 
 collectionBtn.addEventListener('click', () => {
-  modalFilterType = 'all';
   renderCollection();
   document.getElementById('collectionModal').classList.add('active');
 });
