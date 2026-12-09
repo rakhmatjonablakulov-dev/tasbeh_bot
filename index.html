@@ -176,14 +176,14 @@ body {
   width: 100%;
 }
 
-/* ================= БЕГУВЧИ ВОЛНА (ФАҚАТ КИРИЛЛЧА ЗИКР / СУРА ЛЕНТАСИ) ================= */
+/* ================= БЕГУВЧИ ВОЛНА (АВТО-СЧЁТЧИК + АВТО-ОВОЗ) ================= */
 .surah-marquee-box {
   display: none;
   width: 100%;
   max-width: 440px;
   margin: 0 auto 8px;
-  background: rgba(8, 34, 26, 0.9);
-  border: 1px solid rgba(241, 196, 15, 0.7);
+  background: rgba(8, 34, 26, 0.92);
+  border: 1px solid rgba(241, 196, 15, 0.75);
   border-radius: 12px;
   padding: 8px 10px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
@@ -196,22 +196,32 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 6px;
   padding: 0 2px;
 }
 .surah-marquee-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: bold;
   color: #f1c40f;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.marquee-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 .surah-audio-mini-btn {
   background: rgba(241, 196, 15, 0.18);
   border: 1px solid #f1c40f;
   color: #ffe875;
-  padding: 3px 9px;
+  padding: 3px 7px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -219,24 +229,46 @@ body {
   background: #e74c3c;
   color: #ffffff;
 }
+.surah-audio-mini-btn.auto-voice-on {
+  background: linear-gradient(135deg, #2980b9, #1f618d);
+  border-color: #ffe875;
+  color: #ffffff;
+}
+.wave-auto-btn {
+  background: linear-gradient(135deg, #27ae60, #1e8449);
+  border: 1px solid #ffe875;
+  color: #ffffff;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.wave-auto-btn.paused {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(241, 196, 15, 0.5);
+  color: #ffe875;
+}
 .surah-marquee-track {
   overflow: hidden;
   white-space: nowrap;
   position: relative;
   width: 100%;
-  padding: 2px 0;
+  padding: 3px 0;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
 }
 .surah-marquee-content {
   display: inline-block;
   padding-left: 100%;
-  font-size: 17.5px;
+  font-size: 18px;
   color: #ffe875;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   will-change: transform;
-  animation: surahWaveScroll 18s linear infinite;
+  animation: surahWaveScroll 8s linear infinite;
 }
-.surah-marquee-content:hover {
+.surah-marquee-content.paused {
   animation-play-state: paused;
 }
 @keyframes surahWaveScroll {
@@ -247,7 +279,7 @@ body {
     transform: translate3d(-100%, 0, 0);
   }
 }
-/* ================================================================================= */
+/* ============================================================================ */
 
 .badges-row {
   display: flex;
@@ -286,6 +318,10 @@ body {
   color: #f1c40f;
   text-shadow: 0 0 20px rgba(241, 196, 15, 0.9), 0 2px 5px rgba(0,0,0,0.8);
   line-height: 1;
+  transition: transform 0.12s ease;
+}
+.counter-value.bump {
+  transform: scale(1.12);
 }
 .counter-arabic {
   font-size: 20px;
@@ -640,14 +676,18 @@ body {
 </div>
 
 <div class="counter-container">
-  <!-- Зикр ёки сура очилганда счётчик устидан бегувчи волна шаклида кўринувчи блок (фақат кириллча) -->
-  <div class="surah-marquee-box" id="surahMarqueeBox">
+  <!-- Зикр ёки сура очилганда счётчик устидан бегувчи волна шаклида юриб, ҳар ўтишда +1 санайди ва автоматик овозли янграйди -->
+  <div class="surah-marquee-box active" id="surahMarqueeBox">
     <div class="surah-marquee-top">
-      <span class="surah-marquee-title" id="surahMarqueeTitle">📖 Зикр</span>
-      <button class="surah-audio-mini-btn" id="surahMarqueeAudioBtn">🔊 Тинглаш</button>
+      <span class="surah-marquee-title" id="surahMarqueeTitle">📿 Субҳаналлоҳ</span>
+      <div class="marquee-controls">
+        <button class="wave-auto-btn" id="waveAutoToggleBtn">▶ Авто +1</button>
+        <button class="surah-audio-mini-btn auto-voice-on" id="waveAutoVoiceBtn">🔊 Авто-овоз</button>
+        <button class="surah-audio-mini-btn" id="surahMarqueeAudioBtn">🔊 Тинглаш</button>
+      </div>
     </div>
     <div class="surah-marquee-track">
-      <div class="surah-marquee-content" id="surahMarqueeContent"></div>
+      <div class="surah-marquee-content" id="surahMarqueeContent">Субҳаналлоҳ</div>
     </div>
   </div>
 
@@ -738,7 +778,7 @@ const API_BASE_URL = "https://tasbeh-bot-1-dldd.onrender.com";
 const LEADERBOARD_API_URL = `${API_BASE_URL}/leaderboard`;
 
 const VOICE_RECOGNITION_LANG = "uz-UZ";
-const VOICE_INTERVAL_MS = 1000; // Орадаги вақт: 1 секунд
+const VOICE_INTERVAL_MS = 1000;
 
 const translations = {
   uz: {
@@ -765,6 +805,10 @@ const translations = {
     selectedBadge: "Танланган ✓",
     listenBtn: "🔊 Тинглаш",
     stopListenBtn: "⏹ Тўхтатиш",
+    waveAutoOn: "▶ Авто +1",
+    waveAutoOff: "⏸ Пауза",
+    autoVoiceOn: "🔊 Авто-овоз",
+    autoVoiceOff: "🔇 Овоз ўчиқ",
     grandTotalLabel: "Менинг жами зикрларим:",
     myBreakdownTitle: "📌 Зикрлар бўйича ҳисобим",
     leaderboardTitle: "🏆 Умумий рейтинг жадвали",
@@ -802,6 +846,10 @@ const translations = {
     selectedBadge: "Выбрано ✓",
     listenBtn: "🔊 Слушать",
     stopListenBtn: "⏹ Стоп",
+    waveAutoOn: "▶ Авто +1",
+    waveAutoOff: "⏸ Пауза",
+    autoVoiceOn: "🔊 Авто-голос",
+    autoVoiceOff: "🔇 Голос выкл",
     grandTotalLabel: "Мои всего зикров:",
     myBreakdownTitle: "📌 Статистика по зикрам",
     leaderboardTitle: "🏆 Общая таблица рейтинга",
@@ -823,14 +871,64 @@ let currentZikrIndex = 0;
 let currentCollectionIndex = null;
 let currentQuranSurahIndex = null;
 let isAdBusy = false;
+let isWaveAutoRunning = true;
+let isWaveAutoVoice = true;
 
 const i18nZikrs = [
-  { uz: "Субҳаналлоҳ", ru: "Субханаллах", arabic: "سُبْحَانَ ٱللَّهِ", key: "tasbih_subhanallah" },
-  { uz: "Алҳамдулиллаҳ", ru: "Альхамдулиллах", arabic: "ٱلْحَمْدُ لِلَّهِ", key: "tasbih_alhamdulillah" },
-  { uz: "Аллоҳу акбар", ru: "Аллаху акбар", arabic: "ٱللَّهُ أَكْبَرُ", key: "tasbih_allahuakbar" },
-  { uz: "Астағфируллоҳ", ru: "Астагфируллах", arabic: "أَسْتَغْفِرُ ٱللَّهَ", key: "tasbih_astagfirullah" },
-  { uz: "Саловат", ru: "Салават", arabic: "صَلَّى ٱللَّهُ عَلَيْهِ وَسَلَّمَ", key: "tasbih_salovat" },
-  { uz: "Зикрлар", ru: "Другие зикры", arabic: "لَا إِلَٰهَ إِلَّا ٱللَّهُ", key: "tasbih_other" }
+  {
+    uz: "Субҳаналлоҳ",
+    ru: "Субханаллах",
+    arabic: "سُبْحَانَ ٱللَّهِ",
+    waveUz: "Субҳаналлоҳ",
+    waveRu: "Субханаллах",
+    waveSpeedSec: 6,
+    key: "tasbih_subhanallah"
+  },
+  {
+    uz: "Алҳамдулиллаҳ",
+    ru: "Альхамдулиллах",
+    arabic: "ٱلْحَمْدُ لِلَّهِ",
+    waveUz: "Алҳамдулиллаҳ",
+    waveRu: "Альхамдулиллах",
+    waveSpeedSec: 6,
+    key: "tasbih_alhamdulillah"
+  },
+  {
+    uz: "Аллоҳу акбар",
+    ru: "Аллаху акбар",
+    arabic: "ٱللَّهُ أَكْبَرُ",
+    waveUz: "Аллоҳу акбар",
+    waveRu: "Аллаху акбар",
+    waveSpeedSec: 6,
+    key: "tasbih_allahuakbar"
+  },
+  {
+    uz: "Астағфируллоҳ",
+    ru: "Астагфируллах",
+    arabic: "أَسْتَغْفِرُ ٱللَّهَ",
+    waveUz: "АСТАҒФИРУЛЛОҲ",
+    waveRu: "АСТАГФИРУЛЛАХ",
+    waveSpeedSec: 6,
+    key: "tasbih_astagfirullah"
+  },
+  {
+    uz: "Саловат",
+    ru: "Салават",
+    arabic: "صَلَّى ٱللَّهُ عَلَيْهِ وَسَلَّمَ",
+    waveUz: "Аллоҳумма солли ъалаа саййидинаа Муҳаммад",
+    waveRu: "Аллахумма салли аля саййидина Мухаммад",
+    waveSpeedSec: 8,
+    key: "tasbih_salovat"
+  },
+  {
+    uz: "Зикрлар",
+    ru: "Другие зикры",
+    arabic: "لَا إِلَٰهَ إِلَّا ٱللَّهُ",
+    waveUz: "Лаа илааҳа иллаллооҳу Муҳаммадур-росуулуллооҳ",
+    waveRu: "Ля иляха илляллаху Мухаммадур-расулюллах",
+    waveSpeedSec: 8,
+    key: "tasbih_other"
+  }
 ];
 
 const zikrCollectionData = [
@@ -841,7 +939,7 @@ const zikrCollectionData = [
     ru: "Йа Фаттах",
     arabic: "يَا فَتَّاحُ",
     readingCyrUz: "Йаа Фаттааҳ.",
-    waveSpeedSec: 16,
+    waveSpeedSec: 6,
     meaningUz: "Барча яхшилик, ризқ ва бахт эшикларини очувчи.",
     meaningRu: "Открывающий врата всякого блага, удела и счастья."
   },
@@ -852,7 +950,7 @@ const zikrCollectionData = [
     ru: "Субханаллахи ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳи ва биҳамдиҳи.",
-    waveSpeedSec: 17,
+    waveSpeedSec: 7,
     meaningUz: "Аллоҳга ҳамд айтиш билан Уни поклаб ёд этаман.",
     meaningRu: "Пречист Аллах и хвала Ему."
   },
@@ -863,7 +961,7 @@ const zikrCollectionData = [
     ru: "Аллахумма салли 'аля Мухаммадин ва 'аля али Мухаммад",
     arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
     readingCyrUz: "Аллоҳумма солли ъалаа Муҳаммадин ва ъалаа аали Муҳаммад.",
-    waveSpeedSec: 18,
+    waveSpeedSec: 9,
     meaningUz: "Эй Аллоҳ! Муҳаммадга ва Муҳаммаднинг оиласига салавот юборгин.",
     meaningRu: "О Аллах, благослови Мухаммада и род Мухаммада."
   },
@@ -874,7 +972,7 @@ const zikrCollectionData = [
     ru: "Ля хавля ва ля куввата илля биллях",
     arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّهِ",
     readingCyrUz: "Лаа ҳавла ва лаа қуввата иллаа биллааҳ.",
-    waveSpeedSec: 17,
+    waveSpeedSec: 8,
     meaningUz: "Куч ва қувват фақат Буюк ва Олий Аллоҳдадир.",
     meaningRu: "Нет силы и могущества кроме как у Аллаха."
   },
@@ -882,10 +980,10 @@ const zikrCollectionData = [
     id: "astagfirullah_azim",
     key: "col_zikr_astagfirullah_azim",
     uz: "Астағфируллоҳал азийм ва атубу илайҳ",
-    ru: "Астагфируллахаль 'Азима ва атубу iляйх",
+    ru: "Астагфируллахаль 'Азима ва атубу иляйх",
     arabic: "أَسْتَغْفِرُ اللهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
     readingCyrUz: "Астағфируллоҳал ъазийм ва атуубу илайҳ.",
-    waveSpeedSec: 18,
+    waveSpeedSec: 8,
     meaningUz: "Буюк Аллоҳдан мағфират сўрайман ва Унга тавба қиламан.",
     meaningRu: "Прошу прощения у Великого Аллаха и каюсь перед Ним."
   },
@@ -896,13 +994,12 @@ const zikrCollectionData = [
     ru: "Субханаллахиль 'Азими ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳил ъазийм ва биҳамдиҳи.",
-    waveSpeedSec: 18,
+    waveSpeedSec: 8,
     meaningUz: "Буюк Аллоҳга ҳамд ва тасбеҳ айтаман.",
     meaningRu: "Пречист Великий Аллах и хвала Ему."
   }
 ];
 
-// Қуръони Каримдаги барча 114 та сура (кириллча)
 const quranSurahs114 = [
   [1, "Фотиҳа", 7, "Бисмиллааҳир-роҳмаанир-роҳиим. Алҳамду лиллааҳи роббил-ъааламиин. Ар-роҳмаанир-роҳиим. Маалики йавмид-диин. Иййаака наъбуду ва иййаака настаъиин. Иҳдинас-сироотол-мустақиим. Сироотол-лазиина анъамта ъалайҳим ғойрил-мағдууби ъалайҳим ва лад-дооллиин."],
   [2, "Бақара", 286, "Алиф лаам миим. Зааликал-китаабу лаа ройба фииҳи ҳудал-лил-муттақиин."],
@@ -1048,6 +1145,8 @@ const surahMarqueeBox = document.getElementById('surahMarqueeBox');
 const surahMarqueeTitle = document.getElementById('surahMarqueeTitle');
 const surahMarqueeContent = document.getElementById('surahMarqueeContent');
 const surahMarqueeAudioBtn = document.getElementById('surahMarqueeAudioBtn');
+const waveAutoToggleBtn = document.getElementById('waveAutoToggleBtn');
+const waveAutoVoiceBtn = document.getElementById('waveAutoVoiceBtn');
 const quranModal = document.getElementById('quranModal');
 const quranSearchInput = document.getElementById('quranSearchInput');
 const quranModalBody = document.getElementById('quranModalBody');
@@ -1095,7 +1194,7 @@ document.body.addEventListener('click', () => {
   }
 }, { once: true });
 
-/* ================= БАРЧА ҚУРИЛМАЛАРДА ИШЛОВЧИ ОВОЗЛИ ЭШИТИШ ================= */
+/* ================= ОВОЗЛИ ЭШИТИШ ================= */
 let playingActiveAudio = false;
 let ttsWatchdogTimer = null;
 const hasSpeechSynthesis = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
@@ -1215,7 +1314,7 @@ function speakText(textToRead, silentIfUnsupported = false) {
         utter.lang = "uz-UZ";
       }
 
-      utter.rate = 0.85;
+      utter.rate = 0.9;
 
       utter.onstart = () => {
         nativeSpeechStarted = true;
@@ -1253,6 +1352,20 @@ function speakText(textToRead, silentIfUnsupported = false) {
   playFallbackAudioTts(cleanText, silentIfUnsupported);
 }
 
+function getCurrentWaveText() {
+  if (activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex]) {
+    const item = zikrCollectionData[currentCollectionIndex];
+    return (item.readingCyrUz || item.uz || "").trim();
+  }
+  if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
+    return quranSurahs114[currentQuranSurahIndex][3];
+  }
+  const mainItem = i18nZikrs[currentZikrIndex];
+  return currentLangCode === 'ru'
+    ? (mainItem.waveRu || mainItem.ru)
+    : (mainItem.waveUz || mainItem.uz);
+}
+
 function speakCollectionItem(idx, silentIfUnsupported = false) {
   const item = zikrCollectionData[idx];
   if (!item) return;
@@ -1280,13 +1393,31 @@ surahMarqueeAudioBtn.addEventListener('click', (e) => {
     stopSpeakingZikr();
     return;
   }
-  if (activeMode === 'collection' && currentCollectionIndex !== null) {
-    speakCollectionItem(currentCollectionIndex, false);
-  } else if (activeMode === 'quran' && currentQuranSurahIndex !== null) {
-    speakQuranItem(currentQuranSurahIndex, false);
+  speakText(getCurrentWaveText(), false);
+});
+
+waveAutoVoiceBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  isWaveAutoVoice = !isWaveAutoVoice;
+  updateWaveAutoVoiceButtonUI();
+  if (isWaveAutoVoice) {
+    speakText(getCurrentWaveText(), true);
+  } else {
+    stopSpeakingZikr();
   }
 });
-/* ============================================================================ */
+
+function updateWaveAutoVoiceButtonUI() {
+  const t = translations[currentLangCode];
+  if (isWaveAutoVoice) {
+    waveAutoVoiceBtn.textContent = t.autoVoiceOn;
+    waveAutoVoiceBtn.classList.add('auto-voice-on');
+  } else {
+    waveAutoVoiceBtn.textContent = t.autoVoiceOff;
+    waveAutoVoiceBtn.classList.remove('auto-voice-on');
+  }
+}
+/* =================================================== */
 
 function getZikrCount(key) {
   return parseInt(localStorage.getItem(key), 10) || 0;
@@ -1298,40 +1429,76 @@ function setZikrCount(key, value) {
 
 function computeUniformWaveSpeed(textLen, customSec) {
   if (customSec) return customSec;
-  return Math.max(16, Math.min(22, 16 + Math.round((textLen || 0) / 55)));
+  return Math.max(8, Math.min(20, 7 + Math.round((textLen || 0) / 35)));
+}
+
+/* ================= БЕГУВЧИ ВОЛНА + ҲАР ЎТИШДА +1 ВА АВТО-ОВОЗ ================= */
+surahMarqueeContent.addEventListener('animationiteration', () => {
+  if (!isWaveAutoRunning) return;
+  if (document.hidden) return;
+  const anyModalOpen = document.querySelector('.modal-overlay.active');
+  if (anyModalOpen) return;
+
+  incrementActiveZikr();
+  if (isWaveAutoVoice) {
+    speakText(getCurrentWaveText(), true);
+  }
+});
+
+waveAutoToggleBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  isWaveAutoRunning = !isWaveAutoRunning;
+  updateWaveAutoButtonUI();
+  if (!isWaveAutoRunning) {
+    stopSpeakingZikr();
+  } else if (isWaveAutoVoice) {
+    speakText(getCurrentWaveText(), true);
+  }
+});
+
+function updateWaveAutoButtonUI() {
+  const t = translations[currentLangCode];
+  if (isWaveAutoRunning) {
+    waveAutoToggleBtn.textContent = t.waveAutoOn;
+    waveAutoToggleBtn.classList.remove('paused');
+    surahMarqueeContent.classList.remove('paused');
+  } else {
+    waveAutoToggleBtn.textContent = t.waveAutoOff;
+    waveAutoToggleBtn.classList.add('paused');
+    surahMarqueeContent.classList.add('paused');
+  }
 }
 
 function updateSurahMarquee() {
+  let titleText = "";
+  let speedSec = 6;
+  const waveText = getCurrentWaveText();
+
   if (activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex]) {
     const item = zikrCollectionData[currentCollectionIndex];
-    const cyrText = (item.readingCyrUz || item.uz || "").trim();
-    const speedSec = computeUniformWaveSpeed(cyrText.length, item.waveSpeedSec);
-    surahMarqueeTitle.textContent = item.uz;
-    surahMarqueeContent.textContent = cyrText;
-    surahMarqueeContent.style.animation = 'none';
-    void surahMarqueeContent.offsetWidth;
-    surahMarqueeContent.style.animation = `surahWaveScroll ${speedSec}s linear infinite`;
-    surahMarqueeBox.classList.add('active');
-    updateListenButtonsUI();
-    return;
-  }
-
-  if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
+    titleText = `📖 ${item[currentLangCode] || item.uz}`;
+    speedSec = computeUniformWaveSpeed(waveText.length, item.waveSpeedSec);
+  } else if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
     const surah = quranSurahs114[currentQuranSurahIndex];
-    const cyrText = surah[3];
-    const speedSec = computeUniformWaveSpeed(cyrText.length);
-    surahMarqueeTitle.textContent = `${surah[0]}-сура: ${surah[1]}`;
-    surahMarqueeContent.textContent = cyrText;
-    surahMarqueeContent.style.animation = 'none';
-    void surahMarqueeContent.offsetWidth;
-    surahMarqueeContent.style.animation = `surahWaveScroll ${speedSec}s linear infinite`;
-    surahMarqueeBox.classList.add('active');
-    updateListenButtonsUI();
-    return;
+    titleText = `📖 ${surah[0]}-сура: ${surah[1]}`;
+    speedSec = computeUniformWaveSpeed(waveText.length);
+  } else {
+    const mainItem = i18nZikrs[currentZikrIndex];
+    titleText = `📿 ${mainItem[currentLangCode]}`;
+    speedSec = computeUniformWaveSpeed(waveText.length, mainItem.waveSpeedSec);
   }
 
-  surahMarqueeBox.classList.remove('active');
+  surahMarqueeTitle.textContent = titleText;
+  surahMarqueeContent.textContent = waveText;
+  surahMarqueeContent.style.animation = 'none';
+  void surahMarqueeContent.offsetWidth;
+  surahMarqueeContent.style.animation = `surahWaveScroll ${speedSec}s linear infinite`;
+  surahMarqueeBox.classList.add('active');
+  updateWaveAutoButtonUI();
+  updateWaveAutoVoiceButtonUI();
+  updateListenButtonsUI();
 }
+/* ================================================================================= */
 
 function getActiveZikr() {
   if (activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex]) {
@@ -1485,6 +1652,9 @@ function incrementActiveZikr() {
 
   const total = calculateTotalZikr();
   counterDisplay.textContent = count;
+  counterDisplay.classList.add('bump');
+  setTimeout(() => counterDisplay.classList.remove('bump'), 140);
+
   cycleIndicator.textContent = formatCycle(count);
   updateRatingDisplays(total);
 
@@ -1494,11 +1664,11 @@ function incrementActiveZikr() {
     setTimeout(() => milestoneToast.classList.remove('show'), 2000);
     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
   } else {
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   }
 }
 
-/* ================= ОВОЗЛИ СЧЁТЧИК (1 СЕКУНД ОРАЛИҚ БИЛАН) ================= */
+/* ================= ОВОЗЛИ СЧЁТЧИК ================= */
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 let recognition = null;
 let isVoiceListening = false;
@@ -1636,7 +1806,7 @@ voiceBtn.addEventListener('click', () => {
     showToast(t.voiceUnsupported);
   }
 });
-/* ===================================================================== */
+/* =================================================== */
 
 function updateUI() {
   const t = translations[currentLangCode];
@@ -1803,10 +1973,11 @@ function renderCollection() {
       activeMode = 'collection';
       currentCollectionIndex = idx;
       currentQuranSurahIndex = null;
+      isWaveAutoRunning = true;
       updateUI();
       document.getElementById('collectionModal').classList.remove('active');
       showToast(`📖 ${item[currentLangCode] || item.uz}`);
-      speakCollectionItem(idx, true);
+      if (isWaveAutoVoice) speakCollectionItem(idx, true);
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     });
   });
@@ -1857,10 +2028,11 @@ function renderQuranSurahs(filterText = "") {
       activeMode = 'quran';
       currentQuranSurahIndex = idx;
       currentCollectionIndex = null;
+      isWaveAutoRunning = true;
       updateUI();
       quranModal.classList.remove('active');
       showToast(`📖 ${surah[0]}-сура: ${surah[1]}`);
-      speakQuranItem(idx, true);
+      if (isWaveAutoVoice) speakQuranItem(idx, true);
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     });
   });
@@ -1964,7 +2136,9 @@ tabs.forEach((tab, idx) => {
     }
     activeMode = 'main';
     currentZikrIndex = idx;
+    isWaveAutoRunning = true;
     updateUI();
+    if (isWaveAutoVoice) speakText(getCurrentWaveText(), true);
     if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
   });
 });
