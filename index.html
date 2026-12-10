@@ -176,7 +176,7 @@ body {
   width: 100%;
 }
 
-/* ================= БЕГУВЧИ ВОЛНА (СЕКИНЛАШТИРИЛГАН) ================= */
+/* ================= БЕГУВЧИ ВОЛНА ================= */
 .surah-marquee-box {
   display: none;
   width: 100%;
@@ -266,7 +266,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.4px;
   will-change: transform;
-  animation: surahWaveScroll 24s linear infinite;
+  animation: surahWaveScroll 10s linear infinite;
 }
 .surah-marquee-content.paused {
   animation-play-state: paused;
@@ -893,7 +893,7 @@ const i18nZikrs = [
     arabic: "سُبْحَانَ ٱللَّهِ",
     waveUz: "Субҳаналлоҳ",
     waveRu: "Субханаллах",
-    waveSpeedSec: 18,
+    waveSpeedSec: 8,
     key: "tasbih_subhanallah"
   },
   {
@@ -902,7 +902,7 @@ const i18nZikrs = [
     arabic: "ٱلْحَمْدُ لِلَّهِ",
     waveUz: "Алҳамдулиллаҳ",
     waveRu: "Альхамдулиллах",
-    waveSpeedSec: 18,
+    waveSpeedSec: 8,
     key: "tasbih_alhamdulillah"
   },
   {
@@ -911,7 +911,7 @@ const i18nZikrs = [
     arabic: "ٱللَّهُ أَكْبَرُ",
     waveUz: "Аллоҳу акбар",
     waveRu: "Аллаху акбар",
-    waveSpeedSec: 18,
+    waveSpeedSec: 8,
     key: "tasbih_allahuakbar"
   },
   {
@@ -920,7 +920,7 @@ const i18nZikrs = [
     arabic: "أَسْتَغْفِرُ ٱللَّهَ",
     waveUz: "АСТАҒФИРУЛЛОҲ",
     waveRu: "АСТАГФИРУЛЛАХ",
-    waveSpeedSec: 18,
+    waveSpeedSec: 8,
     key: "tasbih_astagfirullah"
   },
   {
@@ -929,7 +929,7 @@ const i18nZikrs = [
     arabic: "صَلَّى ٱللَّهُ عَلَيْهِ وَسَلَّمَ",
     waveUz: "Аллоҳумма солли ъалаа саййидинаа Муҳаммад",
     waveRu: "Аллахумма салли аля саййидина Мухаммад",
-    waveSpeedSec: 24,
+    waveSpeedSec: 10,
     key: "tasbih_salovat"
   },
   {
@@ -938,7 +938,7 @@ const i18nZikrs = [
     arabic: "لَا إِلَٰهَ إِلَّا ٱللَّهُ",
     waveUz: "Лаа илааҳа иллаллооҳу Муҳаммадур-росуулуллооҳ",
     waveRu: "Ля иляха илляллаху Мухаммадур-расулюллах",
-    waveSpeedSec: 25,
+    waveSpeedSec: 10,
     key: "tasbih_other"
   }
 ];
@@ -951,7 +951,7 @@ const zikrCollectionData = [
     ru: "Йа Фаттах",
     arabic: "يَا فَتَّاحُ",
     readingCyrUz: "Йаа Фаттааҳ.",
-    waveSpeedSec: 18,
+    waveSpeedSec: 8,
     meaningUz: "Барча яхшилик, ризқ ва бахт эшикларини очувчи.",
     meaningRu: "Открывающий врата всякого блага, удела и счастья."
   },
@@ -962,7 +962,7 @@ const zikrCollectionData = [
     ru: "Субханаллахи ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳи ва биҳамдиҳи.",
-    waveSpeedSec: 20,
+    waveSpeedSec: 9,
     meaningUz: "Аллоҳга ҳамд айтиш билан Уни поклаб ёд этаман.",
     meaningRu: "Пречист Аллах и хвала Ему."
   },
@@ -973,7 +973,7 @@ const zikrCollectionData = [
     ru: "Аллахумма салли 'аля Мухаммадин ва 'аля али Мухаммад",
     arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
     readingCyrUz: "Аллоҳумма солли ъалаа Муҳаммадин ва ъалаа аали Муҳаммад.",
-    waveSpeedSec: 25,
+    waveSpeedSec: 11,
     meaningUz: "Эй Аллоҳ! Муҳаммадга ва Муҳаммаднинг оиласига салавот юборгин.",
     meaningRu: "О Аллах, благослови Мухаммада и род Мухаммада."
   },
@@ -984,7 +984,7 @@ const zikrCollectionData = [
     ru: "Ля хавля ва ля куввата илля биллях",
     arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّهِ",
     readingCyrUz: "Лаа ҳавла ва лаа қуввата иллаа биллааҳ.",
-    waveSpeedSec: 22,
+    waveSpeedSec: 10,
     meaningUz: "Куч ва қувват фақат Буюк ва Олий Аллоҳдадир.",
     meaningRu: "Нет силы и могущества кроме как у Аллаха."
   },
@@ -995,7 +995,7 @@ const zikrCollectionData = [
     ru: "Астагфируллахаль 'Азима ва атубу иляйх",
     arabic: "أَسْتَغْفِرُ اللهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
     readingCyrUz: "Астағфируллоҳал ъазийм ва атуубу илайҳ.",
-    waveSpeedSec: 24,
+    waveSpeedSec: 11,
     meaningUz: "Буюк Аллоҳдан мағфират сўрайман ва Унга тавба қиламан.",
     meaningRu: "Прошу прощения у Великого Аллаха и каюсь перед Ним."
   },
@@ -1006,7 +1006,7 @@ const zikrCollectionData = [
     ru: "Субханаллахиль 'Азими ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳил ъазийм ва биҳамдиҳи.",
-    waveSpeedSec: 24,
+    waveSpeedSec: 10,
     meaningUz: "Буюк Аллоҳга ҳамд ва тасбеҳ айтаман.",
     meaningRu: "Пречист Великий Аллах и хвала Ему."
   }
@@ -1326,7 +1326,7 @@ function speakText(textToRead, silentIfUnsupported = false) {
         utter.lang = "uz-UZ";
       }
 
-      utter.rate = 0.85;
+      utter.rate = 0.9;
 
       utter.onstart = () => {
         nativeSpeechStarted = true;
@@ -1439,9 +1439,13 @@ function setZikrCount(key, value) {
   localStorage.setItem(key, Math.max(0, parseInt(value, 10) || 0));
 }
 
-function computeUniformWaveSpeed(textLen, customSec) {
+/* Қуръон суралари учун аввалги ўртача тезлик сақланади, зикр ва тасбеҳлар эса тезроқ (7-11с) */
+function computeWaveSpeedSec(mode, textLen, customSec) {
+  if (mode === 'quran') {
+    return Math.max(20, Math.min(55, 18 + Math.round((textLen || 0) / 14)));
+  }
   if (customSec) return customSec;
-  return Math.max(20, Math.min(55, 18 + Math.round((textLen || 0) / 14)));
+  return Math.max(7, Math.min(12, 7 + Math.round((textLen || 0) / 25)));
 }
 
 /* ================= БЕГУВЧИ ВОЛНА + ҲАР ЎТИШДА +1 ВА АВТО-ОВОЗ ================= */
@@ -1483,21 +1487,21 @@ function updateWaveAutoButtonUI() {
 
 function updateSurahMarquee() {
   let titleText = "";
-  let speedSec = 20;
+  let speedSec = 8;
   const waveText = getCurrentWaveText();
 
   if (activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex]) {
     const item = zikrCollectionData[currentCollectionIndex];
     titleText = `📖 ${item[currentLangCode] || item.uz}`;
-    speedSec = computeUniformWaveSpeed(waveText.length, item.waveSpeedSec);
+    speedSec = computeWaveSpeedSec('collection', waveText.length, item.waveSpeedSec);
   } else if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
     const surah = quranSurahs114[currentQuranSurahIndex];
     titleText = `📖 ${surah[0]}-сура: ${surah[1]}`;
-    speedSec = computeUniformWaveSpeed(waveText.length);
+    speedSec = computeWaveSpeedSec('quran', waveText.length);
   } else {
     const mainItem = i18nZikrs[currentZikrIndex];
     titleText = `📿 ${mainItem[currentLangCode]}`;
-    speedSec = computeUniformWaveSpeed(waveText.length, mainItem.waveSpeedSec);
+    speedSec = computeWaveSpeedSec('main', waveText.length, mainItem.waveSpeedSec);
   }
 
   surahMarqueeTitle.textContent = titleText;
