@@ -1012,7 +1012,7 @@ const zikrCollectionData = [
     ru: "Йа Фаттах",
     arabic: "يَا فَتَّاحُ",
     readingCyrUz: "Йаа Фаттааҳ.",
-    waveSpeedSec: 2.5,
+    waveSpeedSec: 4.5,
     meaningUz: "Барча яхшилик, ризқ ва бахт эшикларини очувчи.",
     meaningRu: "Открывающий врата всякого блага, удела и счастья."
   },
@@ -1023,7 +1023,7 @@ const zikrCollectionData = [
     ru: "Субханаллахи ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳи ва биҳамдиҳи.",
-    waveSpeedSec: 2.8,
+    waveSpeedSec: 5.0,
     meaningUz: "Аллоҳга ҳамд айтиш билан Уни поклаб ёд этаман.",
     meaningRu: "Пречист Аллах и хвала Ему."
   },
@@ -1034,7 +1034,7 @@ const zikrCollectionData = [
     ru: "Аллахумма салли 'аля Мухаммадин ва 'аля али Мухаммад",
     arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
     readingCyrUz: "Аллоҳумма солли ъалаа Муҳаммадин ва ъалаа аали Муҳаммад.",
-    waveSpeedSec: 3.8,
+    waveSpeedSec: 6.2,
     meaningUz: "Эй Аллоҳ! Муҳаммадга ва Муҳаммаднинг оиласига салавот юборгин.",
     meaningRu: "О Аллах, благослови Мухаммада и род Мухаммада."
   },
@@ -1045,7 +1045,7 @@ const zikrCollectionData = [
     ru: "Ля хавля ва ля куввата илля биллях",
     arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّهِ",
     readingCyrUz: "Лаа ҳавла ва лаа қуввата иллаа биллааҳ.",
-    waveSpeedSec: 3.4,
+    waveSpeedSec: 5.6,
     meaningUz: "Куч ва қувват фақат Буюк ва Олий Аллоҳдадир.",
     meaningRu: "Нет силы и могущества кроме как у Аллаха."
   },
@@ -1056,7 +1056,7 @@ const zikrCollectionData = [
     ru: "Астагфируллахаль 'Азима ва атубу иляйх",
     arabic: "أَسْتَغْفِرُ اللهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
     readingCyrUz: "Астағфируллоҳал ъазийм ва атуубу илайҳ.",
-    waveSpeedSec: 3.8,
+    waveSpeedSec: 6.0,
     meaningUz: "Буюк Аллоҳдан мағфират сўрайман ва Унга тавба қиламан.",
     meaningRu: "Прошу прощения у Великого Аллаха и каюсь перед Ним."
   },
@@ -1067,7 +1067,7 @@ const zikrCollectionData = [
     ru: "Субханаллахиль 'Азими ва бихамдихи",
     arabic: "سُبْحَانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ",
     readingCyrUz: "Субҳаналлоҳил ъазийм ва биҳамдиҳи.",
-    waveSpeedSec: 3.4,
+    waveSpeedSec: 5.5,
     meaningUz: "Буюк Аллоҳга ҳамд ва тасбеҳ айтаман.",
     meaningRu: "Пречист Великий Аллах и хвала Ему."
   }
@@ -1432,7 +1432,8 @@ function getCurrentWaveText() {
     return (item.readingCyrUz || item.uz || "").trim();
   }
   if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
-    return quranSurahs114[currentQuranSurahIndex][3];
+    const surah = quranSurahs114[currentQuranSurahIndex];
+    return `${surah[0]}-сура: ${surah[1]} (${surah[2]} оят) — ${surah[3]}`;
   }
   const mainItem = i18nZikrs[currentZikrIndex];
   return currentLangCode === 'ru'
@@ -1505,6 +1506,10 @@ function computeWaveSpeedSec(mode, textLen, customSec) {
   if (mode === 'quran') {
     return Math.max(20, Math.min(50, 18 + Math.round((textLen || 0) / 16)));
   }
+  if (mode === 'collection') {
+    const base = customSec || 4.6;
+    return Math.max(4.5, Math.min(6.4, base + ((textLen || 0) / 140)));
+  }
   if (customSec) return customSec;
   return Math.max(3.8, Math.min(4.5, 3.8 + ((textLen || 0) / 80)));
 }
@@ -1557,7 +1562,7 @@ function updateSurahMarquee() {
     speedSec = computeWaveSpeedSec('collection', waveText.length, item.waveSpeedSec);
   } else if (activeMode === 'quran' && currentQuranSurahIndex !== null && quranSurahs114[currentQuranSurahIndex]) {
     const surah = quranSurahs114[currentQuranSurahIndex];
-    titleText = `📖 ${surah[0]}-сура: ${surah[1]}`;
+    titleText = `📖 ${surah[0]}-сура: ${surah[1]} • ${surah[2]} оят`;
     speedSec = computeWaveSpeedSec('quran', waveText.length);
   } else {
     const mainItem = i18nZikrs[currentZikrIndex];
@@ -1592,7 +1597,7 @@ function getActiveZikr() {
     return {
       mode: 'quran',
       key: `quran_surah_${surah[0]}`,
-      title: `${surah[0]}-сура: ${surah[1]}`,
+      title: `${surah[0]}-сура: ${surah[1]} (${surah[2]} оят)`,
       arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
     };
   }
@@ -2161,7 +2166,7 @@ function renderQuranSurahs(filterText = "") {
       isWaveAutoRunning = true;
       updateUI();
       quranModal.classList.remove('active');
-      showToast(`📖 ${surah[0]}-сура: ${surah[1]}`);
+      showToast(`📖 ${surah[0]}-сура: ${surah[1]} • ${surah[2]} оят`);
       if (isWaveAutoVoice) speakQuranItem(idx, true);
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     });
