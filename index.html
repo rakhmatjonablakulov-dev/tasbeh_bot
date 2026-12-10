@@ -266,7 +266,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.4px;
   will-change: transform;
-  animation: surahWaveScroll 3.2s linear infinite;
+  animation: surahWaveScroll 4.0s linear infinite;
 }
 .surah-marquee-content.paused {
   animation-play-state: paused;
@@ -735,8 +735,6 @@ body {
     <div class="zikr-tab" data-index="1">Алҳамдулиллаҳ</div>
     <div class="zikr-tab" data-index="2">Аллоҳу акбар</div>
     <div class="zikr-tab" data-index="3">Астағфируллоҳ</div>
-    <div class="zikr-tab" data-index="4">Саловат</div>
-    <div class="zikr-tab" data-index="5">Зикрлар</div>
   </div>
 
   <div class="widget-panel">
@@ -974,7 +972,7 @@ const i18nZikrs = [
     arabic: "سُبْحَانَ ٱللَّهِ",
     waveUz: "Субҳаналлоҳ",
     waveRu: "Субханаллах",
-    waveSpeedSec: 2.5,
+    waveSpeedSec: 4.0,
     key: "tasbih_subhanallah"
   },
   {
@@ -983,7 +981,7 @@ const i18nZikrs = [
     arabic: "ٱلْحَمْدُ لِلَّهِ",
     waveUz: "Алҳамдулиллаҳ",
     waveRu: "Альхамдулиллах",
-    waveSpeedSec: 2.5,
+    waveSpeedSec: 4.0,
     key: "tasbih_alhamdulillah"
   },
   {
@@ -992,7 +990,7 @@ const i18nZikrs = [
     arabic: "ٱللَّهُ أَكْبَرُ",
     waveUz: "Аллоҳу акбар",
     waveRu: "Аллаху акбар",
-    waveSpeedSec: 2.5,
+    waveSpeedSec: 4.0,
     key: "tasbih_allahuakbar"
   },
   {
@@ -1001,26 +999,8 @@ const i18nZikrs = [
     arabic: "أَسْتَغْفِرُ ٱللَّهَ",
     waveUz: "АСТАҒФИРУЛЛОҲ",
     waveRu: "АСТАГФИРУЛЛАХ",
-    waveSpeedSec: 2.5,
+    waveSpeedSec: 4.0,
     key: "tasbih_astagfirullah"
-  },
-  {
-    uz: "Саловат",
-    ru: "Салават",
-    arabic: "صَلَّى ٱللَّهُ عَلَيْهِ وَسَلَّمَ",
-    waveUz: "Аллоҳумма солли ъалаа саййидинаа Муҳаммад",
-    waveRu: "Аллахумма салли аля саййидина Мухаммад",
-    waveSpeedSec: 3.4,
-    key: "tasbih_salovat"
-  },
-  {
-    uz: "Зикрлар",
-    ru: "Другие зикры",
-    arabic: "لَا إِلَٰهَ إِلَّا ٱللَّهُ",
-    waveUz: "Лаа илааҳа иллаллооҳу Муҳаммадур-росуулуллооҳ",
-    waveRu: "Ля иляха илляллаху Мухаммадур-расулюллах",
-    waveSpeedSec: 3.8,
-    key: "tasbih_other"
   }
 ];
 
@@ -1526,7 +1506,7 @@ function computeWaveSpeedSec(mode, textLen, customSec) {
     return Math.max(20, Math.min(50, 18 + Math.round((textLen || 0) / 16)));
   }
   if (customSec) return customSec;
-  return Math.max(2.5, Math.min(4.5, 2.5 + ((textLen || 0) / 45)));
+  return Math.max(3.8, Math.min(4.5, 3.8 + ((textLen || 0) / 80)));
 }
 
 /* ================= БЕГУВЧИ ВОЛНА + ҲАР ЎТИШДА +1 ВА АВТО-ОВОЗ ================= */
@@ -1568,7 +1548,7 @@ function updateWaveAutoButtonUI() {
 
 function updateSurahMarquee() {
   let titleText = "";
-  let speedSec = 2.5;
+  let speedSec = 4.0;
   const waveText = getCurrentWaveText();
 
   if (activeMode === 'collection' && currentCollectionIndex !== null && zikrCollectionData[currentCollectionIndex]) {
