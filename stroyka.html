@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Калькулятор стройки</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://vemtoutcheeg.com/fee/tag.min.js" data-zone="12197315" async></script>
+
+  <!-- ================= MONETAG REKLAMA SOZLAMALARI ================= -->
+  <script src='//libtl.com/sdk.js' data-zone='12266127' data-sdk='show_12266127'></script>
+  <!-- =============================================================== -->
+
   <style>
     :root {
       --bg: #0f141e;
@@ -570,29 +574,25 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    // Monetag: показ на каждое 4-е нажатие кнопки
-    const MONETAG_ZONE = 12197315;
-    let btnClickCount = 0;
+    let isAdBusy = false;
 
-    function triggerMonetagEveryFourthClick() {
-      btnClickCount += 1;
-      if (btnClickCount % 4 !== 0) return;
+    async function showMonetagTabAd(btnEl = null) {
+      if (typeof window.show_12266127 !== "function") return;
+      if (isAdBusy) return;
+      isAdBusy = true;
+      if (btnEl) btnEl.disabled = true;
       try {
-        if (typeof window[`show_${MONETAG_ZONE}`] === "function") {
-          window[`show_${MONETAG_ZONE}`]();
-        } else if (typeof window.show_monetag === "function") {
-          window.show_monetag();
+        const res = window.show_12266127();
+        if (res && typeof res.then === "function") {
+          await res;
         }
       } catch (e) {
-        console.warn("Monetag trigger error:", e);
+        console.warn("Monetag ad skipped:", e);
+      } finally {
+        isAdBusy = false;
+        if (btnEl) btnEl.disabled = false;
       }
     }
-
-    document.addEventListener("click", (e) => {
-      if (e.target.closest("button")) {
-        triggerMonetagEveryFourthClick();
-      }
-    }, true);
 
     const CURR = { RUB: { symbol: "₽" }, UZS: { symbol: "сум" }, KZT: { symbol: "₸" } };
 
@@ -708,6 +708,64 @@
       return { netArea, totalVol, unit, pieces, autoPieces, pcsPerM3, work, mat, total, perM2 };
     }
 
+    function updateTotalsOnly() {
+      const t = I18N[lang];
+      const list = items[mode];
+
+      let sumArea = 0, sumVol = 0, sumPcs = 0, sumWork = 0, sumMat = 0, sumTotal = 0;
+      const lines = [`${t.title} — ${t.tabs[mode]}`];
+
+      list.forEach((w, i) => {
+        const c = calcWall(w);
+        sumArea += c.netArea;
+        sumVol += c.totalVol;
+        sumPcs += c.pieces;
+        sumWork += c.work;
+        sumMat += c.mat;
+        sumTotal += c.total;
+
+        const box = document.querySelector(`.wall-box[data-wall-idx="${i}"]`);
+        if (box) {
+          const perM3El = box.querySelector(".pcs-per-m3");
+          if (perM3El) {
+            perM3El.textContent = mode === "kladka" ? `≈ ${Math.round(c.pcsPerM3)} ${t.pcsUnit}/м³` : "";
+          }
+          const manualInp = box.querySelector('[data-k="manualPcs"]');
+          if (manualInp && document.activeElement !== manualInp) {
+            manualInp.value = c.pieces;
+          }
+          const mini = box.querySelector(".wall-mini");
+          if (mini) {
+            mini.innerHTML = `
+              <div>${t.lblArea}: <strong>${c.netArea.toFixed(2)} м²</strong></div>
+              <div>${t.lblRaw}: <strong>${c.totalVol.toFixed(2)} ${c.unit}</strong></div>
+              <div>${t.pcsUnit}: <strong>${c.pieces} ${t.pcsUnit}</strong></div>
+              <div>1 м²: <strong>${fmtMoney(c.perM2)}</strong></div>
+              <div class="sum-cell"><span>${w.name}</span><span>${fmtMoney(c.total)}</span></div>
+            `;
+          }
+        }
+
+        lines.push(`• ${w.name} (${w.mH}×${w.mW}×${w.mL} мм): ${c.netArea.toFixed(2)} м², ${c.totalVol.toFixed(2)} ${c.unit}, ${c.pieces} ${t.pcsUnit}, 1 м²=${fmtMoney(c.perM2)}, ${fmtMoney(c.total)}`);
+      });
+
+      document.getElementById("val-area").textContent = `${sumArea.toFixed(2)} м²`;
+      document.getElementById("val-raw").textContent = `${sumVol.toFixed(2)} м³`;
+      document.getElementById("val-pieces").textContent = `${sumPcs} ${t.pcsUnit}`;
+      document.getElementById("val-per-m2").textContent = fmtMoney(sumArea > 0 ? sumTotal / sumArea : 0);
+      document.getElementById("val-work").textContent = fmtMoney(sumWork);
+      document.getElementById("val-mat").textContent = fmtMoney(sumMat);
+      document.getElementById("val-sum").textContent = fmtMoney(sumTotal);
+
+      lines.push(
+        `${t.lblPieces}: ${sumPcs} ${t.pcsUnit}`,
+        `${t.lblWork}: ${fmtMoney(sumWork)}`,
+        `${t.lblMat}: ${fmtMoney(sumMat)}`,
+        `${t.lblTotalSum}: ${fmtMoney(sumTotal)}`
+      );
+      lastReportText = lines.join("\n");
+    }
+
     function render() {
       const t = I18N[lang];
       document.getElementById("ui-title").textContent = t.title;
@@ -743,16 +801,12 @@
       const container = document.getElementById("walls-container");
       container.innerHTML = "";
 
-      let sumArea = 0, sumVol = 0, sumPcs = 0, sumWork = 0, sumMat = 0, sumTotal = 0;
-      const lines = [`${t.title} — ${t.tabs[mode]}`];
-
       list.forEach((w, i) => {
         const c = calcWall(w);
-        sumArea += c.netArea; sumVol += c.totalVol; sumPcs += c.pieces;
-        sumWork += c.work; sumMat += c.mat; sumTotal += c.total;
 
         const box = document.createElement("div");
         box.className = "wall-box";
+        box.dataset.wallIdx = i;
         box.innerHTML = `
           <div class="wall-head">
             <input class="wall-name" data-w="${i}" data-k="name" value="${w.name}" />
@@ -770,7 +824,7 @@
           <div class="section-box">
             <div class="section-title">
               <span>${t.matSizeTitle}</span>
-              <span>${mode === "kladka" ? `≈ ${Math.round(c.pcsPerM3)} ${t.pcsUnit}/м³` : ""}</span>
+              <span class="pcs-per-m3">${mode === "kladka" ? `≈ ${Math.round(c.pcsPerM3)} ${t.pcsUnit}/м³` : ""}</span>
             </div>
             <div class="grid-3">
               <div class="field"><label>${t.matFields.mH}</label><input type="number" step="1" data-w="${i}" data-k="mH" value="${w.mH}" /></div>
@@ -811,19 +865,9 @@
           </div>
         `;
         container.appendChild(box);
-        lines.push(`• ${w.name} (${w.mH}×${w.mW}×${w.mL} мм): ${c.netArea.toFixed(2)} м², ${c.totalVol.toFixed(2)} ${c.unit}, ${c.pieces} ${t.pcsUnit}, 1 м²=${fmtMoney(c.perM2)}, ${fmtMoney(c.total)}`);
       });
 
-      document.getElementById("val-area").textContent = `${sumArea.toFixed(2)} м²`;
-      document.getElementById("val-raw").textContent = `${sumVol.toFixed(2)} м³`;
-      document.getElementById("val-pieces").textContent = `${sumPcs} ${t.pcsUnit}`;
-      document.getElementById("val-per-m2").textContent = fmtMoney(sumArea > 0 ? sumTotal / sumArea : 0);
-      document.getElementById("val-work").textContent = fmtMoney(sumWork);
-      document.getElementById("val-mat").textContent = fmtMoney(sumMat);
-      document.getElementById("val-sum").textContent = fmtMoney(sumTotal);
-
-      lines.push(`${t.lblPieces}: ${sumPcs} ${t.pcsUnit}`, `${t.lblWork}: ${fmtMoney(sumWork)}`, `${t.lblMat}: ${fmtMoney(sumMat)}`, `${t.lblTotalSum}: ${fmtMoney(sumTotal)}`);
-      lastReportText = lines.join("\n");
+      updateTotalsOnly();
 
       container.querySelectorAll("[data-w]").forEach(el => {
         el.oninput = () => {
@@ -835,7 +879,7 @@
           } else {
             items[mode][i][k] = parseFloat((el.value || "0").replace(",", ".")) || 0;
           }
-          render();
+          updateTotalsOnly();
         };
       });
       container.querySelectorAll("[data-toggleauto]").forEach(el => {
@@ -852,7 +896,7 @@
         el.oninput = () => {
           const [i, oi, f] = el.dataset.op.split(":");
           items[mode][+i].openings[+oi][f] = f === "type" ? el.value : (parseFloat((el.value || "0").replace(",", ".")) || 0);
-          render();
+          updateTotalsOnly();
         };
       });
       container.querySelectorAll("[data-delop]").forEach(el => { el.onclick = () => { const [i, oi] = el.dataset.delop.split(":"); items[mode][+i].openings.splice(+oi, 1); render(); }; });
@@ -860,12 +904,19 @@
 
     document.querySelectorAll("#lang-switch button").forEach(b => b.onclick = () => { document.querySelectorAll("#lang-switch button").forEach(x => x.classList.remove("active")); b.classList.add("active"); lang = b.dataset.lang; render(); });
     document.querySelectorAll("#curr-switch button").forEach(b => b.onclick = () => { document.querySelectorAll("#curr-switch button").forEach(x => x.classList.remove("active")); b.classList.add("active"); curr = b.dataset.curr; render(); });
-    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); mode = b.dataset.mode; render(); });
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = async () => {
+      await showMonetagTabAd(b);
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      mode = b.dataset.mode;
+      render();
+    });
 
     document.getElementById("btn-add-wall").onclick = () => { const tpl = structuredClone(DEFAULTS[mode][0]); tpl.name = `${mode === "kladka" ? "Стена" : "Элемент"} ${items[mode].length + 1}`; items[mode].push(tpl); render(); };
     document.getElementById("btn-dup-wall").onclick = () => { const copy = structuredClone(items[mode][items[mode].length - 1]); copy.name = `${copy.name} (копия)`; items[mode].push(copy); render(); };
 
-    document.getElementById("btn-calc").onclick = () => { render(); showToast(I18N[lang].recalc); };
+    document.getElementById("btn-calc").onclick = () => { updateTotalsOnly(); showToast(I18N[lang].recalc); };
     document.getElementById("btn-copy").onclick = async () => { await copyText(lastReportText); showToast(I18N[lang].copied); };
     document.getElementById("btn-send").onclick = () => {
       const payload = JSON.stringify({ action: "stroy_report", mode, currency: curr, items: items[mode], text: lastReportText });
