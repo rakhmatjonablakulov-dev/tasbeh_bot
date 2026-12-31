@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Калькулятор стройки</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://vemtoutcheeg.com/fee/tag.min.js" data-zone="12197315" async></script>
   <style>
     :root {
       --bg: #0f141e;
@@ -568,6 +569,30 @@
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
+
+    // Monetag: показ на каждое 4-е нажатие кнопки
+    const MONETAG_ZONE = 12197315;
+    let btnClickCount = 0;
+
+    function triggerMonetagEveryFourthClick() {
+      btnClickCount += 1;
+      if (btnClickCount % 4 !== 0) return;
+      try {
+        if (typeof window[`show_${MONETAG_ZONE}`] === "function") {
+          window[`show_${MONETAG_ZONE}`]();
+        } else if (typeof window.show_monetag === "function") {
+          window.show_monetag();
+        }
+      } catch (e) {
+        console.warn("Monetag trigger error:", e);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button")) {
+        triggerMonetagEveryFourthClick();
+      }
+    }, true);
 
     const CURR = { RUB: { symbol: "₽" }, UZS: { symbol: "сум" }, KZT: { symbol: "₸" } };
 
