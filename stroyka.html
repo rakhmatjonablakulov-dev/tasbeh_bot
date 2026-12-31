@@ -142,6 +142,7 @@
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .plus-info {
@@ -157,6 +158,7 @@
     .plus-actions {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn-plus {
@@ -182,6 +184,33 @@
       cursor: pointer;
     }
 
+    .wall-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .wall-head {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .wall-name {
+      flex: 1;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      outline: none;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -189,8 +218,15 @@
       margin-bottom: 12px;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
     .section-box {
-      background: var(--card-inner);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -202,6 +238,33 @@
       font-weight: 700;
       color: var(--text);
       margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-auto {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-manual {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .field label {
@@ -228,6 +291,35 @@
       border-color: var(--accent);
     }
 
+    .op-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 0.9fr 0.9fr auto;
+      gap: 6px;
+      align-items: end;
+      margin-bottom: 6px;
+    }
+
+    .wall-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed rgba(139, 152, 176, 0.2);
+    }
+
+    .wall-mini strong { color: var(--text); }
+    .wall-mini .sum-cell {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      padding-top: 4px;
+    }
+
     .summary {
       background: var(--card-inner);
       border: 1px solid var(--border);
@@ -251,23 +343,9 @@
       padding-top: 10px;
     }
 
-    .row .val {
-      font-weight: 700;
-    }
-
-    .row.minus .val {
-      color: #f87171;
-    }
-
-    .row.highlight .val {
-      color: #38bdf8;
-    }
-
-    .row.total {
-      color: var(--accent);
-      font-size: 16px;
-      font-weight: 800;
-    }
+    .row .val { font-weight: 700; }
+    .row.highlight .val { color: #38bdf8; }
+    .row.total { color: var(--accent); font-size: 16px; font-weight: 800; }
 
     .btn-main {
       width: 100%;
@@ -334,9 +412,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -347,21 +423,9 @@
       padding: 16px;
     }
 
-    .modal h2 {
-      margin: 0 0 12px;
-      font-size: 17px;
-    }
-
-    .modal p {
-      margin: 0 0 10px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .modal .field {
-      margin-bottom: 10px;
-    }
+    .modal h2 { margin: 0 0 12px; font-size: 17px; }
+    .modal p { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .modal .field { margin-bottom: 10px; }
 
     .toast {
       position: fixed;
@@ -380,9 +444,7 @@
       z-index: 100;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -416,44 +478,31 @@
   <div class="card">
     <div class="plus-bar">
       <div class="plus-info">
-        <span id="ui-plus-lbl">Добавлено:</span> <strong id="extra-count">+1</strong>
+        <span id="ui-plus-lbl">Элементов:</span> <strong id="extra-count">2</strong>
       </div>
       <div class="plus-actions">
-        <button class="btn-reset" id="btn-minus-one">−1</button>
-        <button class="btn-plus" id="btn-plus-one">+1 стена</button>
+        <button class="btn-plus" id="btn-add-wall">+1 стена / элемент</button>
+        <button class="btn-reset" id="btn-dup-wall">⧉ Копия</button>
       </div>
     </div>
 
-    <div class="grid" id="inputs-container"></div>
-
-    <div class="section-box">
-      <div class="section-title" id="opening-title">Окна и двери (вычет)</div>
-      <div class="grid" style="margin-bottom: 0;" id="openings-container"></div>
-    </div>
+    <div id="walls-container"></div>
 
     <div class="summary">
       <div class="row">
-        <span id="lbl-area">Площадь (нетто)</span>
+        <span id="lbl-area">Общая площадь</span>
         <span class="val" id="val-area">0.00 м²</span>
       </div>
       <div class="row">
-        <span id="lbl-raw">Объём (с +1)</span>
+        <span id="lbl-raw">Общий объём</span>
         <span class="val" id="val-raw">0.00 м³</span>
       </div>
-      <div class="row minus">
-        <span id="lbl-minus">Минус проёмы</span>
-        <span class="val" id="val-minus">-0.00 м³</span>
-      </div>
       <div class="row highlight">
-        <span id="lbl-pieces">Количество штук</span>
+        <span id="lbl-pieces">Итого количество (шт)</span>
         <span class="val" id="val-pieces">0 шт</span>
       </div>
       <div class="row">
-        <span id="lbl-total-vol">Итого с запасом</span>
-        <span class="val" id="val-total-vol">0.00 м³</span>
-      </div>
-      <div class="row">
-        <span id="lbl-per-m2">Цена за 1 м²</span>
+        <span id="lbl-per-m2">Средняя цена за 1 м²</span>
         <span class="val" id="val-per-m2">0 ₽</span>
       </div>
       <div class="row">
@@ -506,10 +555,9 @@
       <h2 id="h-title">❓ Помощь</h2>
       <p id="h-body">
         1. Выберите вкладку (Кладка, Бетон, Арматура, Кровля).<br>
-        2. Используйте <b>+1 / −1</b> для добавления стен, плит, рядов или скатов.<br>
-        3. Укажите размеры окон и дверей для автоматического вычета.<br>
-        4. Переключайте язык (RU / UZ) и валюту (₽ / сум / ₸).<br>
-        5. Нажмите <b>«Заявка на мастера»</b>, чтобы отправить смету вместе с контактами.
+        2. Нажмите <b>+1 стена / элемент</b> для добавления наружной стены, перегородки или плиты.<br>
+        3. Размер материала по умолчанию <b>160×230×580 мм</b> — штук в 1 м³ и количество считаются автоматически.<br>
+        4. Переключайте язык (RU / UZ) и валюту (₽ / сум / ₸).
       </p>
       <button class="btn-main" id="h-close">Понятно</button>
     </div>
@@ -519,268 +567,79 @@
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
-    const CURR = {
-      RUB: { symbol: "₽" },
-      UZS: { symbol: "сум" },
-      KZT: { symbol: "₸" }
-    };
+    const CURR = { RUB: { symbol: "₽" }, UZS: { symbol: "сум" }, KZT: { symbol: "₸" } };
 
     const I18N = {
       ru: {
-        title: "🏗️ Калькулятор стройки",
-        helpBtn: "❓ Помощь",
-        masterBtn: "👷 Заявка на мастера",
-        added: "Добавлено:",
+        title: "🏗️ Калькулятор стройки", helpBtn: "❓ Помощь", masterBtn: "👷 Заявка на мастера",
+        added: "Элементов:", addWall: "+1 стена / элемент", dupWall: "⧉ Копия", del: "✕",
         tabs: { kladka: "Кладка", beton: "Бетон", armatura: "Арматура", krovlya: "Кровля" },
-        lblArea: "Площадь (нетто)",
-        lblRaw: "Объём (с +1)",
-        lblMinus: "Минус проёмы",
-        lblPieces: "Количество штук",
-        lblTotalVol: "Итого с запасом",
-        lblPerM2: "Цена за 1 м²",
-        lblWork: "Работа",
-        lblMat: "Материалы",
-        lblTotalSum: "Итого смета",
-        btnCalc: "Пересчитать смету",
-        btnCopy: "Копировать отчёт",
-        btnSend: "Отправить в бот",
-        copied: "Отчёт скопирован!",
-        recalc: "Смета пересчитана",
-        addedToast: "Добавлено",
-        outsideTg: "Открыто вне Telegram (заявка скопирована)",
-        sentMaster: "Заявка на мастера отправлена!",
-        pcsUnit: "шт",
-        mTitle: "👷 Заявка на мастера",
-        mNameLbl: "Ваше имя",
-        mPhoneLbl: "Телефон / WhatsApp",
-        mNoteLbl: "Комментарий / объект",
-        mSubmit: "Отправить заявку",
-        mClose: "Закрыть",
-        hTitle: "❓ Помощь",
-        hClose: "Понятно",
-        hBody: "1. Выберите вкладку (Кладка, Бетон, Арматура, Кровля).<br>2. Используйте <b>+1 / −1</b> для добавления стен, плит, рядов или скатов.<br>3. Укажите размеры окон и дверей для вычета.<br>4. Выберите язык (RU / UZ) и валюту (₽ / сум / ₸).<br>5. Нажмите <b>«Заявка на мастера»</b> для отправки сметы и контактов.",
-        modes: {
-          kladka: { plusText: "+1 стена", openingTitle: "Окна и двери (размер и вычет)", fields: { a: "Длина стены (м)", b: "Высота стен (м)", c: "Толщина стены (м)", reserve: "Запас (%)", pcsPerUnit: "Штук в 1 м³", workPrice: "Работа за м³", matPrice: "Материал за м³" }, openings: { winCount: "Окна (шт)", doorCount: "Двери (шт)", winW: "Ширина окна (м)", winH: "Высота окна (м)", doorW: "Ширина двери (м)", doorH: "Высота двери (м)" } },
-          beton: { plusText: "+1 плита", openingTitle: "Проёмы / приямки (вычет)", fields: { a: "Длина (м)", b: "Ширина (м)", c: "Толщина (м)", reserve: "Запас (%)", pcsPerUnit: "Плит / секций", workPrice: "Работа за м³", matPrice: "Бетон за м³" }, openings: { winCount: "Проёмы (шт)", doorCount: "Приямки (шт)", winW: "Ширина проёма (м)", winH: "Длина проёма (м)", doorW: "Ширина приямка (м)", doorH: "Длина приямка (м)" } },
-          armatura: { plusText: "+1 ряд", openingTitle: "Вычет проёмов в сетке", fields: { a: "Длина прута (м)", b: "Количество (шт)", c: "Коэф. нахлёста", reserve: "Запас (%)", pcsPerUnit: "Прутков на 1 м²", workPrice: "Вязка за м.п.", matPrice: "Цена за м.п." }, openings: { winCount: "Окна (шт)", doorCount: "Двери (шт)", winW: "Ширина окна (м)", winH: "Высота окна (м)", doorW: "Ширина двери (м)", doorH: "Высота двери (м)" } },
-          krovlya: { plusText: "+1 скат", openingTitle: "Мансарды / трубы (вычет)", fields: { a: "Длина ската (м)", b: "Ширина ската (м)", c: "Кол-во скатов", reserve: "Запас (%)", pcsPerUnit: "Листов на 1 м²", workPrice: "Монтаж за м²", matPrice: "Материал за м²" }, openings: { winCount: "Мансарды (шт)", doorCount: "Трубы (шт)", winW: "Ширина окна (м)", winH: "Длина окна (м)", doorW: "Ширина трубы (м)", doorH: "Длина трубы (м)" } }
-        }
+        lblArea: "Общая площадь", lblRaw: "Общий объём", lblPieces: "Итого количество (шт)",
+        lblPerM2: "Средняя цена за 1 м²", lblWork: "Работа", lblMat: "Материалы", lblTotalSum: "Итого смета",
+        btnCalc: "Пересчитать смету", btnCopy: "Копировать отчёт", btnSend: "Отправить в бот",
+        copied: "Отчёт скопирован!", recalc: "Смета пересчитана", outsideTg: "Открыто вне Telegram (заявка скопирована)",
+        pcsUnit: "шт", matSizeTitle: "Размер материала (мм)", openingsTitle: "Окна / двери / вычеты",
+        addOp: "+ Окно/дверь", autoOn: "Авто: ВКЛ", autoOff: "Ручной (Авто)",
+        mTitle: "👷 Заявка на мастера", mNameLbl: "Ваше имя", mPhoneLbl: "Телефон / WhatsApp", mNoteLbl: "Комментарий / объект",
+        mSubmit: "Отправить заявку", mClose: "Закрыть", hTitle: "❓ Помощь", hClose: "Понятно",
+        fields: { len: "Длина стены (м)", h: "Высота стен (м)", thick: "Толщина стены (м)", reserve: "Запас (%)", workPrice: "Работа за м³", matPrice: "Материал за м³", manualPcs: "Количество (шт)" },
+        matFields: { mH: "160 (мм)", mW: "230 (мм)", mL: "580 (мм)" },
+        opFields: { type: "Тип", count: "Кол-во", w: "Шир. (м)", h: "Выс. (м)" }
       },
       uz: {
-        title: "🏗️ Qurilish kalkulyatori",
-        helpBtn: "❓ Yordam",
-        masterBtn: "👷 Ustaga ariza",
-        added: "Qo'shilgan:",
+        title: "🏗️ Qurilish kalkulyatori", helpBtn: "❓ Yordam", masterBtn: "👷 Ustaga ariza",
+        added: "Elementlar:", addWall: "+1 devor / element", dupWall: "⧉ Nusxa", del: "✕",
         tabs: { kladka: "Terish", beton: "Beton", armatura: "Armatura", krovlya: "Tom" },
-        lblArea: "Maydon (sof)",
-        lblRaw: "Hajm (+1 bilan)",
-        lblMinus: "Eshik/deraza ayirmasi",
-        lblPieces: "Dona soni",
-        lblTotalVol: "Zaxira bilan jami",
-        lblPerM2: "1 m² narxi",
-        lblWork: "Ish haqi",
-        lblMat: "Materiallar",
-        lblTotalSum: "Jami smeta",
-        btnCalc: "Qayta hisoblash",
-        btnCopy: "Hisobotni nusxalash",
-        btnSend: "Botga yuborish",
-        copied: "Hisobot nusxalandi!",
-        recalc: "Smeta qayta hisoblandi",
-        addedToast: "Qo'shildi",
-        outsideTg: "Telegramdan tashqarida (nusxalandi)",
-        sentMaster: "Ustaga ariza yuborildi!",
-        pcsUnit: "dona",
-        mTitle: "👷 Ustaga ariza",
-        mNameLbl: "Ismingiz",
-        mPhoneLbl: "Telefon / WhatsApp",
-        mNoteLbl: "Izoh / obyekt",
-        mSubmit: "Arizani yuborish",
-        mClose: "Yopish",
-        hTitle: "❓ Yordam",
-        hClose: "Tushunarli",
-        hBody: "1. Bo'limni tanlang (Terish, Beton, Armatura, Tom).<br>2. <b>+1 / −1</b> tugmasi bilan devor/plita/qator qo'shing.<br>3. Deraza va eshik o'lchamlarini kiriting.<br>4. Til (RU / UZ) va valyutani (₽ / so'm / ₸) tanlang.<br>5. <b>«Ustaga ariza»</b> orqali smeta va kontaktni yuboring.",
-        modes: {
-          kladka: { plusText: "+1 devor", openingTitle: "Deraza va eshiklar (ayirma)", fields: { a: "Devor uzunligi (m)", b: "Devor balandligi (m)", c: "Devor qalinligi (m)", reserve: "Zaxira (%)", pcsPerUnit: "1 m³ dagi dona", workPrice: "Ish narxi (m³)", matPrice: "Material (m³)" }, openings: { winCount: "Derazalar (dona)", doorCount: "Eshiklar (dona)", winW: "Deraza eni (m)", winH: "Deraza bo'yi (m)", doorW: "Eshik eni (m)", doorH: "Eshik bo'yi (m)" } },
-          beton: { plusText: "+1 plita", openingTitle: "Bo'shliqlar (ayirma)", fields: { a: "Uzunlik (m)", b: "Eni (m)", c: "Qalinlik (m)", reserve: "Zaxira (%)", pcsPerUnit: "Plitalar soni", workPrice: "Ish narxi (m³)", matPrice: "Beton (m³)" }, openings: { winCount: "Bo'shliq (dona)", doorCount: "Chuqur (dona)", winW: "Bo'shliq eni (m)", winH: "Bo'shliq uzunl. (m)", doorW: "Chuqur eni (m)", doorH: "Chuqur uzunl. (m)" } },
-          armatura: { plusText: "+1 qator", openingTitle: "Setkadagi ochiq joylar", fields: { a: "Temir uzunligi (m)", b: "Soni (dona)", c: "Ulanish koef.", reserve: "Zaxira (%)", pcsPerUnit: "1 m² dagi dona", workPrice: "Bog'lash (p.m.)", matPrice: "Narxi (p.m.)" }, openings: { winCount: "Derazalar (dona)", doorCount: "Eshiklar (dona)", winW: "Deraza eni (m)", winH: "Deraza bo'yi (m)", doorW: "Eshik eni (m)", doorH: "Eshik bo'yi (m)" } },
-          krovlya: { plusText: "+1 qiyalik", openingTitle: "Mansarda / truba (ayirma)", fields: { a: "Qiyalik uzunligi (m)", b: "Qiyalik eni (m)", c: "Qiyaliklar soni", reserve: "Zaxira (%)", pcsPerUnit: "1 m² dagi list", workPrice: "Montaj (m²)", matPrice: "Material (m²)" }, openings: { winCount: "Mansarda (dona)", doorCount: "Truba (dona)", winW: "Oyna eni (m)", winH: "Oyna uzunl. (m)", doorW: "Truba eni (m)", doorH: "Truba uzunl. (m)" } }
-        }
+        lblArea: "Umumiy maydon", lblRaw: "Umumiy hajm", lblPieces: "Jami miqdor (dona)",
+        lblPerM2: "O'rtacha 1 m² narxi", lblWork: "Ish haqi", lblMat: "Materiallar", lblTotalSum: "Jami smeta",
+        btnCalc: "Qayta hisoblash", btnCopy: "Hisobotni nusxalash", btnSend: "Botga yuborish",
+        copied: "Hisobot nusxalandi!", recalc: "Smeta qayta hisoblandi", outsideTg: "Telegramdan tashqarida (nusxalandi)",
+        pcsUnit: "dona", matSizeTitle: "Material o'lchami (mm)", openingsTitle: "Deraza / eshik / ayirma",
+        addOp: "+ Deraza/eshik", autoOn: "Avto: YONIQ", autoOff: "Qo'lda (Avto)",
+        mTitle: "👷 Ustaga ariza", mNameLbl: "Ismingiz", mPhoneLbl: "Telefon / WhatsApp", mNoteLbl: "Izoh / obyekt",
+        mSubmit: "Arizani yuborish", mClose: "Yopish", hTitle: "❓ Yordam", hClose: "Tushunarli",
+        fields: { len: "Devor uzunligi (m)", h: "Devor balandligi (m)", thick: "Devor qalinligi (m)", reserve: "Zaxira (%)", workPrice: "Ish narxi", matPrice: "Material narxi", manualPcs: "Miqdor (dona)" },
+        matFields: { mH: "160 (mm)", mW: "230 (mm)", mL: "580 (mm)" },
+        opFields: { type: "Turi", count: "Soni", w: "Eni (m)", h: "Bo'yi (m)" }
       }
     };
 
     const DEFAULTS = {
-      kladka: { unit: "м³", fields: { a: 20, b: 3, c: 0.25, reserve: 10, pcsPerUnit: 400, workPrice: 2500, matPrice: 6500 }, openings: { winCount: 2, doorCount: 1, winW: 1.4, winH: 1.5, doorW: 0.9, doorH: 2.1 } },
-      beton: { unit: "м³", fields: { a: 10, b: 8, c: 0.2, reserve: 7, pcsPerUnit: 1, workPrice: 3000, matPrice: 5800 }, openings: { winCount: 0, doorCount: 0, winW: 1.0, winH: 1.0, doorW: 0.8, doorH: 0.8 } },
-      armatura: { unit: "м.п.", fields: { a: 12, b: 40, c: 1, reserve: 10, pcsPerUnit: 4, workPrice: 45, matPrice: 95 }, openings: { winCount: 2, doorCount: 1, winW: 1.4, winH: 1.5, doorW: 0.9, doorH: 2.1 } },
-      krovlya: { unit: "м²", fields: { a: 12, b: 6, c: 2, reserve: 15, pcsPerUnit: 0.5, workPrice: 1200, matPrice: 1800 }, openings: { winCount: 1, doorCount: 1, winW: 1.0, winH: 1.2, doorW: 0.6, doorH: 0.6 } }
+      kladka: [
+        { name: "Наружная стена", len: 20, h: 3, thick: 0.25, reserve: 10, workPrice: 2500, matPrice: 6500, mH: 160, mW: 230, mL: 580, autoPcs: true, manualPcs: 0, openings: [{ type: "Окно", count: 2, w: 1.4, h: 1.5 }, { type: "Дверь", count: 1, w: 0.9, h: 2.1 }] },
+        { name: "Перегородка", len: 10, h: 3, thick: 0.12, reserve: 10, workPrice: 2200, matPrice: 5200, mH: 160, mW: 120, mL: 580, autoPcs: true, manualPcs: 0, openings: [{ type: "Дверь", count: 1, w: 0.8, h: 2.0 }] }
+      ],
+      beton: [
+        { name: "Плита основания", len: 10, h: 8, thick: 0.2, reserve: 7, workPrice: 3000, matPrice: 5800, mH: 200, mW: 1000, mL: 1000, autoPcs: true, manualPcs: 0, openings: [{ type: "Приямок", count: 1, w: 0.8, h: 0.8 }] }
+      ],
+      armatura: [
+        { name: "Сетка стен", len: 12, h: 40, thick: 1, reserve: 10, workPrice: 45, matPrice: 95, mH: 12, mW: 12, mL: 12000, autoPcs: true, manualPcs: 0, openings: [] }
+      ],
+      krovlya: [
+        { name: "Скат крыши", len: 12, h: 6, thick: 2, reserve: 15, workPrice: 1200, matPrice: 1800, mH: 5, mW: 1150, mL: 2000, autoPcs: true, manualPcs: 0, openings: [{ type: "Мансарда", count: 1, w: 1.0, h: 1.2 }] }
+      ]
     };
 
-    let lang = "ru", curr = "RUB", currentMode = "kladka";
-    const extraByMode = { kladka: 1, beton: 1, armatura: 1, krovlya: 1 };
-    let lastReport = {};
-
-    const inputsContainer = document.getElementById("inputs-container");
-    const openingsContainer = document.getElementById("openings-container");
-    const toast = document.getElementById("toast");
+    let lang = "ru", curr = "RUB", mode = "kladka";
+    const items = {
+      kladka: structuredClone(DEFAULTS.kladka),
+      beton: structuredClone(DEFAULTS.beton),
+      armatura: structuredClone(DEFAULTS.armatura),
+      krovlya: structuredClone(DEFAULTS.krovlya)
+    };
+    let lastReportText = "";
 
     function fmtMoney(num) {
       return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + CURR[curr].symbol;
     }
 
-    function applyStaticText() {
-      const t = I18N[lang];
-      document.getElementById("ui-title").textContent = t.title;
-      document.getElementById("btn-help").textContent = t.helpBtn;
-      document.getElementById("btn-master").textContent = t.masterBtn;
-      document.getElementById("ui-plus-lbl").textContent = t.added;
-      document.getElementById("tab-kladka").textContent = t.tabs.kladka;
-      document.getElementById("tab-beton").textContent = t.tabs.beton;
-      document.getElementById("tab-armatura").textContent = t.tabs.armatura;
-      document.getElementById("tab-krovlya").textContent = t.tabs.krovlya;
-      document.getElementById("lbl-area").textContent = t.lblArea;
-      document.getElementById("lbl-raw").textContent = t.lblRaw;
-      document.getElementById("lbl-minus").textContent = t.lblMinus;
-      document.getElementById("lbl-pieces").textContent = t.lblPieces;
-      document.getElementById("lbl-total-vol").textContent = t.lblTotalVol;
-      document.getElementById("lbl-per-m2").textContent = t.lblPerM2;
-      document.getElementById("lbl-work").textContent = t.lblWork;
-      document.getElementById("lbl-mat").textContent = t.lblMat;
-      document.getElementById("lbl-total-sum").textContent = t.lblTotalSum;
-      document.getElementById("btn-calc").textContent = t.btnCalc;
-      document.getElementById("btn-copy").textContent = t.btnCopy;
-      document.getElementById("btn-send").textContent = t.btnSend;
-      document.getElementById("m-title").textContent = t.mTitle;
-      document.getElementById("m-name-lbl").textContent = t.mNameLbl;
-      document.getElementById("m-phone-lbl").textContent = t.mPhoneLbl;
-      document.getElementById("m-note-lbl").textContent = t.mNoteLbl;
-      document.getElementById("m-submit").textContent = t.mSubmit;
-      document.getElementById("m-close").textContent = t.mClose;
-      document.getElementById("h-title").textContent = t.hTitle;
-      document.getElementById("h-body").innerHTML = t.hBody;
-      document.getElementById("h-close").textContent = t.hClose;
-    }
-
-    function renderMode() {
-      applyStaticText();
-      const tMode = I18N[lang].modes[currentMode];
-      const def = DEFAULTS[currentMode];
-      const extra = extraByMode[currentMode] || 0;
-
-      document.getElementById("btn-plus-one").textContent = tMode.plusText;
-      document.getElementById("extra-count").textContent = `+${extra}`;
-      document.getElementById("opening-title").textContent = tMode.openingTitle;
-
-      inputsContainer.innerHTML = Object.keys(tMode.fields).map(id => `
-        <div class="field">
-          <label for="inp-${id}">${tMode.fields[id]}</label>
-          <input id="inp-${id}" type="number" step="0.01" value="${def.fields[id]}" inputmode="decimal" />
-        </div>
-      `).join("");
-
-      openingsContainer.innerHTML = Object.keys(tMode.openings).map(id => `
-        <div class="field">
-          <label for="op-${id}">${tMode.openings[id]}</label>
-          <input id="op-${id}" type="number" step="0.01" value="${def.openings[id]}" inputmode="decimal" />
-        </div>
-      `).join("");
-
-      document.querySelectorAll(".card input").forEach(inp => inp.addEventListener("input", calculate));
-      calculate();
-    }
-
-    function calculate() {
-      const def = DEFAULTS[currentMode];
-      const extra = extraByMode[currentMode] || 0;
-      const t = I18N[lang];
-
-      const v = {};
-      Object.keys(def.fields).forEach(id => {
-        v[id] = parseFloat((document.getElementById(`inp-${id}`)?.value || "0").replace(",", ".")) || 0;
-      });
-      const o = {};
-      Object.keys(def.openings).forEach(id => {
-        o[id] = parseFloat((document.getElementById(`op-${id}`)?.value || "0").replace(",", ".")) || 0;
-      });
-
-      const openArea = (o.winCount || 0) * (o.winW || 0) * (o.winH || 0) + (o.doorCount || 0) * (o.doorW || 0) * (o.doorH || 0);
-      let raw = 0, minus = 0, netArea = 0;
-
-      if (currentMode === "kladka") {
-        const wallArea = (v.a * (1 + extra)) * v.b;
-        netArea = Math.max(0, wallArea - openArea);
-        raw = wallArea * v.c;
-        minus = openArea * v.c;
-      } else if (currentMode === "beton") {
-        const area = v.a * v.b * (1 + extra);
-        netArea = Math.max(0, area - openArea);
-        raw = area * v.c;
-        minus = openArea * v.c;
-      } else if (currentMode === "armatura") {
-        const perimWin = (o.winCount || 0) * 2 * ((o.winW || 0) + (o.winH || 0));
-        const perimDoor = (o.doorCount || 0) * ((o.doorW || 0) + 2 * (o.doorH || 0));
-        raw = v.a * (v.b + extra) * v.c;
-        minus = (perimWin + perimDoor) * 0.25;
-        netArea = Math.max(1, (v.a * (v.b + extra)) / Math.max(1, v.pcsPerUnit));
-      } else if (currentMode === "krovlya") {
-        const roofArea = v.a * v.b * (v.c + extra);
-        netArea = Math.max(0, roofArea - openArea);
-        raw = roofArea;
-        minus = openArea;
-      }
-
-      const net = Math.max(0, raw - minus);
-      const totalVol = net * (1 + v.reserve / 100);
-      const pieces = Math.ceil(totalVol * (v.pcsPerUnit || 0));
-      const workCost = totalVol * v.workPrice;
-      const matCost = totalVol * v.matPrice;
-      const totalSum = workCost + matCost;
-      const pricePerM2 = netArea > 0 ? totalSum / netArea : 0;
-
-      document.getElementById("val-area").textContent = `${netArea.toFixed(2)} м²`;
-      document.getElementById("val-raw").textContent = `${raw.toFixed(2)} ${def.unit}`;
-      document.getElementById("val-minus").textContent = `-${minus.toFixed(2)} ${def.unit}`;
-      document.getElementById("val-pieces").textContent = `${pieces} ${t.pcsUnit}`;
-      document.getElementById("val-total-vol").textContent = `${totalVol.toFixed(2)} ${def.unit}`;
-      document.getElementById("val-per-m2").textContent = fmtMoney(pricePerM2);
-      document.getElementById("val-work").textContent = fmtMoney(workCost);
-      document.getElementById("val-mat").textContent = fmtMoney(matCost);
-      document.getElementById("val-sum").textContent = fmtMoney(totalSum);
-
-      lastReport = {
-        mode: t.tabs[currentMode], extra,
-        area: `${netArea.toFixed(2)} м²`, raw: `${raw.toFixed(2)} ${def.unit}`,
-        minus: `-${minus.toFixed(2)} ${def.unit}`, pieces: `${pieces} ${t.pcsUnit}`,
-        totalVol: `${totalVol.toFixed(2)} ${def.unit}`, perM2: fmtMoney(pricePerM2),
-        work: fmtMoney(workCost), materials: fmtMoney(matCost), total: fmtMoney(totalSum),
-        reserve: v.reserve, currency: curr, lang
-      };
-    }
-
-    function buildTextReport() {
-      const t = I18N[lang];
-      return [
-        `${t.title} — ${lastReport.mode} (+${lastReport.extra})`,
-        `• ${t.lblArea}: ${lastReport.area}`,
-        `• ${t.lblRaw}: ${lastReport.raw}`,
-        `• ${t.lblMinus}: ${lastReport.minus}`,
-        `• ${t.lblPieces}: ${lastReport.pieces}`,
-        `• ${t.lblTotalVol} (${lastReport.reserve}%): ${lastReport.totalVol}`,
-        `• ${t.lblPerM2}: ${lastReport.perM2}`,
-        `• ${t.lblWork}: ${lastReport.work}`,
-        `• ${t.lblMat}: ${lastReport.materials}`,
-        `• ${t.lblTotalSum}: ${lastReport.total}`
-      ].join("\n");
-    }
-
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
     }
 
     async function copyText(text) {
@@ -795,44 +654,201 @@
       }
     }
 
-    document.querySelectorAll("#lang-switch button").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll("#lang-switch button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); lang = btn.dataset.lang; renderMode();
-    }));
+    function calcWall(w) {
+      const openArea = (w.openings || []).reduce((s, o) => s + (o.count || 0) * (o.w || 0) * (o.h || 0), 0);
+      const rawArea = (w.len || 0) * (w.h || 0);
+      const netArea = Math.max(0, rawArea - openArea);
 
-    document.querySelectorAll("#curr-switch button").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll("#curr-switch button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); curr = btn.dataset.curr; calculate();
-    }));
+      let vol = 0, unit = "м³";
+      if (mode === "kladka" || mode === "beton") { vol = netArea * (w.thick || 0); unit = "м³"; }
+      else if (mode === "armatura") { vol = Math.max(0, (w.len || 0) * (w.h || 0) * (w.thick || 1) - openArea * 0.25); unit = "м.п."; }
+      else { vol = netArea; unit = "м²"; }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); currentMode = btn.dataset.mode; renderMode();
-    }));
+      const totalVol = vol * (1 + (w.reserve || 0) / 100);
+      const pieceVolM3 = ((w.mH || 0) / 1000) * ((w.mW || 0) / 1000) * ((w.mL || 0) / 1000);
+      const pcsPerM3 = pieceVolM3 > 0 ? 1 / pieceVolM3 : 0;
 
-    document.getElementById("btn-plus-one").addEventListener("click", () => {
-      extraByMode[currentMode] = (extraByMode[currentMode] || 0) + 1;
-      document.getElementById("extra-count").textContent = `+${extraByMode[currentMode]}`;
-      calculate(); showToast(`${I18N[lang].modes[currentMode].plusText} ${I18N[lang].addedToast}`);
-    });
+      let autoPieces = 0;
+      if (mode === "kladka") autoPieces = Math.ceil(totalVol * pcsPerM3);
+      else if (mode === "beton") autoPieces = Math.max(1, Math.ceil(totalVol));
+      else if (mode === "armatura") autoPieces = Math.ceil(totalVol / Math.max(0.1, (w.mL || 12000) / 1000));
+      else autoPieces = Math.ceil(totalVol / Math.max(0.1, ((w.mL || 2000) / 1000) * ((w.mW || 1150) / 1000)));
 
-    document.getElementById("btn-minus-one").addEventListener("click", () => {
-      extraByMode[currentMode] = Math.max(0, (extraByMode[currentMode] || 0) - 1);
-      document.getElementById("extra-count").textContent = `+${extraByMode[currentMode]}`;
-      calculate();
-    });
+      const pieces = w.autoPcs ? autoPieces : (w.manualPcs || 0);
+      const work = totalVol * (w.workPrice || 0);
+      const mat = totalVol * (w.matPrice || 0);
+      const total = work + mat;
+      const perM2 = netArea > 0 ? total / netArea : 0;
 
-    document.getElementById("btn-calc").addEventListener("click", () => { calculate(); showToast(I18N[lang].recalc); });
-    document.getElementById("btn-copy").addEventListener("click", async () => { await copyText(buildTextReport()); showToast(I18N[lang].copied); });
-    document.getElementById("btn-send").addEventListener("click", () => {
-      const payload = JSON.stringify({ action: "stroy_report", ...lastReport, text: buildTextReport() });
+      return { netArea, totalVol, unit, pieces, autoPieces, pcsPerM3, work, mat, total, perM2 };
+    }
+
+    function render() {
+      const t = I18N[lang];
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("btn-help").textContent = t.helpBtn;
+      document.getElementById("btn-master").textContent = t.masterBtn;
+      document.getElementById("ui-plus-lbl").textContent = t.added;
+      document.getElementById("btn-add-wall").textContent = t.addWall;
+      document.getElementById("btn-dup-wall").textContent = t.dupWall;
+      document.getElementById("tab-kladka").textContent = t.tabs.kladka;
+      document.getElementById("tab-beton").textContent = t.tabs.beton;
+      document.getElementById("tab-armatura").textContent = t.tabs.armatura;
+      document.getElementById("tab-krovlya").textContent = t.tabs.krovlya;
+      document.getElementById("lbl-area").textContent = t.lblArea;
+      document.getElementById("lbl-raw").textContent = t.lblRaw;
+      document.getElementById("lbl-pieces").textContent = t.lblPieces;
+      document.getElementById("lbl-per-m2").textContent = t.lblPerM2;
+      document.getElementById("lbl-work").textContent = t.lblWork;
+      document.getElementById("lbl-mat").textContent = t.lblMat;
+      document.getElementById("lbl-total-sum").textContent = t.lblTotalSum;
+      document.getElementById("btn-calc").textContent = t.btnCalc;
+      document.getElementById("btn-copy").textContent = t.btnCopy;
+      document.getElementById("btn-send").textContent = t.btnSend;
+      document.getElementById("m-title").textContent = t.mTitle;
+      document.getElementById("m-name-lbl").textContent = t.mNameLbl;
+      document.getElementById("m-phone-lbl").textContent = t.mPhoneLbl;
+      document.getElementById("m-note-lbl").textContent = t.mNoteLbl;
+      document.getElementById("m-submit").textContent = t.mSubmit;
+      document.getElementById("m-close").textContent = t.mClose;
+
+      const list = items[mode];
+      document.getElementById("extra-count").textContent = list.length;
+
+      const container = document.getElementById("walls-container");
+      container.innerHTML = "";
+
+      let sumArea = 0, sumVol = 0, sumPcs = 0, sumWork = 0, sumMat = 0, sumTotal = 0;
+      const lines = [`${t.title} — ${t.tabs[mode]}`];
+
+      list.forEach((w, i) => {
+        const c = calcWall(w);
+        sumArea += c.netArea; sumVol += c.totalVol; sumPcs += c.pieces;
+        sumWork += c.work; sumMat += c.mat; sumTotal += c.total;
+
+        const box = document.createElement("div");
+        box.className = "wall-box";
+        box.innerHTML = `
+          <div class="wall-head">
+            <input class="wall-name" data-w="${i}" data-k="name" value="${w.name}" />
+            ${list.length > 1 ? `<button class="btn-reset" data-delw="${i}">${t.del}</button>` : ""}
+          </div>
+          <div class="grid">
+            <div class="field"><label>${t.fields.len}</label><input type="number" step="0.1" data-w="${i}" data-k="len" value="${w.len}" /></div>
+            <div class="field"><label>${t.fields.h}</label><input type="number" step="0.1" data-w="${i}" data-k="h" value="${w.h}" /></div>
+            <div class="field"><label>${t.fields.thick}</label><input type="number" step="0.01" data-w="${i}" data-k="thick" value="${w.thick}" /></div>
+            <div class="field"><label>${t.fields.reserve}</label><input type="number" step="1" data-w="${i}" data-k="reserve" value="${w.reserve}" /></div>
+            <div class="field"><label>${t.fields.workPrice}</label><input type="number" step="50" data-w="${i}" data-k="workPrice" value="${w.workPrice}" /></div>
+            <div class="field"><label>${t.fields.matPrice}</label><input type="number" step="50" data-w="${i}" data-k="matPrice" value="${w.matPrice}" /></div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title">
+              <span>${t.matSizeTitle}</span>
+              <span>${mode === "kladka" ? `≈ ${Math.round(c.pcsPerM3)} ${t.pcsUnit}/м³` : ""}</span>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>${t.matFields.mH}</label><input type="number" step="1" data-w="${i}" data-k="mH" value="${w.mH}" /></div>
+              <div class="field"><label>${t.matFields.mW}</label><input type="number" step="1" data-w="${i}" data-k="mW" value="${w.mW}" /></div>
+              <div class="field"><label>${t.matFields.mL}</label><input type="number" step="1" data-w="${i}" data-k="mL" value="${w.mL}" /></div>
+            </div>
+            <div class="section-title" style="margin-bottom:4px;">
+              <span>${t.fields.manualPcs}</span>
+              <button class="${w.autoPcs ? "pill-auto" : "pill-manual"}" data-toggleauto="${i}">${w.autoPcs ? t.autoOn : t.autoOff}</button>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <input type="number" step="1" data-w="${i}" data-k="manualPcs" value="${c.pieces}" />
+            </div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title">
+              <span>${t.openingsTitle}</span>
+              <button class="btn-plus" style="padding:4px 8px;font-size:11px;" data-addop="${i}">${t.addOp}</button>
+            </div>
+            ${(w.openings || []).map((o, oi) => `
+              <div class="op-row">
+                <div class="field"><label>${t.opFields.type}</label><input data-op="${i}:${oi}:type" value="${o.type}" /></div>
+                <div class="field"><label>${t.opFields.count}</label><input type="number" step="1" data-op="${i}:${oi}:count" value="${o.count}" /></div>
+                <div class="field"><label>${t.opFields.w}</label><input type="number" step="0.05" data-op="${i}:${oi}:w" value="${o.w}" /></div>
+                <div class="field"><label>${t.opFields.h}</label><input type="number" step="0.05" data-op="${i}:${oi}:h" value="${o.h}" /></div>
+                <button class="btn-reset" data-delop="${i}:${oi}">${t.del}</button>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="wall-mini">
+            <div>${t.lblArea}: <strong>${c.netArea.toFixed(2)} м²</strong></div>
+            <div>${t.lblRaw}: <strong>${c.totalVol.toFixed(2)} ${c.unit}</strong></div>
+            <div>${t.pcsUnit}: <strong>${c.pieces} ${t.pcsUnit}</strong></div>
+            <div>1 м²: <strong>${fmtMoney(c.perM2)}</strong></div>
+            <div class="sum-cell"><span>${w.name}</span><span>${fmtMoney(c.total)}</span></div>
+          </div>
+        `;
+        container.appendChild(box);
+        lines.push(`• ${w.name} (${w.mH}×${w.mW}×${w.mL} мм): ${c.netArea.toFixed(2)} м², ${c.totalVol.toFixed(2)} ${c.unit}, ${c.pieces} ${t.pcsUnit}, 1 м²=${fmtMoney(c.perM2)}, ${fmtMoney(c.total)}`);
+      });
+
+      document.getElementById("val-area").textContent = `${sumArea.toFixed(2)} м²`;
+      document.getElementById("val-raw").textContent = `${sumVol.toFixed(2)} м³`;
+      document.getElementById("val-pieces").textContent = `${sumPcs} ${t.pcsUnit}`;
+      document.getElementById("val-per-m2").textContent = fmtMoney(sumArea > 0 ? sumTotal / sumArea : 0);
+      document.getElementById("val-work").textContent = fmtMoney(sumWork);
+      document.getElementById("val-mat").textContent = fmtMoney(sumMat);
+      document.getElementById("val-sum").textContent = fmtMoney(sumTotal);
+
+      lines.push(`${t.lblPieces}: ${sumPcs} ${t.pcsUnit}`, `${t.lblWork}: ${fmtMoney(sumWork)}`, `${t.lblMat}: ${fmtMoney(sumMat)}`, `${t.lblTotalSum}: ${fmtMoney(sumTotal)}`);
+      lastReportText = lines.join("\n");
+
+      container.querySelectorAll("[data-w]").forEach(el => {
+        el.oninput = () => {
+          const i = +el.dataset.w, k = el.dataset.k;
+          if (k === "name") items[mode][i][k] = el.value;
+          else if (k === "manualPcs") {
+            items[mode][i].autoPcs = false;
+            items[mode][i].manualPcs = parseFloat((el.value || "0").replace(",", ".")) || 0;
+          } else {
+            items[mode][i][k] = parseFloat((el.value || "0").replace(",", ".")) || 0;
+          }
+          render();
+        };
+      });
+      container.querySelectorAll("[data-toggleauto]").forEach(el => {
+        el.onclick = () => {
+          const i = +el.dataset.toggleauto;
+          items[mode][i].autoPcs = !items[mode][i].autoPcs;
+          if (!items[mode][i].autoPcs) items[mode][i].manualPcs = calcWall(items[mode][i]).autoPieces;
+          render();
+        };
+      });
+      container.querySelectorAll("[data-delw]").forEach(el => { el.onclick = () => { items[mode].splice(+el.dataset.delw, 1); render(); }; });
+      container.querySelectorAll("[data-addop]").forEach(el => { el.onclick = () => { items[mode][+el.dataset.addop].openings.push({ type: "Окно", count: 1, w: 1.2, h: 1.4 }); render(); }; });
+      container.querySelectorAll("[data-op]").forEach(el => {
+        el.oninput = () => {
+          const [i, oi, f] = el.dataset.op.split(":");
+          items[mode][+i].openings[+oi][f] = f === "type" ? el.value : (parseFloat((el.value || "0").replace(",", ".")) || 0);
+          render();
+        };
+      });
+      container.querySelectorAll("[data-delop]").forEach(el => { el.onclick = () => { const [i, oi] = el.dataset.delop.split(":"); items[mode][+i].openings.splice(+oi, 1); render(); }; });
+    }
+
+    document.querySelectorAll("#lang-switch button").forEach(b => b.onclick = () => { document.querySelectorAll("#lang-switch button").forEach(x => x.classList.remove("active")); b.classList.add("active"); lang = b.dataset.lang; render(); });
+    document.querySelectorAll("#curr-switch button").forEach(b => b.onclick = () => { document.querySelectorAll("#curr-switch button").forEach(x => x.classList.remove("active")); b.classList.add("active"); curr = b.dataset.curr; render(); });
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); mode = b.dataset.mode; render(); });
+
+    document.getElementById("btn-add-wall").onclick = () => { const tpl = structuredClone(DEFAULTS[mode][0]); tpl.name = `${mode === "kladka" ? "Стена" : "Элемент"} ${items[mode].length + 1}`; items[mode].push(tpl); render(); };
+    document.getElementById("btn-dup-wall").onclick = () => { const copy = structuredClone(items[mode][items[mode].length - 1]); copy.name = `${copy.name} (копия)`; items[mode].push(copy); render(); };
+
+    document.getElementById("btn-calc").onclick = () => { render(); showToast(I18N[lang].recalc); };
+    document.getElementById("btn-copy").onclick = async () => { await copyText(lastReportText); showToast(I18N[lang].copied); };
+    document.getElementById("btn-send").onclick = () => {
+      const payload = JSON.stringify({ action: "stroy_report", mode, currency: curr, items: items[mode], text: lastReportText });
       if (tg) tg.sendData(payload); else showToast(I18N[lang].outsideTg);
-    });
+    };
 
-    // Модалки: Заявка на мастера и Помощь
     const masterModal = document.getElementById("master-modal");
     const helpModal = document.getElementById("help-modal");
-
     document.getElementById("btn-master").addEventListener("click", () => masterModal.classList.add("open"));
     document.getElementById("m-close").addEventListener("click", () => masterModal.classList.remove("open"));
     document.getElementById("btn-help").addEventListener("click", () => helpModal.classList.add("open"));
@@ -848,26 +864,16 @@
         phone ? `Тел: ${phone}` : "",
         note ? `Комментарий: ${note}` : "",
         "",
-        buildTextReport()
+        lastReportText
       ].filter(Boolean).join("\n");
 
       await copyText(fullText);
-      const payload = JSON.stringify({
-        action: "master_request",
-        client: { name, phone, note },
-        report: lastReport,
-        text: fullText
-      });
-
+      const payload = JSON.stringify({ action: "master_request", client: { name, phone, note }, text: fullText });
       masterModal.classList.remove("open");
-      if (tg) {
-        tg.sendData(payload);
-      } else {
-        showToast(I18N[lang].outsideTg);
-      }
+      if (tg) tg.sendData(payload); else showToast(I18N[lang].outsideTg);
     });
 
-    renderMode();
+    render();
   </script>
 </body>
 </html>
