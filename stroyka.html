@@ -3,59 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Калькулятор стройки — Samstroy</title>
+  <title>Калькулятор стройки</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #0f141e;
+      --card: #1a2130;
+      --card-inner: #121722;
+      --input-bg: #101520;
+      --border: #2a3448;
+      --text: #f3f6fc;
+      --muted: #8b98b0;
       --accent: #f59e0b;
-      --accent-2: #d97706;
-      --ok: #22c55e;
-      --border: rgba(148, 163, 184, 0.2);
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --green-hover: #059669;
+      --blue: #3b82f6;
+      --btn-secondary: #283244;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
-      padding: 14px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      padding: 14px 12px 32px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.4;
-    }
-
-    .app {
-      max-width: 560px;
-      margin: 0 auto 36px;
     }
 
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .header h1 {
+    .title {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       margin: 0;
-      font-size: 19px;
-      font-weight: 700;
     }
 
-    .badge {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      white-space: nowrap;
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-help {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .seg {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      flex: 1;
+    }
+
+    .seg button {
+      flex: 1;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 7px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: var(--accent);
+      color: #111827;
     }
 
     .tabs {
@@ -65,428 +108,766 @@
       margin-bottom: 12px;
     }
 
-    .tab {
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .tab-btn {
       background: var(--card);
       color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 4px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      text-align: center;
     }
 
-    .tab.active {
+    .tab-btn.active {
       background: var(--accent);
-      color: #0f172a;
+      color: #111827;
       border-color: var(--accent);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
+    }
+
+    .plus-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
       margin-bottom: 12px;
+    }
+
+    .plus-info {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .plus-info strong {
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .plus-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-plus {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-reset {
+      background: var(--btn-secondary);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    input, select {
-      width: 100%;
-      padding: 10px 11px;
-      border-radius: 10px;
+    .section-box {
+      background: var(--card-inner);
       border: 1px solid var(--border);
-      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       color: var(--text);
       font-size: 14px;
+      font-weight: 600;
+      padding: 9px 10px;
       outline: none;
+      font-family: inherit;
     }
 
-    input:focus, select:focus {
+    .field input:focus, .field textarea:focus {
       border-color: var(--accent);
     }
 
     .summary {
-      background: var(--card-2);
+      background: var(--card-inner);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      margin-top: 10px;
+      margin-bottom: 14px;
     }
 
     .row {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      padding: 5px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(139, 152, 176, 0.18);
       font-size: 13px;
     }
 
     .row:last-child {
       border-bottom: none;
-      padding-top: 8px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent);
+      padding-bottom: 2px;
+      padding-top: 10px;
     }
 
-    .actions {
+    .row .val {
+      font-weight: 700;
+    }
+
+    .row.minus .val {
+      color: #f87171;
+    }
+
+    .row.highlight .val {
+      color: #38bdf8;
+    }
+
+    .row.total {
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .btn-main {
+      width: 100%;
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .btn-master {
+      width: 100%;
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 10px;
     }
 
-    .btn {
-      padding: 12px;
-      border-radius: 11px;
+    .btn-secondary {
+      background: var(--btn-secondary);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
       border: none;
+      border-radius: 12px;
+      padding: 12px 10px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #0f172a;
-      grid-column: 1 / -1;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
 
-    .btn-secondary {
-      background: #334155;
-      color: var(--text);
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    .btn-ok {
-      background: var(--ok);
-      color: #052e16;
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .modal h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .modal p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal .field {
+      margin-bottom: 10px;
     }
 
     .toast {
       position: fixed;
+      bottom: 18px;
       left: 50%;
-      bottom: 16px;
       transform: translateX(-50%);
-      background: #111827;
+      background: rgba(16, 185, 129, 0.95);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
       font-size: 13px;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 99;
+      z-index: 100;
     }
 
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <h1>🏗 Калькулятор стройки</h1>
-      <span class="badge">/stroyka</span>
-    </div>
 
-    <div class="tabs">
-      <button class="tab active" data-mode="masonry">Кладка</button>
-      <button class="tab" data-mode="concrete">Бетон</button>
-      <button class="tab" data-mode="rebar">Арматура</button>
-      <button class="tab" data-mode="roof">Кровля</button>
-    </div>
-
-    <div class="card">
-      <div class="grid" id="inputs"></div>
-
-      <div class="summary" id="summary"></div>
-
-      <div class="actions">
-        <button class="btn btn-primary" id="calcBtn">Пересчитать смету</button>
-        <button class="btn btn-secondary" id="copyBtn">Копировать отчёт</button>
-        <button class="btn btn-ok" id="sendBtn">Отправить в бот</button>
-      </div>
+  <div class="header">
+    <h1 class="title" id="ui-title">🏗️ Калькулятор стройки</h1>
+    <div class="header-actions">
+      <button class="btn-help" id="btn-help">❓ Помощь</button>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="controls-top">
+    <div class="seg" id="lang-switch">
+      <button data-lang="ru" class="active">RU</button>
+      <button data-lang="uz">UZ</button>
+    </div>
+    <div class="seg" id="curr-switch">
+      <button data-curr="RUB" class="active">₽ Руб</button>
+      <button data-curr="UZS">сум</button>
+      <button data-curr="KZT">₸ Тенге</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-mode="kladka" id="tab-kladka">Кладка</button>
+    <button class="tab-btn" data-mode="beton" id="tab-beton">Бетон</button>
+    <button class="tab-btn" data-mode="armatura" id="tab-armatura">Арматура</button>
+    <button class="tab-btn" data-mode="krovlya" id="tab-krovlya">Кровля</button>
+  </div>
+
+  <div class="card">
+    <div class="plus-bar">
+      <div class="plus-info">
+        <span id="ui-plus-lbl">Добавлено:</span> <strong id="extra-count">+1</strong>
+      </div>
+      <div class="plus-actions">
+        <button class="btn-reset" id="btn-minus-one">−1</button>
+        <button class="btn-plus" id="btn-plus-one">+1 стена</button>
+      </div>
+    </div>
+
+    <div class="grid" id="inputs-container"></div>
+
+    <div class="section-box">
+      <div class="section-title" id="opening-title">Окна и двери (вычет)</div>
+      <div class="grid" style="margin-bottom: 0;" id="openings-container"></div>
+    </div>
+
+    <div class="summary">
+      <div class="row">
+        <span id="lbl-area">Площадь (нетто)</span>
+        <span class="val" id="val-area">0.00 м²</span>
+      </div>
+      <div class="row">
+        <span id="lbl-raw">Объём (с +1)</span>
+        <span class="val" id="val-raw">0.00 м³</span>
+      </div>
+      <div class="row minus">
+        <span id="lbl-minus">Минус проёмы</span>
+        <span class="val" id="val-minus">-0.00 м³</span>
+      </div>
+      <div class="row highlight">
+        <span id="lbl-pieces">Количество штук</span>
+        <span class="val" id="val-pieces">0 шт</span>
+      </div>
+      <div class="row">
+        <span id="lbl-total-vol">Итого с запасом</span>
+        <span class="val" id="val-total-vol">0.00 м³</span>
+      </div>
+      <div class="row">
+        <span id="lbl-per-m2">Цена за 1 м²</span>
+        <span class="val" id="val-per-m2">0 ₽</span>
+      </div>
+      <div class="row">
+        <span id="lbl-work">Работа</span>
+        <span class="val" id="val-work">0 ₽</span>
+      </div>
+      <div class="row">
+        <span id="lbl-mat">Материалы</span>
+        <span class="val" id="val-mat">0 ₽</span>
+      </div>
+      <div class="row total">
+        <span id="lbl-total-sum">Итого смета</span>
+        <span id="val-sum">0 ₽</span>
+      </div>
+    </div>
+
+    <button class="btn-main" id="btn-calc">Пересчитать смету</button>
+    <button class="btn-master" id="btn-master">👷 Заявка на мастера</button>
+
+    <div class="btn-row">
+      <button class="btn-secondary" id="btn-copy">Копировать отчёт</button>
+      <button class="btn-green" id="btn-send">Отправить в бот</button>
+    </div>
+  </div>
+
+  <!-- Модалка заявки на мастера -->
+  <div class="modal-backdrop" id="master-modal">
+    <div class="modal">
+      <h2 id="m-title">👷 Заявка на мастера</h2>
+      <div class="field">
+        <label id="m-name-lbl" for="m-name">Ваше имя</label>
+        <input id="m-name" type="text" placeholder="Рахмат" />
+      </div>
+      <div class="field">
+        <label id="m-phone-lbl" for="m-phone">Телефон / WhatsApp</label>
+        <input id="m-phone" type="tel" placeholder="+7 / +998" />
+      </div>
+      <div class="field">
+        <label id="m-note-lbl" for="m-note">Комментарий / объект</label>
+        <textarea id="m-note" rows="3" placeholder="Кладка, бригада, сроки..."></textarea>
+      </div>
+      <button class="btn-green" style="width:100%; margin-bottom:8px;" id="m-submit">Отправить заявку</button>
+      <button class="btn-secondary" style="width:100%;" id="m-close">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Модалка помощи -->
+  <div class="modal-backdrop" id="help-modal">
+    <div class="modal">
+      <h2 id="h-title">❓ Помощь</h2>
+      <p id="h-body">
+        1. Выберите вкладку (Кладка, Бетон, Арматура, Кровля).<br>
+        2. Используйте <b>+1 / −1</b> для добавления стен, плит, рядов или скатов.<br>
+        3. Укажите размеры окон и дверей для автоматического вычета.<br>
+        4. Переключайте язык (RU / UZ) и валюту (₽ / сум / ₸).<br>
+        5. Нажмите <b>«Заявка на мастера»</b>, чтобы отправить смету вместе с контактами.
+      </p>
+      <button class="btn-main" id="h-close">Понятно</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Готово!</div>
 
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    const STORAGE_KEY = "samstroy_calc_v1";
-    let mode = "masonry";
+    const CURR = {
+      RUB: { symbol: "₽" },
+      UZS: { symbol: "сум" },
+      KZT: { symbol: "₸" }
+    };
 
-    const configs = {
-      masonry: {
-        title: "Кладка стен",
-        fields: [
-          { id: "length", label: "Длина стен (м)", type: "number", step: "0.1", value: 20 },
-          { id: "height", label: "Высота стен (м)", type: "number", step: "0.1", value: 3 },
-          { id: "thickness", label: "Толщина (м)", type: "number", step: "0.05", value: 0.25 },
-          { id: "waste", label: "Запас (%)", type: "number", step: "1", value: 10 },
-          { id: "rate", label: "Цена работы за м³", type: "number", step: "100", value: 2500 },
-          { id: "matPrice", label: "Материал за м³", type: "number", step: "100", value: 6500 }
-        ],
-        calc(v) {
-          const vol = v.length * v.height * v.thickness;
-          const totalVol = vol * (1 + v.waste / 100);
-          const workCost = totalVol * v.rate;
-          const matCost = totalVol * v.matPrice;
-          return {
-            lines: [
-              ["Объём без запаса", `${vol.toFixed(2)} м³`],
-              ["Объём с запасом", `${totalVol.toFixed(2)} м³`],
-              ["Работа", formatMoney(workCost)],
-              ["Материалы", formatMoney(matCost)]
-            ],
-            total: workCost + matCost,
-            text: `Кладка: ${totalVol.toFixed(2)} м³ (с запасом ${v.waste}%), Итого: ${formatMoney(workCost + matCost)}`
-          };
+    const I18N = {
+      ru: {
+        title: "🏗️ Калькулятор стройки",
+        helpBtn: "❓ Помощь",
+        masterBtn: "👷 Заявка на мастера",
+        added: "Добавлено:",
+        tabs: { kladka: "Кладка", beton: "Бетон", armatura: "Арматура", krovlya: "Кровля" },
+        lblArea: "Площадь (нетто)",
+        lblRaw: "Объём (с +1)",
+        lblMinus: "Минус проёмы",
+        lblPieces: "Количество штук",
+        lblTotalVol: "Итого с запасом",
+        lblPerM2: "Цена за 1 м²",
+        lblWork: "Работа",
+        lblMat: "Материалы",
+        lblTotalSum: "Итого смета",
+        btnCalc: "Пересчитать смету",
+        btnCopy: "Копировать отчёт",
+        btnSend: "Отправить в бот",
+        copied: "Отчёт скопирован!",
+        recalc: "Смета пересчитана",
+        addedToast: "Добавлено",
+        outsideTg: "Открыто вне Telegram (заявка скопирована)",
+        sentMaster: "Заявка на мастера отправлена!",
+        pcsUnit: "шт",
+        mTitle: "👷 Заявка на мастера",
+        mNameLbl: "Ваше имя",
+        mPhoneLbl: "Телефон / WhatsApp",
+        mNoteLbl: "Комментарий / объект",
+        mSubmit: "Отправить заявку",
+        mClose: "Закрыть",
+        hTitle: "❓ Помощь",
+        hClose: "Понятно",
+        hBody: "1. Выберите вкладку (Кладка, Бетон, Арматура, Кровля).<br>2. Используйте <b>+1 / −1</b> для добавления стен, плит, рядов или скатов.<br>3. Укажите размеры окон и дверей для вычета.<br>4. Выберите язык (RU / UZ) и валюту (₽ / сум / ₸).<br>5. Нажмите <b>«Заявка на мастера»</b> для отправки сметы и контактов.",
+        modes: {
+          kladka: { plusText: "+1 стена", openingTitle: "Окна и двери (размер и вычет)", fields: { a: "Длина стены (м)", b: "Высота стен (м)", c: "Толщина стены (м)", reserve: "Запас (%)", pcsPerUnit: "Штук в 1 м³", workPrice: "Работа за м³", matPrice: "Материал за м³" }, openings: { winCount: "Окна (шт)", doorCount: "Двери (шт)", winW: "Ширина окна (м)", winH: "Высота окна (м)", doorW: "Ширина двери (м)", doorH: "Высота двери (м)" } },
+          beton: { plusText: "+1 плита", openingTitle: "Проёмы / приямки (вычет)", fields: { a: "Длина (м)", b: "Ширина (м)", c: "Толщина (м)", reserve: "Запас (%)", pcsPerUnit: "Плит / секций", workPrice: "Работа за м³", matPrice: "Бетон за м³" }, openings: { winCount: "Проёмы (шт)", doorCount: "Приямки (шт)", winW: "Ширина проёма (м)", winH: "Длина проёма (м)", doorW: "Ширина приямка (м)", doorH: "Длина приямка (м)" } },
+          armatura: { plusText: "+1 ряд", openingTitle: "Вычет проёмов в сетке", fields: { a: "Длина прута (м)", b: "Количество (шт)", c: "Коэф. нахлёста", reserve: "Запас (%)", pcsPerUnit: "Прутков на 1 м²", workPrice: "Вязка за м.п.", matPrice: "Цена за м.п." }, openings: { winCount: "Окна (шт)", doorCount: "Двери (шт)", winW: "Ширина окна (м)", winH: "Высота окна (м)", doorW: "Ширина двери (м)", doorH: "Высота двери (м)" } },
+          krovlya: { plusText: "+1 скат", openingTitle: "Мансарды / трубы (вычет)", fields: { a: "Длина ската (м)", b: "Ширина ската (м)", c: "Кол-во скатов", reserve: "Запас (%)", pcsPerUnit: "Листов на 1 м²", workPrice: "Монтаж за м²", matPrice: "Материал за м²" }, openings: { winCount: "Мансарды (шт)", doorCount: "Трубы (шт)", winW: "Ширина окна (м)", winH: "Длина окна (м)", doorW: "Ширина трубы (м)", doorH: "Длина трубы (м)" } }
         }
       },
-      concrete: {
-        title: "Бетон / фундамент",
-        fields: [
-          { id: "length", label: "Длина (м)", type: "number", step: "0.1", value: 10 },
-          { id: "width", label: "Ширина (м)", type: "number", step: "0.1", value: 0.4 },
-          { id: "depth", label: "Глубина / толщина (м)", type: "number", step: "0.05", value: 0.8 },
-          { id: "waste", label: "Запас (%)", type: "number", step: "1", value: 5 },
-          { id: "rate", label: "Заливка за м³", type: "number", step: "100", value: 2200 },
-          { id: "matPrice", label: "Бетон за м³", type: "number", step: "100", value: 6200 }
-        ],
-        calc(v) {
-          const vol = v.length * v.width * v.depth;
-          const totalVol = vol * (1 + v.waste / 100);
-          const workCost = totalVol * v.rate;
-          const matCost = totalVol * v.matPrice;
-          return {
-            lines: [
-              ["Объём без запаса", `${vol.toFixed(2)} м³`],
-              ["Объём с запасом", `${totalVol.toFixed(2)} м³`],
-              ["Работа", formatMoney(workCost)],
-              ["Бетон", formatMoney(matCost)]
-            ],
-            total: workCost + matCost,
-            text: `Бетон: ${totalVol.toFixed(2)} м³ (с запасом ${v.waste}%), Итого: ${formatMoney(workCost + matCost)}`
-          };
-        }
-      },
-      rebar: {
-        title: "Арматура",
-        fields: [
-          { id: "meters", label: "Общая длина прутков (м)", type: "number", step: "1", value: 300 },
-          { id: "diameter", label: "Диаметр (мм)", type: "select", options: [8, 10, 12, 14, 16, 20], value: 12 },
-          { id: "waste", label: "Нахлёст / запас (%)", type: "number", step: "1", value: 10 },
-          { id: "rate", label: "Вязка за тонну", type: "number", step: "500", value: 18000 },
-          { id: "matPrice", label: "Цена за тонну", type: "number", step: "500", value: 68000 }
-        ],
-        calc(v) {
-          const kgPerMeter = (v.diameter * v.diameter) / 162;
-          const totalMeters = v.meters * (1 + v.waste / 100);
-          const tons = (totalMeters * kgPerMeter) / 1000;
-          const workCost = tons * v.rate;
-          const matCost = tons * v.matPrice;
-          return {
-            lines: [
-              ["Масса погонного метра", `${kgPerMeter.toFixed(2)} кг/м`],
-              ["Итого длина", `${totalMeters.toFixed(1)} м`],
-              ["Вес с запасом", `${tons.toFixed(3)} т`],
-              ["Вязка / Материал", `${formatMoney(workCost)} / ${formatMoney(matCost)}`]
-            ],
-            total: workCost + matCost,
-            text: `Арматура Ø${v.diameter}: ${tons.toFixed(3)} т, Итого: ${formatMoney(workCost + matCost)}`
-          };
-        }
-      },
-      roof: {
-        title: "Кровля",
-        fields: [
-          { id: "area", label: "Площадь скатов (м²)", type: "number", step: "1", value: 120 },
-          { id: "waste", label: "Обрезки / запас (%)", type: "number", step: "1", value: 12 },
-          { id: "rate", label: "Монтаж за м²", type: "number", step: "50", value: 1400 },
-          { id: "matPrice", label: "Покрытие за м²", type: "number", step: "50", value: 1100 }
-        ],
-        calc(v) {
-          const totalArea = v.area * (1 + v.waste / 100);
-          const workCost = totalArea * v.rate;
-          const matCost = totalArea * v.matPrice;
-          return {
-            lines: [
-              ["Площадь без запаса", `${v.area.toFixed(1)} м²`],
-              ["Площадь с запасом", `${totalArea.toFixed(1)} м²`],
-              ["Монтаж", formatMoney(workCost)],
-              ["Покрытие", formatMoney(matCost)]
-            ],
-            total: workCost + matCost,
-            text: `Кровля: ${totalArea.toFixed(1)} м², Итого: ${formatMoney(workCost + matCost)}`
-          };
+      uz: {
+        title: "🏗️ Qurilish kalkulyatori",
+        helpBtn: "❓ Yordam",
+        masterBtn: "👷 Ustaga ariza",
+        added: "Qo'shilgan:",
+        tabs: { kladka: "Terish", beton: "Beton", armatura: "Armatura", krovlya: "Tom" },
+        lblArea: "Maydon (sof)",
+        lblRaw: "Hajm (+1 bilan)",
+        lblMinus: "Eshik/deraza ayirmasi",
+        lblPieces: "Dona soni",
+        lblTotalVol: "Zaxira bilan jami",
+        lblPerM2: "1 m² narxi",
+        lblWork: "Ish haqi",
+        lblMat: "Materiallar",
+        lblTotalSum: "Jami smeta",
+        btnCalc: "Qayta hisoblash",
+        btnCopy: "Hisobotni nusxalash",
+        btnSend: "Botga yuborish",
+        copied: "Hisobot nusxalandi!",
+        recalc: "Smeta qayta hisoblandi",
+        addedToast: "Qo'shildi",
+        outsideTg: "Telegramdan tashqarida (nusxalandi)",
+        sentMaster: "Ustaga ariza yuborildi!",
+        pcsUnit: "dona",
+        mTitle: "👷 Ustaga ariza",
+        mNameLbl: "Ismingiz",
+        mPhoneLbl: "Telefon / WhatsApp",
+        mNoteLbl: "Izoh / obyekt",
+        mSubmit: "Arizani yuborish",
+        mClose: "Yopish",
+        hTitle: "❓ Yordam",
+        hClose: "Tushunarli",
+        hBody: "1. Bo'limni tanlang (Terish, Beton, Armatura, Tom).<br>2. <b>+1 / −1</b> tugmasi bilan devor/plita/qator qo'shing.<br>3. Deraza va eshik o'lchamlarini kiriting.<br>4. Til (RU / UZ) va valyutani (₽ / so'm / ₸) tanlang.<br>5. <b>«Ustaga ariza»</b> orqali smeta va kontaktni yuboring.",
+        modes: {
+          kladka: { plusText: "+1 devor", openingTitle: "Deraza va eshiklar (ayirma)", fields: { a: "Devor uzunligi (m)", b: "Devor balandligi (m)", c: "Devor qalinligi (m)", reserve: "Zaxira (%)", pcsPerUnit: "1 m³ dagi dona", workPrice: "Ish narxi (m³)", matPrice: "Material (m³)" }, openings: { winCount: "Derazalar (dona)", doorCount: "Eshiklar (dona)", winW: "Deraza eni (m)", winH: "Deraza bo'yi (m)", doorW: "Eshik eni (m)", doorH: "Eshik bo'yi (m)" } },
+          beton: { plusText: "+1 plita", openingTitle: "Bo'shliqlar (ayirma)", fields: { a: "Uzunlik (m)", b: "Eni (m)", c: "Qalinlik (m)", reserve: "Zaxira (%)", pcsPerUnit: "Plitalar soni", workPrice: "Ish narxi (m³)", matPrice: "Beton (m³)" }, openings: { winCount: "Bo'shliq (dona)", doorCount: "Chuqur (dona)", winW: "Bo'shliq eni (m)", winH: "Bo'shliq uzunl. (m)", doorW: "Chuqur eni (m)", doorH: "Chuqur uzunl. (m)" } },
+          armatura: { plusText: "+1 qator", openingTitle: "Setkadagi ochiq joylar", fields: { a: "Temir uzunligi (m)", b: "Soni (dona)", c: "Ulanish koef.", reserve: "Zaxira (%)", pcsPerUnit: "1 m² dagi dona", workPrice: "Bog'lash (p.m.)", matPrice: "Narxi (p.m.)" }, openings: { winCount: "Derazalar (dona)", doorCount: "Eshiklar (dona)", winW: "Deraza eni (m)", winH: "Deraza bo'yi (m)", doorW: "Eshik eni (m)", doorH: "Eshik bo'yi (m)" } },
+          krovlya: { plusText: "+1 qiyalik", openingTitle: "Mansarda / truba (ayirma)", fields: { a: "Qiyalik uzunligi (m)", b: "Qiyalik eni (m)", c: "Qiyaliklar soni", reserve: "Zaxira (%)", pcsPerUnit: "1 m² dagi list", workPrice: "Montaj (m²)", matPrice: "Material (m²)" }, openings: { winCount: "Mansarda (dona)", doorCount: "Truba (dona)", winW: "Oyna eni (m)", winH: "Oyna uzunl. (m)", doorW: "Truba eni (m)", doorH: "Truba uzunl. (m)" } }
         }
       }
     };
 
-    function formatMoney(num) {
-      return `${Math.round(num).toLocaleString("ru-RU")} ₽`;
+    const DEFAULTS = {
+      kladka: { unit: "м³", fields: { a: 20, b: 3, c: 0.25, reserve: 10, pcsPerUnit: 400, workPrice: 2500, matPrice: 6500 }, openings: { winCount: 2, doorCount: 1, winW: 1.4, winH: 1.5, doorW: 0.9, doorH: 2.1 } },
+      beton: { unit: "м³", fields: { a: 10, b: 8, c: 0.2, reserve: 7, pcsPerUnit: 1, workPrice: 3000, matPrice: 5800 }, openings: { winCount: 0, doorCount: 0, winW: 1.0, winH: 1.0, doorW: 0.8, doorH: 0.8 } },
+      armatura: { unit: "м.п.", fields: { a: 12, b: 40, c: 1, reserve: 10, pcsPerUnit: 4, workPrice: 45, matPrice: 95 }, openings: { winCount: 2, doorCount: 1, winW: 1.4, winH: 1.5, doorW: 0.9, doorH: 2.1 } },
+      krovlya: { unit: "м²", fields: { a: 12, b: 6, c: 2, reserve: 15, pcsPerUnit: 0.5, workPrice: 1200, matPrice: 1800 }, openings: { winCount: 1, doorCount: 1, winW: 1.0, winH: 1.2, doorW: 0.6, doorH: 0.6 } }
+    };
+
+    let lang = "ru", curr = "RUB", currentMode = "kladka";
+    const extraByMode = { kladka: 1, beton: 1, armatura: 1, krovlya: 1 };
+    let lastReport = {};
+
+    const inputsContainer = document.getElementById("inputs-container");
+    const openingsContainer = document.getElementById("openings-container");
+    const toast = document.getElementById("toast");
+
+    function fmtMoney(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + CURR[curr].symbol;
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    function applyStaticText() {
+      const t = I18N[lang];
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("btn-help").textContent = t.helpBtn;
+      document.getElementById("btn-master").textContent = t.masterBtn;
+      document.getElementById("ui-plus-lbl").textContent = t.added;
+      document.getElementById("tab-kladka").textContent = t.tabs.kladka;
+      document.getElementById("tab-beton").textContent = t.tabs.beton;
+      document.getElementById("tab-armatura").textContent = t.tabs.armatura;
+      document.getElementById("tab-krovlya").textContent = t.tabs.krovlya;
+      document.getElementById("lbl-area").textContent = t.lblArea;
+      document.getElementById("lbl-raw").textContent = t.lblRaw;
+      document.getElementById("lbl-minus").textContent = t.lblMinus;
+      document.getElementById("lbl-pieces").textContent = t.lblPieces;
+      document.getElementById("lbl-total-vol").textContent = t.lblTotalVol;
+      document.getElementById("lbl-per-m2").textContent = t.lblPerM2;
+      document.getElementById("lbl-work").textContent = t.lblWork;
+      document.getElementById("lbl-mat").textContent = t.lblMat;
+      document.getElementById("lbl-total-sum").textContent = t.lblTotalSum;
+      document.getElementById("btn-calc").textContent = t.btnCalc;
+      document.getElementById("btn-copy").textContent = t.btnCopy;
+      document.getElementById("btn-send").textContent = t.btnSend;
+      document.getElementById("m-title").textContent = t.mTitle;
+      document.getElementById("m-name-lbl").textContent = t.mNameLbl;
+      document.getElementById("m-phone-lbl").textContent = t.mPhoneLbl;
+      document.getElementById("m-note-lbl").textContent = t.mNoteLbl;
+      document.getElementById("m-submit").textContent = t.mSubmit;
+      document.getElementById("m-close").textContent = t.mClose;
+      document.getElementById("h-title").textContent = t.hTitle;
+      document.getElementById("h-body").innerHTML = t.hBody;
+      document.getElementById("h-close").textContent = t.hClose;
     }
 
-    function loadSaved() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch {
-        return {};
-      }
-    }
+    function renderMode() {
+      applyStaticText();
+      const tMode = I18N[lang].modes[currentMode];
+      const def = DEFAULTS[currentMode];
+      const extra = extraByMode[currentMode] || 0;
 
-    function saveValues(values) {
-      const saved = loadSaved();
-      saved[mode] = values;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    }
+      document.getElementById("btn-plus-one").textContent = tMode.plusText;
+      document.getElementById("extra-count").textContent = `+${extra}`;
+      document.getElementById("opening-title").textContent = tMode.openingTitle;
 
-    function renderInputs() {
-      const cfg = configs[mode];
-      const saved = (loadSaved()[mode]) || {};
-      const container = document.getElementById("inputs");
-      container.innerHTML = "";
+      inputsContainer.innerHTML = Object.keys(tMode.fields).map(id => `
+        <div class="field">
+          <label for="inp-${id}">${tMode.fields[id]}</label>
+          <input id="inp-${id}" type="number" step="0.01" value="${def.fields[id]}" inputmode="decimal" />
+        </div>
+      `).join("");
 
-      cfg.fields.forEach((f) => {
-        const wrap = document.createElement("div");
-        wrap.className = "field";
+      openingsContainer.innerHTML = Object.keys(tMode.openings).map(id => `
+        <div class="field">
+          <label for="op-${id}">${tMode.openings[id]}</label>
+          <input id="op-${id}" type="number" step="0.01" value="${def.openings[id]}" inputmode="decimal" />
+        </div>
+      `).join("");
 
-        const label = document.createElement("label");
-        label.htmlFor = f.id;
-        label.textContent = f.label;
-        wrap.appendChild(label);
-
-        let input;
-        if (f.type === "select") {
-          input = document.createElement("select");
-          f.options.forEach((opt) => {
-            const option = document.createElement("option");
-            option.value = opt;
-            option.textContent = `Ø ${opt} мм`;
-            if (String(saved[f.id] ?? f.value) === String(opt)) option.selected = true;
-            input.appendChild(option);
-          });
-        } else {
-          input = document.createElement("input");
-          input.type = f.type;
-          input.step = f.step || "any";
-          input.value = saved[f.id] ?? f.value;
-        }
-        input.id = f.id;
-        input.addEventListener("input", calculate);
-        input.addEventListener("change", calculate);
-        wrap.appendChild(input);
-        container.appendChild(wrap);
-      });
-
+      document.querySelectorAll(".card input").forEach(inp => inp.addEventListener("input", calculate));
       calculate();
-    }
-
-    function collectValues() {
-      const cfg = configs[mode];
-      const out = {};
-      cfg.fields.forEach((f) => {
-        const el = document.getElementById(f.id);
-        out[f.id] = f.type === "select" ? Number(el.value) : Math.max(0, Number(el.value) || 0);
-      });
-      return out;
     }
 
     function calculate() {
-      const cfg = configs[mode];
-      const vals = collectValues();
-      saveValues(vals);
+      const def = DEFAULTS[currentMode];
+      const extra = extraByMode[currentMode] || 0;
+      const t = I18N[lang];
 
-      const res = cfg.calc(vals);
-      const summary = document.getElementById("summary");
+      const v = {};
+      Object.keys(def.fields).forEach(id => {
+        v[id] = parseFloat((document.getElementById(`inp-${id}`)?.value || "0").replace(",", ".")) || 0;
+      });
+      const o = {};
+      Object.keys(def.openings).forEach(id => {
+        o[id] = parseFloat((document.getElementById(`op-${id}`)?.value || "0").replace(",", ".")) || 0;
+      });
 
-      summary.innerHTML =
-        res.lines.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join("") +
-        `<div class="row"><span>Итого смета</span><span>${formatMoney(res.total)}</span></div>`;
+      const openArea = (o.winCount || 0) * (o.winW || 0) * (o.winH || 0) + (o.doorCount || 0) * (o.doorW || 0) * (o.doorH || 0);
+      let raw = 0, minus = 0, netArea = 0;
 
-      window._lastReport = {
-        mode,
-        title: cfg.title,
-        values: vals,
-        total: Math.round(res.total),
-        text: res.text
+      if (currentMode === "kladka") {
+        const wallArea = (v.a * (1 + extra)) * v.b;
+        netArea = Math.max(0, wallArea - openArea);
+        raw = wallArea * v.c;
+        minus = openArea * v.c;
+      } else if (currentMode === "beton") {
+        const area = v.a * v.b * (1 + extra);
+        netArea = Math.max(0, area - openArea);
+        raw = area * v.c;
+        minus = openArea * v.c;
+      } else if (currentMode === "armatura") {
+        const perimWin = (o.winCount || 0) * 2 * ((o.winW || 0) + (o.winH || 0));
+        const perimDoor = (o.doorCount || 0) * ((o.doorW || 0) + 2 * (o.doorH || 0));
+        raw = v.a * (v.b + extra) * v.c;
+        minus = (perimWin + perimDoor) * 0.25;
+        netArea = Math.max(1, (v.a * (v.b + extra)) / Math.max(1, v.pcsPerUnit));
+      } else if (currentMode === "krovlya") {
+        const roofArea = v.a * v.b * (v.c + extra);
+        netArea = Math.max(0, roofArea - openArea);
+        raw = roofArea;
+        minus = openArea;
+      }
+
+      const net = Math.max(0, raw - minus);
+      const totalVol = net * (1 + v.reserve / 100);
+      const pieces = Math.ceil(totalVol * (v.pcsPerUnit || 0));
+      const workCost = totalVol * v.workPrice;
+      const matCost = totalVol * v.matPrice;
+      const totalSum = workCost + matCost;
+      const pricePerM2 = netArea > 0 ? totalSum / netArea : 0;
+
+      document.getElementById("val-area").textContent = `${netArea.toFixed(2)} м²`;
+      document.getElementById("val-raw").textContent = `${raw.toFixed(2)} ${def.unit}`;
+      document.getElementById("val-minus").textContent = `-${minus.toFixed(2)} ${def.unit}`;
+      document.getElementById("val-pieces").textContent = `${pieces} ${t.pcsUnit}`;
+      document.getElementById("val-total-vol").textContent = `${totalVol.toFixed(2)} ${def.unit}`;
+      document.getElementById("val-per-m2").textContent = fmtMoney(pricePerM2);
+      document.getElementById("val-work").textContent = fmtMoney(workCost);
+      document.getElementById("val-mat").textContent = fmtMoney(matCost);
+      document.getElementById("val-sum").textContent = fmtMoney(totalSum);
+
+      lastReport = {
+        mode: t.tabs[currentMode], extra,
+        area: `${netArea.toFixed(2)} м²`, raw: `${raw.toFixed(2)} ${def.unit}`,
+        minus: `-${minus.toFixed(2)} ${def.unit}`, pieces: `${pieces} ${t.pcsUnit}`,
+        totalVol: `${totalVol.toFixed(2)} ${def.unit}`, perM2: fmtMoney(pricePerM2),
+        work: fmtMoney(workCost), materials: fmtMoney(matCost), total: fmtMoney(totalSum),
+        reserve: v.reserve, currency: curr, lang
       };
     }
 
-    document.querySelectorAll(".tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        mode = btn.dataset.mode;
-        renderInputs();
-      });
+    function buildTextReport() {
+      const t = I18N[lang];
+      return [
+        `${t.title} — ${lastReport.mode} (+${lastReport.extra})`,
+        `• ${t.lblArea}: ${lastReport.area}`,
+        `• ${t.lblRaw}: ${lastReport.raw}`,
+        `• ${t.lblMinus}: ${lastReport.minus}`,
+        `• ${t.lblPieces}: ${lastReport.pieces}`,
+        `• ${t.lblTotalVol} (${lastReport.reserve}%): ${lastReport.totalVol}`,
+        `• ${t.lblPerM2}: ${lastReport.perM2}`,
+        `• ${t.lblWork}: ${lastReport.work}`,
+        `• ${t.lblMat}: ${lastReport.materials}`,
+        `• ${t.lblTotalSum}: ${lastReport.total}`
+      ].join("\n");
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+    }
+
+    document.querySelectorAll("#lang-switch button").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("#lang-switch button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); lang = btn.dataset.lang; renderMode();
+    }));
+
+    document.querySelectorAll("#curr-switch button").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("#curr-switch button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); curr = btn.dataset.curr; calculate();
+    }));
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); currentMode = btn.dataset.mode; renderMode();
+    }));
+
+    document.getElementById("btn-plus-one").addEventListener("click", () => {
+      extraByMode[currentMode] = (extraByMode[currentMode] || 0) + 1;
+      document.getElementById("extra-count").textContent = `+${extraByMode[currentMode]}`;
+      calculate(); showToast(`${I18N[lang].modes[currentMode].plusText} ${I18N[lang].addedToast}`);
     });
 
-    document.getElementById("calcBtn").addEventListener("click", () => {
+    document.getElementById("btn-minus-one").addEventListener("click", () => {
+      extraByMode[currentMode] = Math.max(0, (extraByMode[currentMode] || 0) - 1);
+      document.getElementById("extra-count").textContent = `+${extraByMode[currentMode]}`;
       calculate();
-      showToast("Смета обновлена");
     });
 
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      const text = (window._lastReport && window._lastReport.text) || "";
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Отчёт скопирован");
-      } catch {
-        showToast("Не удалось скопировать");
-      }
+    document.getElementById("btn-calc").addEventListener("click", () => { calculate(); showToast(I18N[lang].recalc); });
+    document.getElementById("btn-copy").addEventListener("click", async () => { await copyText(buildTextReport()); showToast(I18N[lang].copied); });
+    document.getElementById("btn-send").addEventListener("click", () => {
+      const payload = JSON.stringify({ action: "stroy_report", ...lastReport, text: buildTextReport() });
+      if (tg) tg.sendData(payload); else showToast(I18N[lang].outsideTg);
     });
 
-    document.getElementById("sendBtn").addEventListener("click", () => {
+    // Модалки: Заявка на мастера и Помощь
+    const masterModal = document.getElementById("master-modal");
+    const helpModal = document.getElementById("help-modal");
+
+    document.getElementById("btn-master").addEventListener("click", () => masterModal.classList.add("open"));
+    document.getElementById("m-close").addEventListener("click", () => masterModal.classList.remove("open"));
+    document.getElementById("btn-help").addEventListener("click", () => helpModal.classList.add("open"));
+    document.getElementById("h-close").addEventListener("click", () => helpModal.classList.remove("open"));
+
+    document.getElementById("m-submit").addEventListener("click", async () => {
+      const name = document.getElementById("m-name").value.trim();
+      const phone = document.getElementById("m-phone").value.trim();
+      const note = document.getElementById("m-note").value.trim();
+      const fullText = [
+        "👷 Заявка на мастера",
+        name ? `Имя: ${name}` : "",
+        phone ? `Тел: ${phone}` : "",
+        note ? `Комментарий: ${note}` : "",
+        "",
+        buildTextReport()
+      ].filter(Boolean).join("\n");
+
+      await copyText(fullText);
       const payload = JSON.stringify({
-        type: "stroyka_estimate",
-        ...(window._lastReport || {})
+        action: "master_request",
+        client: { name, phone, note },
+        report: lastReport,
+        text: fullText
       });
-      if (tg && tg.sendData) {
+
+      masterModal.classList.remove("open");
+      if (tg) {
         tg.sendData(payload);
-        showToast("Отправлено в бот");
       } else {
-        showToast("Откройте внутри Telegram Mini App");
+        showToast(I18N[lang].outsideTg);
       }
     });
 
-    renderInputs();
+    renderMode();
   </script>
 </body>
 </html>
