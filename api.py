@@ -1,6 +1,5 @@
 import os
 import json
-import hmac
 import asyncio
 from pathlib import Path
 from contextlib import asynccontextmanager
@@ -8,6 +7,7 @@ from contextlib import asynccontextmanager
 import asyncpg
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel
 from aiogram import Bot
 
@@ -24,7 +24,8 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 
 ADMIN_ID = int(os.getenv("ADMIN_ID", "8274122612"))
 
-USERS_FILE = Path("users_data.json")
+BASE_DIR = Path(__file__).resolve().parent
+USERS_FILE = BASE_DIR / "users_data.json"
 
 bot = tg_bot if tg_bot else (Bot(token=TOKEN) if TOKEN else None)
 db_pool = None
@@ -127,9 +128,12 @@ async def lifespan(app: FastAPI):
     if not DATABASE_URL:
         raise RuntimeError("DATABASE_URL is missing")
 
+    # Для Render Internal URL (dpg-...-a) отключаем SSL, для внешних — оставляем require
+    ssl_mode = False if ".render.com" not in DATABASE_URL else "require"
+
     db_pool = await asyncpg.create_pool(
         DATABASE_URL,
-        ssl="require",
+        ssl=ssl_mode,
         min_size=1,
         max_size=5
     )
@@ -170,6 +174,23 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# =====================================
+# STROYKA MINI APP ROUTE
+# =====================================
+
+@app.get("/stroyka", response_class=HTMLResponse)
+async def stroyka_page():
+    stroyka_file = BASE_DIR / "stroyka.html"
+    if stroyka_file.exists():
+        return HTMLResponse(content=stroyka_file.read_text(encoding="utf-8"))
+
+    index_file = BASE_DIR / "index.html"
+    if index_file.exists():
+        return HTMLResponse(content=index_file.read_text(encoding="utf-8"))
+
+    return RedirectResponse(url="https://rakhmatjonablakulov-dev.github.io/tasbeh_bot/")
 
 
 # =====================================
