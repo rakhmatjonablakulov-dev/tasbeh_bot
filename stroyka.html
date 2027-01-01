@@ -325,7 +325,6 @@
       border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: 10px;
       padding: 10px;
-      margin-top: 8px;
       font-size: 12px;
       color: var(--text);
     }
@@ -625,7 +624,7 @@
       <p id="h-body">
         1. Выберите вкладку (Кладка, Бетон, Арматура, Кровля).<br>
         2. В «Кладка» выберите материал кнопкой (Красный кирпич, Газоблок, Пеноблок, Керамоблок, Шлакоблок, Силикатный или Свой размер).<br>
-        3. Размер материала и расход раствора/клея (за м² и за м³) можно менять вручную.<br>
+        3. Размер материала можно менять вручную, расход раствора/клея считается автоматически по пресету.<br>
         4. Переключайте язык (RU / UZ) и валюту (₽ / сум / ₸).
       </p>
       <button class="btn-main" id="h-close">Понятно</button>
@@ -663,100 +662,52 @@
     // Пресеты материалов ТОЛЬКО для вкладки "Кладка"
     const KLADKA_PRESETS = {
       red_brick: {
-        labelRu: "Красный кирпич",
-        labelUz: "Qizil g'isht",
-        nameRu: "Красный кирпич",
-        nameUz: "Qizil g'isht",
+        labelRu: "Красный кирпич", labelUz: "Qizil g'isht",
+        nameRu: "Красный кирпич", nameUz: "Qizil g'isht",
         mH: 65, mW: 120, mL: 250, thick: 0.25,
-        mortarType: "cement", // раствор: цемент + песок
-        mortarRatioM3: 0.22, // м³ раствора на 1 м³ кладки
-        cementKgPerMortarM3: 320,
-        sandKgPerMortarM3: 1450,
-        glueKgPerM3: 0
+        mortarType: "cement", mortarRatioM3: 0.22, cementKgPerMortarM3: 320, sandKgPerMortarM3: 1450, glueKgPerM3: 0
       },
       gasblock_580: {
-        labelRu: "Газоблок 160×230×580",
-        labelUz: "Gazoblok 160×230×580",
-        nameRu: "Газоблок",
-        nameUz: "Gazoblok",
+        labelRu: "Газоблок 160×230×580", labelUz: "Gazoblok 160×230×580",
+        nameRu: "Газоблок", nameUz: "Gazoblok",
         mH: 160, mW: 230, mL: 580, thick: 0.23,
-        mortarType: "glue", // тонкошовный клей
-        mortarRatioM3: 0.03,
-        cementKgPerMortarM3: 0,
-        sandKgPerMortarM3: 0,
-        glueKgPerM3: 24
+        mortarType: "glue", mortarRatioM3: 0.03, cementKgPerMortarM3: 0, sandKgPerMortarM3: 0, glueKgPerM3: 24
       },
       gasblock_625: {
-        labelRu: "Газоблок 625×250×300",
-        labelUz: "Gazoblok 625×250×300",
-        nameRu: "Газоблок D500",
-        nameUz: "Gazoblok D500",
+        labelRu: "Газоблок 625×250×300", labelUz: "Gazoblok 625×250×300",
+        nameRu: "Газоблок D500", nameUz: "Gazoblok D500",
         mH: 250, mW: 300, mL: 625, thick: 0.30,
-        mortarType: "glue",
-        mortarRatioM3: 0.03,
-        cementKgPerMortarM3: 0,
-        sandKgPerMortarM3: 0,
-        glueKgPerM3: 22
+        mortarType: "glue", mortarRatioM3: 0.03, cementKgPerMortarM3: 0, sandKgPerMortarM3: 0, glueKgPerM3: 22
       },
       penoblock: {
-        labelRu: "Пеноблок",
-        labelUz: "Penoblok",
-        nameRu: "Пеноблок",
-        nameUz: "Penoblok",
+        labelRu: "Пеноблок", labelUz: "Penoblok",
+        nameRu: "Пеноблок", nameUz: "Penoblok",
         mH: 200, mW: 300, mL: 600, thick: 0.30,
-        mortarType: "glue",
-        mortarRatioM3: 0.04,
-        cementKgPerMortarM3: 0,
-        sandKgPerMortarM3: 0,
-        glueKgPerM3: 26
+        mortarType: "glue", mortarRatioM3: 0.04, cementKgPerMortarM3: 0, sandKgPerMortarM3: 0, glueKgPerM3: 26
       },
       keramoblock: {
-        labelRu: "Керамоблок",
-        labelUz: "Keramoblok",
-        nameRu: "Керамоблок",
-        nameUz: "Keramoblok",
+        labelRu: "Керамоблок", labelUz: "Keramoblok",
+        nameRu: "Керамоблок", nameUz: "Keramoblok",
         mH: 219, mW: 250, mL: 510, thick: 0.25,
-        mortarType: "cement",
-        mortarRatioM3: 0.12,
-        cementKgPerMortarM3: 300,
-        sandKgPerMortarM3: 1400,
-        glueKgPerM3: 0
+        mortarType: "cement", mortarRatioM3: 0.12, cementKgPerMortarM3: 300, sandKgPerMortarM3: 1400, glueKgPerM3: 0
       },
       shlakoblock: {
-        labelRu: "Шлакоблок",
-        labelUz: "Shlakoblok",
-        nameRu: "Шлакоблок",
-        nameUz: "Shlakoblok",
+        labelRu: "Шлакоблок", labelUz: "Shlakoblok",
+        nameRu: "Шлакоблок", nameUz: "Shlakoblok",
         mH: 190, mW: 200, mL: 390, thick: 0.20,
-        mortarType: "cement",
-        mortarRatioM3: 0.14,
-        cementKgPerMortarM3: 300,
-        sandKgPerMortarM3: 1400,
-        glueKgPerM3: 0
+        mortarType: "cement", mortarRatioM3: 0.14, cementKgPerMortarM3: 300, sandKgPerMortarM3: 1400, glueKgPerM3: 0
       },
       silicate: {
-        labelRu: "Силикатный",
-        labelUz: "Silikat g'isht",
-        nameRu: "Силикатный кирпич",
-        nameUz: "Silikat g'isht",
+        labelRu: "Силикатный", labelUz: "Silikat g'isht",
+        nameRu: "Силикатный кирпич", nameUz: "Silikat g'isht",
         mH: 65, mW: 120, mL: 250, thick: 0.25,
-        mortarType: "cement",
-        mortarRatioM3: 0.20,
-        cementKgPerMortarM3: 310,
-        sandKgPerMortarM3: 1450,
-        glueKgPerM3: 0
+        mortarType: "cement", mortarRatioM3: 0.20, cementKgPerMortarM3: 310, sandKgPerMortarM3: 1450, glueKgPerM3: 0
       },
       custom: {
-        labelRu: "Ручной размер",
-        labelUz: "Qo'lda o'lcham",
-        nameRu: "Свой материал",
-        nameUz: "Maxsus material",
+        labelRu: "Ручной размер", labelUz: "Qo'lda o'lcham",
+        nameRu: "Свой материал", nameUz: "Maxsus material",
         mH: 160, mW: 230, mL: 580, thick: 0.23,
-        mortarType: "cement",
-        mortarRatioM3: 0.15,
-        cementKgPerMortarM3: 300,
-        sandKgPerMortarM3: 1400,
-        glueKgPerM3: 0
+        mortarType: "cement", mortarRatioM3: 0.15, cementKgPerMortarM3: 300, sandKgPerMortarM3: 1400, glueKgPerM3: 0
       }
     };
 
@@ -772,8 +723,7 @@
         copied: "Отчёт скопирован!", recalc: "Смета пересчитана", outsideTg: "Открыто вне Telegram (заявка скопирована)",
         pcsUnit: "шт", matPresetTitle: "Материал кладки (авто / ручной)", matSizeTitle: "Размер материала (мм)",
         openingsTitle: "Окна / двери / вычеты", addOp: "+ Окно/дверь", autoOn: "Авто: ВКЛ", autoOff: "Ручной (Авто)",
-        mortarTitle: "Расход кладочного материала",
-        mortarRatioLbl: "Раствор (м³/м³)", cementLbl: "Цемент (кг/м³ раств.)", sandLbl: "Песок (кг/м³ раств.)", glueLbl: "Клей (кг/м³)",
+        mortarCalcTitle: "Расход кладочного материала",
         mTitle: "👷 Заявка на мастера", mNameLbl: "Ваше имя", mPhoneLbl: "Телефон / WhatsApp", mNoteLbl: "Комментарий / объект",
         mSubmit: "Отправить заявку", mClose: "Закрыть", hTitle: "❓ Помощь", hClose: "Понятно",
         fields: { len: "Длина стены (м)", h: "Высота стен (м)", thick: "Толщина стены (м)", reserve: "Запас (%)", workPrice: "Работа за м³", matPrice: "Материал за м³", manualPcs: "Количество (шт)" },
@@ -791,8 +741,7 @@
         copied: "Hisobot nusxalandi!", recalc: "Smeta qayta hisoblandi", outsideTg: "Telegramdan tashqarida (nusxalandi)",
         pcsUnit: "dona", matPresetTitle: "Terish materiali (avto / qo'lda)", matSizeTitle: "Material o'lchami (mm)",
         openingsTitle: "Deraza / eshik / ayirma", addOp: "+ Deraza/eshik", autoOn: "Avto: YONIQ", autoOff: "Qo'lda (Avto)",
-        mortarTitle: "Qorishma / yelim sarfi",
-        mortarRatioLbl: "Qorishma (m³/m³)", cementLbl: "Sement (kg/m³ qor.)", sandLbl: "Qum (kg/m³ qor.)", glueLbl: "Yelim (kg/m³)",
+        mortarCalcTitle: "Qorishma / yelim sarfi",
         mTitle: "👷 Ustaga ariza", mNameLbl: "Ismingiz", mPhoneLbl: "Telefon / WhatsApp", mNoteLbl: "Izoh / obyekt",
         mSubmit: "Arizani yuborish", mClose: "Yopish", hTitle: "❓ Yordam", hClose: "Tushunarli",
         fields: { len: "Devor uzunligi (m)", h: "Devor balandligi (m)", thick: "Devor qalinligi (m)", reserve: "Zaxira (%)", workPrice: "Ish narxi", matPrice: "Material narxi", manualPcs: "Miqdor (dona)" },
@@ -864,39 +813,43 @@
 
       if (w.mortarType === "glue") {
         const glueTotalKg = vol * (w.glueKgPerM3 || 0);
+        const glueBags25 = Math.ceil(glueTotalKg / 25);
         return {
           isGlue: true,
           mortarVolM3,
-          mortarVolPerM2: mortarVolM3 / area,
           glueTotalKg,
+          glueBags25,
           gluePerM3: w.glueKgPerM3 || 0,
           gluePerM2: glueTotalKg / area,
           cementTotalKg: 0,
-          cementPerM3: 0,
+          cementBags50: 0,
+          cementPerWallM3: 0,
           cementPerM2: 0,
           sandTotalKg: 0,
-          sandPerM3: 0,
+          sandPerWallM3: 0,
           sandPerM2: 0
         };
       }
 
-      const cementPerM3 = mortarVolM3 * (w.cementKgPerMortarM3 || 0) / Math.max(0.01, vol);
-      const sandPerM3 = mortarVolM3 * (w.sandKgPerMortarM3 || 0) / Math.max(0.01, vol);
-      const cementTotalKg = vol * cementPerM3;
-      const sandTotalKg = vol * sandPerM3;
+      const cementTotalKg = mortarVolM3 * (w.cementKgPerMortarM3 || 0);
+      const sandTotalKg = mortarVolM3 * (w.sandKgPerMortarM3 || 0);
+      const cementBags50 = Math.ceil(cementTotalKg / 50);
+      const cementPerWallM3 = vol > 0 ? cementTotalKg / vol : 0;
+      const sandPerWallM3 = vol > 0 ? sandTotalKg / vol : 0;
 
       return {
         isGlue: false,
         mortarVolM3,
-        mortarVolPerM2: mortarVolM3 / area,
         glueTotalKg: 0,
+        glueBags25: 0,
         gluePerM3: 0,
         gluePerM2: 0,
         cementTotalKg,
-        cementPerM3,
+        cementBags50,
+        cementPerWallM3,
         cementPerM2: cementTotalKg / area,
         sandTotalKg,
-        sandPerM3,
+        sandPerWallM3,
         sandPerM2: sandTotalKg / area
       };
     }
@@ -937,21 +890,21 @@
       if (m.isGlue) {
         return `
           <div class="mortar-box">
-            <div><strong>${t.mortarTitle} (Клей):</strong> всего <strong>${m.glueTotalKg.toFixed(1)} кг</strong></div>
+            <div><strong>${t.mortarCalcTitle} (Клей):</strong> всего <strong>${m.glueTotalKg.toFixed(1)} кг</strong> (${m.glueBags25} меш. по 25 кг)</div>
             <div class="mortar-grid">
-              <div class="mortar-cell"><span>На 1 м²</span><strong>${m.gluePerM2.toFixed(2)} кг/м²</strong></div>
-              <div class="mortar-cell"><span>На 1 м³</span><strong>${m.gluePerM3.toFixed(1)} кг/м³</strong></div>
+              <div class="mortar-cell"><span>На 1 м² стены</span><strong>${m.gluePerM2.toFixed(2)} кг/м²</strong></div>
+              <div class="mortar-cell"><span>На 1 м³ кладки</span><strong>${m.gluePerM3.toFixed(1)} кг/м³</strong></div>
             </div>
           </div>
         `;
       }
       return `
         <div class="mortar-box">
-          <div><strong>${t.mortarTitle} (Раствор ${m.mortarVolM3.toFixed(2)} м³):</strong></div>
+          <div><strong>${t.mortarCalcTitle} (Раствор ${m.mortarVolM3.toFixed(2)} м³):</strong></div>
           <div class="mortar-grid">
-            <div class="mortar-cell"><span>Цемент (1 м² / 1 м³)</span><strong>${m.cementPerM2.toFixed(1)} / ${m.cementPerM3.toFixed(0)} кг</strong></div>
-            <div class="mortar-cell"><span>Песок (1 м² / 1 м³)</span><strong>${m.sandPerM2.toFixed(1)} / ${m.sandPerM3.toFixed(0)} кг</strong></div>
-            <div class="mortar-cell"><span>Цемент всего</span><strong>${m.cementTotalKg.toFixed(1)} кг</strong></div>
+            <div class="mortar-cell"><span>Цемент (1 м² стены / 1 м³ кладки)</span><strong>${m.cementPerM2.toFixed(1)} / ${m.cementPerWallM3.toFixed(0)} кг</strong></div>
+            <div class="mortar-cell"><span>Песок (1 м² стены / 1 м³ кладки)</span><strong>${m.sandPerM2.toFixed(1)} / ${m.sandPerWallM3.toFixed(0)} кг</strong></div>
+            <div class="mortar-cell"><span>Цемент всего</span><strong>${m.cementTotalKg.toFixed(1)} кг (${m.cementBags50} меш.×50)</strong></div>
             <div class="mortar-cell"><span>Песок всего</span><strong>${m.sandTotalKg.toFixed(1)} кг</strong></div>
           </div>
         </div>
@@ -1010,8 +963,8 @@
         let line = `• ${w.name} (${w.mH}×${w.mW}×${w.mL} мм): ${c.netArea.toFixed(2)} м², ${c.totalVol.toFixed(2)} ${c.unit}, ${c.pieces} ${t.pcsUnit}, 1 м²=${fmtMoney(c.perM2)}, ${fmtMoney(c.total)}`;
         if (c.mortar) {
           line += c.mortar.isGlue
-            ? ` | Клей: ${c.mortar.glueTotalKg.toFixed(1)} кг (${c.mortar.gluePerM2.toFixed(2)} кг/м², ${c.mortar.gluePerM3.toFixed(1)} кг/м³)`
-            : ` | Раствор: цемент ${c.mortar.cementTotalKg.toFixed(1)} кг (${c.mortar.cementPerM2.toFixed(1)}/м², ${c.mortar.cementPerM3.toFixed(0)}/м³), песок ${c.mortar.sandTotalKg.toFixed(1)} кг`;
+            ? ` | Клей: ${c.mortar.glueTotalKg.toFixed(1)} кг (${c.mortar.glueBags25} меш.×25, ${c.mortar.gluePerM2.toFixed(2)} кг/м², ${c.mortar.gluePerM3.toFixed(1)} кг/м³)`
+            : ` | Раствор ${c.mortar.mortarVolM3.toFixed(2)} м³: цемент ${c.mortar.cementTotalKg.toFixed(1)} кг (${c.mortar.cementBags50} меш.×50, ${c.mortar.cementPerM2.toFixed(1)}/м², ${c.mortar.cementPerWallM3.toFixed(0)}/м³), песок ${c.mortar.sandTotalKg.toFixed(1)} кг`;
         }
         lines.push(line);
       });
@@ -1029,8 +982,8 @@
         mortarRow.style.display = "flex";
         document.getElementById("lbl-mortar").textContent = t.lblMortar;
         const parts = [];
-        if (sumGlue > 0) parts.push(`Клей: ${sumGlue.toFixed(1)} кг`);
-        if (sumCement > 0) parts.push(`Цемент: ${sumCement.toFixed(1)} кг`);
+        if (sumGlue > 0) parts.push(`Клей: ${sumGlue.toFixed(1)} кг (${Math.ceil(sumGlue / 25)} меш.)`);
+        if (sumCement > 0) parts.push(`Цемент: ${sumCement.toFixed(1)} кг (${Math.ceil(sumCement / 50)} меш.)`);
         if (sumSand > 0) parts.push(`Песок: ${sumSand.toFixed(1)} кг`);
         document.getElementById("val-mortar").textContent = parts.join(" • ") || "0 кг";
         if (parts.length) lines.push(`${t.lblMortar}: ${parts.join(", ")}`);
@@ -1098,19 +1051,8 @@
           </div>
         ` : "";
 
-        const mortarInputsHtml = mode === "kladka" ? `
+        const mortarCalcHtml = mode === "kladka" ? `
           <div class="section-box">
-            <div class="section-title"><span>${t.mortarTitle}</span></div>
-            <div class="grid">
-              <div class="field"><label>${t.mortarRatioLbl}</label><input type="number" step="0.01" data-w="${i}" data-k="mortarRatioM3" value="${w.mortarRatioM3 ?? 0.15}" /></div>
-              ${w.mortarType === "glue"
-                ? `<div class="field"><label>${t.glueLbl}</label><input type="number" step="1" data-w="${i}" data-k="glueKgPerM3" value="${w.glueKgPerM3 ?? 24}" /></div>`
-                : `
-                  <div class="field"><label>${t.cementLbl}</label><input type="number" step="10" data-w="${i}" data-k="cementKgPerMortarM3" value="${w.cementKgPerMortarM3 ?? 300}" /></div>
-                  <div class="field"><label>${t.sandLbl}</label><input type="number" step="50" data-w="${i}" data-k="sandKgPerMortarM3" value="${w.sandKgPerMortarM3 ?? 1400}" /></div>
-                `
-              }
-            </div>
             <div class="mortar-slot">${formatMortarHtml(w, c.mortar, t)}</div>
           </div>
         ` : "";
@@ -1152,7 +1094,7 @@
             </div>
           </div>
 
-          ${mortarInputsHtml}
+          ${mortarCalcHtml}
 
           <div class="section-box">
             <div class="section-title">
