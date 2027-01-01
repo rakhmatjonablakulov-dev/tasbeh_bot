@@ -108,8 +108,8 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-bottom: 12px;
     }
 
@@ -118,10 +118,11 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 4px;
-      font-size: 12px;
+      padding: 9px 3px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
+      line-height: 1.2;
     }
 
     .tab-btn.active {
@@ -245,6 +246,10 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 5px;
       margin-bottom: 8px;
+    }
+
+    .work-unit-bar.two-col {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .work-unit-btn {
@@ -559,7 +564,8 @@
 
   <div class="tabs">
     <button class="tab-btn active" data-mode="kladka" id="tab-kladka">Кладка</button>
-    <button class="tab-btn" data-mode="beton" id="tab-beton">Бетон</button>
+    <button class="tab-btn" data-mode="fundament" id="tab-fundament">Бетон - фундамент</button>
+    <button class="tab-btn" data-mode="rigel" id="tab-rigel">Бетон ригель - колонны</button>
     <button class="tab-btn" data-mode="armatura" id="tab-armatura">Арматура</button>
     <button class="tab-btn" data-mode="krovlya" id="tab-krovlya">Кровля</button>
   </div>
@@ -579,14 +585,14 @@
 
     <div class="summary">
       <div class="row">
-        <span id="lbl-area">Общая площадь</span>
+        <span id="lbl-area">Общая площадь / длина</span>
         <span class="val" id="val-area">0.00 м²</span>
       </div>
       <div class="row">
         <span id="lbl-raw">Общий объём</span>
         <span class="val" id="val-raw">0.00 м³</span>
       </div>
-      <div class="row highlight">
+      <div class="row highlight" id="row-pieces-summary">
         <span id="lbl-pieces">Итого количество (шт)</span>
         <span class="val" id="val-pieces">0 шт</span>
       </div>
@@ -635,7 +641,7 @@
       </div>
       <div class="field">
         <label id="m-note-lbl" for="m-note">Комментарий / объект</label>
-        <textarea id="m-note" rows="3" placeholder="Кладка, бригада, сроки..."></textarea>
+        <textarea id="m-note" rows="3" placeholder="Кладка, фундамент, колонны, сроки..."></textarea>
       </div>
       <button class="btn-green" style="width:100%; margin-bottom:8px;" id="m-submit">Отправить заявку</button>
       <button class="btn-secondary" style="width:100%;" id="m-close">Закрыть</button>
@@ -647,9 +653,9 @@
     <div class="modal">
       <h2 id="h-title">❓ Помощь</h2>
       <p id="h-body">
-        1. Выберите вкладку (Кладка, Бетон, Арматура, Кровля).<br>
-        2. В «Кладка» выберите материал кнопкой (Красный кирпич, Газоблок, Пеноблок, Керамоблок, Шлакоблок, Силикатный или Ручной размер).<br>
-        3. Оплату за работу можно считать <b>за м³</b>, <b>за м²</b> или <b>за шт</b> — выберите нужную кнопку над полем «Работа».<br>
+        1. Выберите вкладку: Кладка, Бетон - фундамент, Бетон ригель - колонны, Арматура, Кровля.<br>
+        2. В «Кладка» выберите материал кнопкой (авто-размер и расход раствора/клея).<br>
+        3. Для фундамента и ригелей/колонн задаются Длина, Высота, Ширина, вычеты окон/дверей (подвал) и оплата за м³ или м.п.<br>
         4. Переключайте язык (RU / UZ) и валюту (₽ / сум / ₸).
       </p>
       <button class="btn-main" id="h-close">Понятно</button>
@@ -740,40 +746,58 @@
       ru: {
         title: "🏗️ Калькулятор стройки", helpBtn: "❓ Помощь", masterBtn: "👷 Заявка на мастера",
         added: "Элементов:", addWall: "+1 стена / элемент", dupWall: "⧉ Копия", del: "✕",
-        tabs: { kladka: "Кладка", beton: "Бетон", armatura: "Арматура", krovlya: "Кровля" },
+        tabs: {
+          kladka: "Кладка",
+          fundament: "Бетон - фундамент",
+          rigel: "Бетон ригель - колонны",
+          armatura: "Арматура",
+          krovlya: "Кровля"
+        },
         lblArea: "Общая площадь", lblRaw: "Общий объём", lblPieces: "Итого количество (шт)",
         lblMortar: "Кладочный раствор / клей",
         lblPerM2: "Средняя цена за 1 м²", lblWork: "Работа", lblMat: "Материалы", lblTotalSum: "Итого смета",
         btnCalc: "Пересчитать смету", btnCopy: "Копировать отчёт", btnSend: "Отправить в бот",
         copied: "Отчёт скопирован!", recalc: "Смета пересчитана", outsideTg: "Открыто вне Telegram (заявка скопирована)",
         pcsUnit: "шт", matPresetTitle: "Материал кладки (авто / ручной)", matSizeTitle: "Размер материала (мм)",
-        openingsTitle: "Окна / двери / вычеты", addOp: "+ Окно/дверь", autoOn: "Авто: ВКЛ", autoOff: "Ручной (Авто)",
+        openingsTitle: "Окна / двери / вычеты (подвал)", addOp: "+ Окно/дверь", autoOn: "Авто: ВКЛ", autoOff: "Ручной (Авто)",
         mortarCalcTitle: "Расход кладочного материала",
         workUnitTitle: "Зарплата за работу:",
-        workUnits: { m3: "за м³", m2: "за м²", pcs: "за шт" },
+        workUnits: { m3: "за м³", m2: "за м²", pcs: "за шт", lm: "за м.п." },
         mTitle: "👷 Заявка на мастера", mNameLbl: "Ваше имя", mPhoneLbl: "Телефон / WhatsApp", mNoteLbl: "Комментарий / объект",
         mSubmit: "Отправить заявку", mClose: "Закрыть", hTitle: "❓ Помощь", hClose: "Понятно",
-        fields: { len: "Длина стены (м)", h: "Высота стен (м)", thick: "Толщина стены (м)", reserve: "Запас (%)", workPrice: "Работа за", matPrice: "Материал за м³", manualPcs: "Количество (шт)" },
+        fields: {
+          len: "Длина (м)", h: "Высота (м)", thick: "Толщина (м)", width: "Ширина (м)",
+          reserve: "Запас (%)", workPrice: "Работа за", matPrice: "Бетон / материал за м³", manualPcs: "Количество (шт)"
+        },
         matFields: { mH: "Высота (мм)", mW: "Ширина (мм)", mL: "Длина (мм)" },
         opFields: { type: "Тип", count: "Кол-во", w: "Шир. (м)", h: "Выс. (м)" }
       },
       uz: {
         title: "🏗️ Qurilish kalkulyatori", helpBtn: "❓ Yordam", masterBtn: "👷 Ustaga ariza",
         added: "Elementlar:", addWall: "+1 devor / element", dupWall: "⧉ Nusxa", del: "✕",
-        tabs: { kladka: "Terish", beton: "Beton", armatura: "Armatura", krovlya: "Tom" },
+        tabs: {
+          kladka: "Terish",
+          fundament: "Beton - poydevor",
+          rigel: "Beton rigel - ustun",
+          armatura: "Armatura",
+          krovlya: "Tom"
+        },
         lblArea: "Umumiy maydon", lblRaw: "Umumiy hajm", lblPieces: "Jami miqdor (dona)",
         lblMortar: "Terish qorishmasi / yelim",
         lblPerM2: "O'rtacha 1 m² narxi", lblWork: "Ish haqi", lblMat: "Materiallar", lblTotalSum: "Jami smeta",
         btnCalc: "Qayta hisoblash", btnCopy: "Hisobotni nusxalash", btnSend: "Botga yuborish",
         copied: "Hisobot nusxalandi!", recalc: "Smeta qayta hisoblandi", outsideTg: "Telegramdan tashqarida (nusxalandi)",
         pcsUnit: "dona", matPresetTitle: "Terish materiali (avto / qo'lda)", matSizeTitle: "Material o'lchami (mm)",
-        openingsTitle: "Deraza / eshik / ayirma", addOp: "+ Deraza/eshik", autoOn: "Avto: YONIQ", autoOff: "Qo'lda (Avto)",
+        openingsTitle: "Deraza / eshik / ayirma (podval)", addOp: "+ Deraza/eshik", autoOn: "Avto: YONIQ", autoOff: "Qo'lda (Avto)",
         mortarCalcTitle: "Qorishma / yelim sarfi",
         workUnitTitle: "Ish haqi birligi:",
-        workUnits: { m3: "m³ ga", m2: "m² ga", pcs: "dona ga" },
+        workUnits: { m3: "m³ ga", m2: "m² ga", pcs: "dona ga", lm: "p.m ga" },
         mTitle: "👷 Ustaga ariza", mNameLbl: "Ismingiz", mPhoneLbl: "Telefon / WhatsApp", mNoteLbl: "Izoh / obyekt",
         mSubmit: "Arizani yuborish", mClose: "Yopish", hTitle: "❓ Yordam", hClose: "Tushunarli",
-        fields: { len: "Devor uzunligi (m)", h: "Devor balandligi (m)", thick: "Devor qalinligi (m)", reserve: "Zaxira (%)", workPrice: "Ish narxi", matPrice: "Material narxi", manualPcs: "Miqdor (dona)" },
+        fields: {
+          len: "Uzunlik (m)", h: "Balandlik (m)", thick: "Qalinlik (m)", width: "Kenglik (m)",
+          reserve: "Zaxira (%)", workPrice: "Ish narxi", matPrice: "Beton / material (m³)", manualPcs: "Miqdor (dona)"
+        },
         matFields: { mH: "Balandlik (mm)", mW: "Kenglik (mm)", mL: "Uzunlik (mm)" },
         opFields: { type: "Turi", count: "Soni", w: "Eni (m)", h: "Bo'yi (m)" }
       }
@@ -794,8 +818,27 @@
           autoPcs: true, manualPcs: 0, openings: [{ type: "Дверь", count: 1, w: 0.8, h: 2.0 }]
         }
       ],
-      beton: [
-        { name: "Плита основания", len: 10, h: 8, thick: 0.2, reserve: 7, workUnit: "m3", workPrice: 3000, matPrice: 5800, mH: 200, mW: 1000, mL: 1000, autoPcs: true, manualPcs: 0, openings: [{ type: "Приямок", count: 1, w: 0.8, h: 0.8 }] }
+      fundament: [
+        {
+          name: "Лента фундамента", len: 40, h: 1.2, thick: 0.4, reserve: 5,
+          workUnit: "m3", workPrice: 3200, matPrice: 5800,
+          mH: 200, mW: 1000, mL: 1000, autoPcs: true, manualPcs: 0,
+          openings: [{ type: "Окно подвала", count: 2, w: 1.0, h: 0.6 }]
+        }
+      ],
+      rigel: [
+        {
+          name: "Ригель / балка", len: 18, h: 0.4, thick: 0.3, reserve: 5,
+          workUnit: "lm", workPrice: 1100, matPrice: 6200,
+          mH: 200, mW: 1000, mL: 1000, autoPcs: true, manualPcs: 0,
+          openings: []
+        },
+        {
+          name: "Колонна", len: 12, h: 3.0, thick: 0.3, reserve: 5,
+          workUnit: "m3", workPrice: 3800, matPrice: 6200,
+          mH: 200, mW: 1000, mL: 1000, autoPcs: true, manualPcs: 0,
+          openings: []
+        }
       ],
       armatura: [
         { name: "Сетка стен", len: 12, h: 40, thick: 1, reserve: 10, workUnit: "m3", workPrice: 45, matPrice: 95, mH: 12, mW: 12, mL: 12000, autoPcs: true, manualPcs: 0, openings: [] }
@@ -808,7 +851,8 @@
     let lang = "ru", curr = "RUB", mode = "kladka";
     const items = {
       kladka: structuredClone(DEFAULTS.kladka),
-      beton: structuredClone(DEFAULTS.beton),
+      fundament: structuredClone(DEFAULTS.fundament),
+      rigel: structuredClone(DEFAULTS.rigel),
       armatura: structuredClone(DEFAULTS.armatura),
       krovlya: structuredClone(DEFAULTS.krovlya)
     };
@@ -846,19 +890,10 @@
         const glueTotalKg = vol * (w.glueKgPerM3 || 0);
         const glueBags25 = Math.ceil(glueTotalKg / 25);
         return {
-          isGlue: true,
-          mortarVolM3,
-          glueTotalKg,
-          glueBags25,
-          gluePerM3: w.glueKgPerM3 || 0,
-          gluePerM2: glueTotalKg / area,
-          cementTotalKg: 0,
-          cementBags50: 0,
-          cementPerWallM3: 0,
-          cementPerM2: 0,
-          sandTotalKg: 0,
-          sandPerWallM3: 0,
-          sandPerM2: 0
+          isGlue: true, mortarVolM3, glueTotalKg, glueBags25,
+          gluePerM3: w.glueKgPerM3 || 0, gluePerM2: glueTotalKg / area,
+          cementTotalKg: 0, cementBags50: 0, cementPerWallM3: 0, cementPerM2: 0,
+          sandTotalKg: 0, sandPerWallM3: 0, sandPerM2: 0
         };
       }
 
@@ -869,26 +904,22 @@
       const sandPerWallM3 = vol > 0 ? sandTotalKg / vol : 0;
 
       return {
-        isGlue: false,
-        mortarVolM3,
-        glueTotalKg: 0,
-        glueBags25: 0,
-        gluePerM3: 0,
-        gluePerM2: 0,
-        cementTotalKg,
-        cementBags50,
-        cementPerWallM3,
-        cementPerM2: cementTotalKg / area,
-        sandTotalKg,
-        sandPerWallM3,
-        sandPerM2: sandTotalKg / area
+        isGlue: false, mortarVolM3, glueTotalKg: 0, glueBags25: 0, gluePerM3: 0, gluePerM2: 0,
+        cementTotalKg, cementBags50, cementPerWallM3, cementPerM2: cementTotalKg / area,
+        sandTotalKg, sandPerWallM3, sandPerM2: sandTotalKg / area
       };
     }
 
     function getWorkUnitLabel(w, t) {
-      if (mode !== "kladka") return t.fields.workPrice + " " + (mode === "krovlya" ? "м²" : mode === "armatura" ? "м.п." : "м³");
-      const u = w.workUnit || "m3";
-      return `${t.fields.workPrice} ${u === "pcs" ? "шт" : u === "m2" ? "м²" : "м³"}`;
+      if (mode === "kladka") {
+        const u = w.workUnit || "m3";
+        return `${t.fields.workPrice} ${u === "pcs" ? "шт" : u === "m2" ? "м²" : "м³"}`;
+      }
+      if (mode === "fundament" || mode === "rigel") {
+        const u = w.workUnit || "m3";
+        return `${t.fields.workPrice} ${u === "lm" ? "м.п." : "м³"}`;
+      }
+      return t.fields.workPrice + " " + (mode === "krovlya" ? "м²" : "м.п.");
     }
 
     function calcWall(w) {
@@ -896,10 +927,17 @@
       const rawArea = (w.len || 0) * (w.h || 0);
       const netArea = Math.max(0, rawArea - openArea);
 
-      let vol = 0, unit = "м³";
-      if (mode === "kladka" || mode === "beton") { vol = netArea * (w.thick || 0); unit = "м³"; }
-      else if (mode === "armatura") { vol = Math.max(0, (w.len || 0) * (w.h || 0) * (w.thick || 1) - openArea * 0.25); unit = "м.п."; }
-      else { vol = netArea; unit = "м²"; }
+      let vol = 0, unit = "м³", linearM = Math.max(0, w.len || 0);
+      if (mode === "kladka" || mode === "fundament" || mode === "rigel") {
+        vol = netArea * (w.thick || 0);
+        unit = "м³";
+      } else if (mode === "armatura") {
+        vol = Math.max(0, (w.len || 0) * (w.h || 0) * (w.thick || 1) - openArea * 0.25);
+        unit = "м.п.";
+      } else {
+        vol = netArea;
+        unit = "м²";
+      }
 
       const totalVol = vol * (1 + (w.reserve || 0) / 100);
       const pieceVolM3 = ((w.mH || 0) / 1000) * ((w.mW || 0) / 1000) * ((w.mL || 0) / 1000);
@@ -907,24 +945,30 @@
 
       let autoPieces = 0;
       if (mode === "kladka") autoPieces = Math.ceil(totalVol * pcsPerM3);
-      else if (mode === "beton") autoPieces = Math.max(1, Math.ceil(totalVol));
+      else if (mode === "fundament" || mode === "rigel") autoPieces = Math.max(1, Math.ceil(totalVol));
       else if (mode === "armatura") autoPieces = Math.ceil(totalVol / Math.max(0.1, (w.mL || 12000) / 1000));
       else autoPieces = Math.ceil(totalVol / Math.max(0.1, ((w.mL || 2000) / 1000) * ((w.mW || 1150) / 1000)));
 
       const pieces = w.autoPcs ? autoPieces : (w.manualPcs || 0);
 
-      // Расчёт зарплаты за работу (в «Кладка» учитывается выбранная единица)
       let work = 0;
-      const workUnit = mode === "kladka" ? (w.workUnit || "m3") : "m3";
-      if (workUnit === "pcs") work = pieces * (w.workPrice || 0);
-      else if (workUnit === "m2") work = netArea * (w.workPrice || 0);
-      else work = totalVol * (w.workPrice || 0);
+      const workUnit = w.workUnit || "m3";
+      if (mode === "kladka") {
+        if (workUnit === "pcs") work = pieces * (w.workPrice || 0);
+        else if (workUnit === "m2") work = netArea * (w.workPrice || 0);
+        else work = totalVol * (w.workPrice || 0);
+      } else if (mode === "fundament" || mode === "rigel") {
+        if (workUnit === "lm") work = linearM * (w.workPrice || 0);
+        else work = totalVol * (w.workPrice || 0);
+      } else {
+        work = totalVol * (w.workPrice || 0);
+      }
 
       const mat = totalVol * (w.matPrice || 0);
       const total = work + mat;
       const perM2 = netArea > 0 ? total / netArea : 0;
 
-      const base = { netArea, totalVol, unit, pieces, autoPieces, pcsPerM3, work, mat, total, perM2, workUnit };
+      const base = { netArea, totalVol, linearM, unit, pieces, autoPieces, pcsPerM3, work, mat, total, perM2, workUnit };
       const mortar = mode === "kladka" ? calcMortar(w, base) : null;
       return { ...base, mortar };
     }
@@ -959,13 +1003,14 @@
       const t = I18N[lang];
       const list = items[mode];
 
-      let sumArea = 0, sumVol = 0, sumPcs = 0, sumWork = 0, sumMat = 0, sumTotal = 0;
+      let sumArea = 0, sumLinear = 0, sumVol = 0, sumPcs = 0, sumWork = 0, sumMat = 0, sumTotal = 0;
       let sumGlue = 0, sumCement = 0, sumSand = 0;
       const lines = [`${t.title} — ${t.tabs[mode]}`];
 
       list.forEach((w, i) => {
         const c = calcWall(w);
         sumArea += c.netArea;
+        sumLinear += c.linearM;
         sumVol += c.totalVol;
         sumPcs += c.pieces;
         sumWork += c.work;
@@ -994,30 +1039,38 @@
           }
           const mini = box.querySelector(".wall-mini");
           if (mini) {
-            const wuLabel = c.workUnit === "pcs" ? "шт" : c.workUnit === "m2" ? "м²" : "м³";
+            const wuLabel = c.workUnit === "pcs" ? "шт" : c.workUnit === "m2" ? "м²" : c.workUnit === "lm" ? "м.п." : "м³";
             mini.innerHTML = `
-              <div>${t.lblArea}: <strong>${c.netArea.toFixed(2)} м²</strong></div>
+              <div>${mode === "rigel" ? "Длина" : t.lblArea}: <strong>${mode === "rigel" ? c.linearM.toFixed(2) + " м.п." : c.netArea.toFixed(2) + " м²"}</strong></div>
               <div>${t.lblRaw}: <strong>${c.totalVol.toFixed(2)} ${c.unit}</strong></div>
-              <div>${t.pcsUnit}: <strong>${c.pieces} ${t.pcsUnit}</strong></div>
               <div>${t.lblWork} (${wuLabel}): <strong>${fmtMoney(c.work)}</strong></div>
+              <div>${t.lblMat}: <strong>${fmtMoney(c.mat)}</strong></div>
               <div class="sum-cell"><span>${w.name}</span><span>${fmtMoney(c.total)}</span></div>
             `;
           }
         }
 
-        const wuText = c.workUnit === "pcs" ? "за шт" : c.workUnit === "m2" ? "за м²" : "за м³";
-        let line = `• ${w.name} (${w.mH}×${w.mW}×${w.mL} мм): ${c.netArea.toFixed(2)} м², ${c.totalVol.toFixed(2)} ${c.unit}, ${c.pieces} ${t.pcsUnit}, работа (${wuText})=${fmtMoney(c.work)}, итого=${fmtMoney(c.total)}`;
+        const wuText = c.workUnit === "pcs" ? "за шт" : c.workUnit === "m2" ? "за м²" : c.workUnit === "lm" ? "за м.п." : "за м³";
+        let line = `• ${w.name}: ${c.linearM.toFixed(2)} м.п., ${c.netArea.toFixed(2)} м², ${c.totalVol.toFixed(2)} ${c.unit}, работа (${wuText})=${fmtMoney(c.work)}, итого=${fmtMoney(c.total)}`;
         if (c.mortar) {
           line += c.mortar.isGlue
-            ? ` | Клей: ${c.mortar.glueTotalKg.toFixed(1)} кг (${c.mortar.glueBags25} меш.×25, ${c.mortar.gluePerM2.toFixed(2)} кг/м², ${c.mortar.gluePerM3.toFixed(1)} кг/м³)`
-            : ` | Раствор ${c.mortar.mortarVolM3.toFixed(2)} м³: цемент ${c.mortar.cementTotalKg.toFixed(1)} кг (${c.mortar.cementBags50} меш.×50, ${c.mortar.cementPerM2.toFixed(1)}/м², ${c.mortar.cementPerWallM3.toFixed(0)}/м³), песок ${c.mortar.sandTotalKg.toFixed(1)} кг`;
+            ? ` | Клей: ${c.mortar.glueTotalKg.toFixed(1)} кг (${c.mortar.glueBags25} меш.×25)`
+            : ` | Раствор ${c.mortar.mortarVolM3.toFixed(2)} м³: цемент ${c.mortar.cementTotalKg.toFixed(1)} кг (${c.mortar.cementBags50} меш.×50), песок ${c.mortar.sandTotalKg.toFixed(1)} кг`;
         }
         lines.push(line);
       });
 
-      document.getElementById("val-area").textContent = `${sumArea.toFixed(2)} м²`;
+      document.getElementById("val-area").textContent = mode === "rigel" ? `${sumLinear.toFixed(2)} м.п.` : `${sumArea.toFixed(2)} м²`;
       document.getElementById("val-raw").textContent = `${sumVol.toFixed(2)} м³`;
-      document.getElementById("val-pieces").textContent = `${sumPcs} ${t.pcsUnit}`;
+
+      const piecesRow = document.getElementById("row-pieces-summary");
+      if (mode === "kladka" || mode === "armatura" || mode === "krovlya") {
+        piecesRow.style.display = "flex";
+        document.getElementById("val-pieces").textContent = `${sumPcs} ${t.pcsUnit}`;
+      } else {
+        piecesRow.style.display = "none";
+      }
+
       document.getElementById("val-per-m2").textContent = fmtMoney(sumArea > 0 ? sumTotal / sumArea : 0);
       document.getElementById("val-work").textContent = fmtMoney(sumWork);
       document.getElementById("val-mat").textContent = fmtMoney(sumMat);
@@ -1038,7 +1091,6 @@
       }
 
       lines.push(
-        `${t.lblPieces}: ${sumPcs} ${t.pcsUnit}`,
         `${t.lblWork}: ${fmtMoney(sumWork)}`,
         `${t.lblMat}: ${fmtMoney(sumMat)}`,
         `${t.lblTotalSum}: ${fmtMoney(sumTotal)}`
@@ -1055,10 +1107,11 @@
       document.getElementById("btn-add-wall").textContent = t.addWall;
       document.getElementById("btn-dup-wall").textContent = t.dupWall;
       document.getElementById("tab-kladka").textContent = t.tabs.kladka;
-      document.getElementById("tab-beton").textContent = t.tabs.beton;
+      document.getElementById("tab-fundament").textContent = t.tabs.fundament;
+      document.getElementById("tab-rigel").textContent = t.tabs.rigel;
       document.getElementById("tab-armatura").textContent = t.tabs.armatura;
       document.getElementById("tab-krovlya").textContent = t.tabs.krovlya;
-      document.getElementById("lbl-area").textContent = t.lblArea;
+      document.getElementById("lbl-area").textContent = mode === "rigel" ? "Общая длина (м.п.)" : t.lblArea;
       document.getElementById("lbl-raw").textContent = t.lblRaw;
       document.getElementById("lbl-pieces").textContent = t.lblPieces;
       document.getElementById("lbl-per-m2").textContent = t.lblPerM2;
@@ -1080,6 +1133,8 @@
 
       const container = document.getElementById("walls-container");
       container.innerHTML = "";
+
+      const isConcrete = mode === "fundament" || mode === "rigel";
 
       list.forEach((w, i) => {
         const c = calcWall(w);
@@ -1107,6 +1162,14 @@
               <button class="work-unit-btn ${curUnit === "pcs" ? "active" : ""}" data-wunit="${i}:pcs">${t.workUnits.pcs}</button>
             </div>
           </div>
+        ` : isConcrete ? `
+          <div class="field" style="grid-column: 1 / -1; margin-bottom: 2px;">
+            <label>${t.workUnitTitle}</label>
+            <div class="work-unit-bar two-col">
+              <button class="work-unit-btn ${curUnit === "m3" ? "active" : ""}" data-wunit="${i}:m3">${t.workUnits.m3}</button>
+              <button class="work-unit-btn ${curUnit === "lm" ? "active" : ""}" data-wunit="${i}:lm">${t.workUnits.lm}</button>
+            </div>
+          </div>
         ` : "";
 
         const mortarCalcHtml = mode === "kladka" ? `
@@ -1115,29 +1178,11 @@
           </div>
         ` : "";
 
-        const box = document.createElement("div");
-        box.className = "wall-box";
-        box.dataset.wallIdx = i;
-        box.innerHTML = `
-          <div class="wall-head">
-            <input class="wall-name" data-w="${i}" data-k="name" value="${w.name}" />
-            ${list.length > 1 ? `<button class="btn-reset" data-delw="${i}">${t.del}</button>` : ""}
-          </div>
-          ${presetHtml}
-          <div class="grid">
-            <div class="field"><label>${t.fields.len}</label><input type="number" step="0.1" data-w="${i}" data-k="len" value="${w.len}" /></div>
-            <div class="field"><label>${t.fields.h}</label><input type="number" step="0.1" data-w="${i}" data-k="h" value="${w.h}" /></div>
-            <div class="field"><label>${t.fields.thick}</label><input type="number" step="0.01" data-w="${i}" data-k="thick" value="${w.thick}" /></div>
-            <div class="field"><label>${t.fields.reserve}</label><input type="number" step="1" data-w="${i}" data-k="reserve" value="${w.reserve}" /></div>
-            ${workUnitHtml}
-            <div class="field"><label>${getWorkUnitLabel(w, t)}</label><input type="number" step="10" data-w="${i}" data-k="workPrice" value="${w.workPrice}" /></div>
-            <div class="field"><label>${t.fields.matPrice}</label><input type="number" step="50" data-w="${i}" data-k="matPrice" value="${w.matPrice}" /></div>
-          </div>
-
+        const matSizeHtml = mode === "kladka" ? `
           <div class="section-box">
             <div class="section-title">
               <span>${t.matSizeTitle}</span>
-              <span class="pcs-per-m3">${mode === "kladka" ? `≈ ${Math.round(c.pcsPerM3)} ${t.pcsUnit}/м³` : ""}</span>
+              <span class="pcs-per-m3">≈ ${Math.round(c.pcsPerM3)} ${t.pcsUnit}/м³</span>
             </div>
             <div class="grid-3">
               <div class="field"><label>${t.matFields.mH}</label><input type="number" step="1" data-w="${i}" data-k="mH" value="${w.mH}" /></div>
@@ -1152,9 +1197,9 @@
               <input type="number" step="1" data-w="${i}" data-k="manualPcs" value="${c.pieces}" />
             </div>
           </div>
+        ` : "";
 
-          ${mortarCalcHtml}
-
+        const openingsHtml = mode !== "armatura" ? `
           <div class="section-box">
             <div class="section-title">
               <span>${t.openingsTitle}</span>
@@ -1170,12 +1215,38 @@
               </div>
             `).join("")}
           </div>
+        ` : "";
+
+        const widthLabel = isConcrete ? t.fields.width : t.fields.thick;
+
+        const box = document.createElement("div");
+        box.className = "wall-box";
+        box.dataset.wallIdx = i;
+        box.innerHTML = `
+          <div class="wall-head">
+            <input class="wall-name" data-w="${i}" data-k="name" value="${w.name}" />
+            ${list.length > 1 ? `<button class="btn-reset" data-delw="${i}">${t.del}</button>` : ""}
+          </div>
+          ${presetHtml}
+          <div class="grid">
+            <div class="field"><label>${t.fields.len}</label><input type="number" step="0.1" data-w="${i}" data-k="len" value="${w.len}" /></div>
+            <div class="field"><label>${t.fields.h}</label><input type="number" step="0.1" data-w="${i}" data-k="h" value="${w.h}" /></div>
+            <div class="field"><label>${widthLabel}</label><input type="number" step="0.01" data-w="${i}" data-k="thick" value="${w.thick}" /></div>
+            <div class="field"><label>${t.fields.reserve}</label><input type="number" step="1" data-w="${i}" data-k="reserve" value="${w.reserve}" /></div>
+            ${workUnitHtml}
+            <div class="field"><label>${getWorkUnitLabel(w, t)}</label><input type="number" step="10" data-w="${i}" data-k="workPrice" value="${w.workPrice}" /></div>
+            <div class="field"><label>${isConcrete ? t.fields.matPrice : "Материал за м³"}</label><input type="number" step="50" data-w="${i}" data-k="matPrice" value="${w.matPrice}" /></div>
+          </div>
+
+          ${matSizeHtml}
+          ${mortarCalcHtml}
+          ${openingsHtml}
 
           <div class="wall-mini">
-            <div>${t.lblArea}: <strong>${c.netArea.toFixed(2)} м²</strong></div>
+            <div>${mode === "rigel" ? "Длина" : t.lblArea}: <strong>${mode === "rigel" ? c.linearM.toFixed(2) + " м.п." : c.netArea.toFixed(2) + " м²"}</strong></div>
             <div>${t.lblRaw}: <strong>${c.totalVol.toFixed(2)} ${c.unit}</strong></div>
-            <div>${t.pcsUnit}: <strong>${c.pieces} ${t.pcsUnit}</strong></div>
             <div>${t.lblWork}: <strong>${fmtMoney(c.work)}</strong></div>
+            <div>${t.lblMat}: <strong>${fmtMoney(c.mat)}</strong></div>
             <div class="sum-cell"><span>${w.name}</span><span>${fmtMoney(c.total)}</span></div>
           </div>
         `;
@@ -1210,7 +1281,7 @@
       container.querySelectorAll("[data-wunit]").forEach(btn => {
         btn.onclick = () => {
           const [iStr, unit] = btn.dataset.wunit.split(":");
-          items.kladka[+iStr].workUnit = unit;
+          items[mode][+iStr].workUnit = unit;
           render();
         };
       });
@@ -1243,7 +1314,7 @@
         };
       });
       container.querySelectorAll("[data-delw]").forEach(el => { el.onclick = () => { items[mode].splice(+el.dataset.delw, 1); render(); }; });
-      container.querySelectorAll("[data-addop]").forEach(el => { el.onclick = () => { items[mode][+el.dataset.addop].openings.push({ type: "Окно", count: 1, w: 1.2, h: 1.4 }); render(); }; });
+      container.querySelectorAll("[data-addop]").forEach(el => { el.onclick = () => { items[mode][+el.dataset.addop].openings.push({ type: "Окно", count: 1, w: 1.0, h: 0.6 }); render(); }; });
       container.querySelectorAll("[data-op]").forEach(el => {
         el.oninput = () => {
           const [i, oi, f] = el.dataset.op.split(":");
@@ -1265,7 +1336,12 @@
       render();
     });
 
-    document.getElementById("btn-add-wall").onclick = () => { const tpl = structuredClone(DEFAULTS[mode][0]); tpl.name = `${mode === "kladka" ? "Стена" : "Элемент"} ${items[mode].length + 1}`; items[mode].push(tpl); render(); };
+    document.getElementById("btn-add-wall").onclick = () => {
+      const tpl = structuredClone(DEFAULTS[mode][0]);
+      tpl.name = `${mode === "kladka" ? "Стена" : mode === "fundament" ? "Фундамент" : mode === "rigel" ? "Ригель / колонна" : "Элемент"} ${items[mode].length + 1}`;
+      items[mode].push(tpl);
+      render();
+    };
     document.getElementById("btn-dup-wall").onclick = () => { const copy = structuredClone(items[mode][items[mode].length - 1]); copy.name = `${copy.name} (копия)`; items[mode].push(copy); render(); };
 
     document.getElementById("btn-calc").onclick = () => { updateTotalsOnly(); showToast(I18N[lang].recalc); };
